@@ -1,0 +1,98 @@
+[
+  {
+    "suite": "RoboCasa",
+    "name": "Put the apple in the sink",
+    "goal": "Put the apple from the counter in the sink, and move your hand away.",
+    "file": "pnp_counter_to_sink",
+    "config": "configs/run/suites.yaml",
+    "task": "casa/pnp-counter-to-sink"
+  },
+  {
+    "suite": "MetaWorld+",
+    "name": "Open the drawer",
+    "goal": "Pull the drawer open.",
+    "file": "drawer_open",
+    "task": "mw/drawer-open-v3",
+    "config": "configs/run/easy.yaml"
+  },
+  {
+    "suite": "LIBERO-MAX",
+    "name": "Pack the orange juice",
+    "goal": "Put the orange juice in the basket.",
+    "file": "object_orange_juice_in_basket_illumination_switch",
+    "config": "rl.yaml",
+    "task": "libero-max/libero-max-object-orange-juice-in-basket-illumination-switch-i00-standard"
+  },
+  {
+    "suite": "RoboCasa365",
+    "name": "Start the microwave",
+    "goal": "Press the microwave's start button, then move your hand away.",
+    "file": "turn_on_microwave",
+    "config": "configs/run/suites.yaml",
+    "task": "casa365/turn-on-microwave"
+  },
+  {
+    "suite": "LIBERO-MAX",
+    "name": "Put away the black bowl",
+    "goal": "Put the black bowl in the bottom drawer of the cabinet, then close the drawer all the way.",
+    "file": "long_black_bowl_in_wooden_cabinet_bottom_closed_obstacle_insertion",
+    "config": "rl.yaml",
+    "task": "libero-max/libero-max-long-black-bowl-in-wooden-cabinet-bottom-closed-obstacle-insertion-i00-standard"
+  },
+  {
+    "suite": "RoboCasa",
+    "name": "Make coffee",
+    "goal": "Take the mug from the cabinet, put it under the coffee machine's spout, press the start button, and move your hand away.",
+    "file": "prepare_coffee",
+    "config": "rl.yaml",
+    "task": "robocasa/robocasa-prepare-coffee-i00-standard"
+  },
+  {
+    "suite": "LIBERO-MAX",
+    "name": "Pack two groceries",
+    "goal": "Put the alphabet soup and the tomato sauce in the basket.",
+    "file": "long_alphabet_soup_and_tomato_sauce_in_basket_distractor_burst",
+    "config": "rl.yaml",
+    "task": "libero-max/libero-max-long-alphabet-soup-and-tomato-sauce-in-basket-distractor-burst-i00-standard"
+  },
+  {
+    "suite": "RoboARC",
+    "name": "Thread a bundle of fibers",
+    "goal": "Feed every fine fiber, tip first, and the front of the sheath through the fixed copper ring, touching only the thick sheath with the gripper. Leave the rear terminal anchored where it is. Route the sheath past the peg with the peg on its left (looking from the rear terminal toward the ring). The red fiber has to come out at 7:20 on the ring (within 15°), read as a clock face from the side the fibers go in.",
+    "file": "fiber_bundling_09",
+    "config": "configs/run/suites.yaml",
+    "task": "arc/fiber_bundling_09"
+  },
+  {
+    "suite": "RoboCasa",
+    "name": "Arrange vegetables",
+    "goal": "Put the carrot and the lemon from the sink on the cutting board, away from its edge, and move your hand away.",
+    "file": "arrange_vegetables",
+    "config": "rl.yaml",
+    "task": "robocasa/robocasa-arrange-vegetables-i00-standard"
+  },
+  {
+    "suite": "LIBERO-MAX",
+    "name": "Pack the BBQ sauce",
+    "goal": "Put the BBQ sauce in the basket.",
+    "file": "object_green_bbq_sauce_in_red_basket_distractor_burst",
+    "config": "rl.yaml",
+    "task": "libero-max/libero-max-object-green-bbq-sauce-in-red-basket-distractor-burst-i00-standard"
+  },
+  {
+    "suite": "LIBERO-MAX",
+    "name": "Set a bowl on a plate",
+    "goal": "Put the bowl on the plate.",
+    "file": "goal_akita_black_bowl_on_plate_receptacle_relocation",
+    "config": "rl.yaml",
+    "task": "libero-max/libero-max-goal-akita-black-bowl-on-plate-receptacle-relocation-i00-standard"
+  },
+  {
+    "suite": "RoboCasa",
+    "name": "Plate the steak",
+    "goal": "Move the steak from the pan to the middle of the plate, and move your hand away.",
+    "file": "pnp_stove_to_counter",
+    "config": "rl.yaml",
+    "task": "robocasa/robocasa-pnp-stove-to-counter-i00-standard"
+  }
+]

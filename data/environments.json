@@ -1,0 +1,344 @@
+[
+  {
+    "id": "mw/drawer-open-v3",
+    "suite": "Meta-World",
+    "file": "drawer_open",
+    "name": "Open drawer"
+  },
+  {
+    "id": "casa/pnp-counter-to-sink",
+    "suite": "RoboCasa",
+    "file": "pnp_counter_to_sink",
+    "name": "Place in sink"
+  },
+  {
+    "id": "lmx/object-orange-juice-in-basket-illumination-switch",
+    "suite": "LIBERO-MAX",
+    "file": "object_orange_juice_in_basket_illumination_switch",
+    "name": "Pack juice"
+  },
+  {
+    "id": "casa365/turn-on-microwave",
+    "suite": "RoboCasa365",
+    "file": "turn_on_microwave",
+    "name": "Start microwave"
+  },
+  {
+    "id": "arc/fiber_bundling_09",
+    "suite": "RoboARC",
+    "file": "fiber_bundling_09",
+    "name": "Bundle fibers"
+  },
+  {
+    "id": "molmo/pick-and-place-color",
+    "suite": "MolmoSpaces",
+    "file": "pick_and_place_color",
+    "name": "Sort by color"
+  },
+  {
+    "id": "vlb/texas-holdem",
+    "suite": "VLABench",
+    "file": "texas_holdem",
+    "name": "Play poker"
+  },
+  {
+    "id": "arc/hedgehog_in_cage_02",
+    "suite": "RoboARC",
+    "file": "hedgehog_in_cage_02",
+    "name": "Free the hedgehog"
+  },
+  {
+    "id": "mw/assembly-v3",
+    "suite": "Meta-World",
+    "file": "assembly",
+    "name": "Assembly"
+  },
+  {
+    "id": "mw/basketball-v3",
+    "suite": "Meta-World",
+    "file": "basketball",
+    "name": "Basketball"
+  },
+  {
+    "id": "mw/bin-picking-v3",
+    "suite": "Meta-World",
+    "file": "bin_picking",
+    "name": "Bin picking"
+  },
+  {
+    "id": "mw/box-close-v3",
+    "suite": "Meta-World",
+    "file": "box_close",
+    "name": "Box close"
+  },
+  {
+    "id": "mw/button-press-v3",
+    "suite": "Meta-World",
+    "file": "button_press",
+    "name": "Button press"
+  },
+  {
+    "id": "mw/coffee-button-v3",
+    "suite": "Meta-World",
+    "file": "coffee_button",
+    "name": "Coffee button"
+  },
+  {
+    "id": "mw/coffee-pull-v3",
+    "suite": "Meta-World",
+    "file": "coffee_pull",
+    "name": "Coffee pull"
+  },
+  {
+    "id": "mw/coffee-push-v3",
+    "suite": "Meta-World",
+    "file": "coffee_push",
+    "name": "Coffee push"
+  },
+  {
+    "id": "mw/dial-turn-v3",
+    "suite": "Meta-World",
+    "file": "dial_turn",
+    "name": "Dial turn"
+  },
+  {
+    "id": "mw/disassemble-v3",
+    "suite": "Meta-World",
+    "file": "disassemble",
+    "name": "Disassemble"
+  },
+  {
+    "id": "mw/door-close-v3",
+    "suite": "Meta-World",
+    "file": "door_close",
+    "name": "Door close"
+  },
+  {
+    "id": "mw/door-lock-v3",
+    "suite": "Meta-World",
+    "file": "door_lock",
+    "name": "Door lock"
+  },
+  {
+    "id": "mw/door-open-v3",
+    "suite": "Meta-World",
+    "file": "door_open",
+    "name": "Door open"
+  },
+  {
+    "id": "mw/door-unlock-v3",
+    "suite": "Meta-World",
+    "file": "door_unlock",
+    "name": "Door unlock"
+  },
+  {
+    "id": "mw/drawer-close-v3",
+    "suite": "Meta-World",
+    "file": "drawer_close",
+    "name": "Drawer close"
+  },
+  {
+    "id": "mw/faucet-close-v3",
+    "suite": "Meta-World",
+    "file": "faucet_close",
+    "name": "Faucet close"
+  },
+  {
+    "id": "mw/faucet-open-v3",
+    "suite": "Meta-World",
+    "file": "faucet_open",
+    "name": "Faucet open"
+  },
+  {
+    "id": "mw/hammer-v3",
+    "suite": "Meta-World",
+    "file": "hammer",
+    "name": "Hammer"
+  },
+  {
+    "id": "mw/handle-press-v3",
+    "suite": "Meta-World",
+    "file": "handle_press",
+    "name": "Handle press"
+  },
+  {
+    "id": "mw/handle-pull-v3",
+    "suite": "Meta-World",
+    "file": "handle_pull",
+    "name": "Handle pull"
+  },
+  {
+    "id": "mw/hand-insert-v3",
+    "suite": "Meta-World",
+    "file": "hand_insert",
+    "name": "Insert hand"
+  },
+  {
+    "id": "mw/peg-insert-side-v3",
+    "suite": "Meta-World",
+    "file": "peg_insert_side",
+    "name": "Insert peg"
+  },
+  {
+    "id": "mw/lever-pull-v3",
+    "suite": "Meta-World",
+    "file": "lever_pull",
+    "name": "Lever pull"
+  },
+  {
+    "id": "mw/pick-out-of-hole-v3",
+    "suite": "Meta-World",
+    "file": "pick_out_of_hole",
+    "name": "Lift from hole"
+  },
+  {
+    "id": "mw/pick-place-wall-v3",
+    "suite": "Meta-World",
+    "file": "pick_place_wall",
+    "name": "Lift over wall"
+  },
+  {
+    "id": "mw/pick-place-v3",
+    "suite": "Meta-World",
+    "file": "pick_place",
+    "name": "Pick and place"
+  },
+  {
+    "id": "mw/plate-slide-v3",
+    "suite": "Meta-World",
+    "file": "plate_slide",
+    "name": "Plate slide"
+  },
+  {
+    "id": "mw/button-press-topdown-v3",
+    "suite": "Meta-World",
+    "file": "button_press_topdown",
+    "name": "Press from above"
+  },
+  {
+    "id": "mw/button-press-topdown-wall-v3",
+    "suite": "Meta-World",
+    "file": "button_press_topdown_wall",
+    "name": "Press over wall"
+  },
+  {
+    "id": "mw/button-press-wall-v3",
+    "suite": "Meta-World",
+    "file": "button_press_wall",
+    "name": "Press past wall"
+  },
+  {
+    "id": "mw/push-v3",
+    "suite": "Meta-World",
+    "file": "push",
+    "name": "Push"
+  },
+  {
+    "id": "mw/push-back-v3",
+    "suite": "Meta-World",
+    "file": "push_back",
+    "name": "Push back"
+  },
+  {
+    "id": "mw/push-wall-v3",
+    "suite": "Meta-World",
+    "file": "push_wall",
+    "name": "Push wall"
+  },
+  {
+    "id": "mw/reach-v3",
+    "suite": "Meta-World",
+    "file": "reach",
+    "name": "Reach"
+  },
+  {
+    "id": "mw/reach-wall-v3",
+    "suite": "Meta-World",
+    "file": "reach_wall",
+    "name": "Reach over wall"
+  },
+  {
+    "id": "mw/peg-unplug-side-v3",
+    "suite": "Meta-World",
+    "file": "peg_unplug_side",
+    "name": "Remove peg"
+  },
+  {
+    "id": "mw/shelf-place-v3",
+    "suite": "Meta-World",
+    "file": "shelf_place",
+    "name": "Shelf place"
+  },
+  {
+    "id": "mw/handle-press-side-v3",
+    "suite": "Meta-World",
+    "file": "handle_press_side",
+    "name": "Side handle press"
+  },
+  {
+    "id": "mw/handle-pull-side-v3",
+    "suite": "Meta-World",
+    "file": "handle_pull_side",
+    "name": "Side handle pull"
+  },
+  {
+    "id": "mw/plate-slide-back-side-v3",
+    "suite": "Meta-World",
+    "file": "plate_slide_back_side",
+    "name": "Slide back sideways"
+  },
+  {
+    "id": "mw/plate-slide-back-v3",
+    "suite": "Meta-World",
+    "file": "plate_slide_back",
+    "name": "Slide plate back"
+  },
+  {
+    "id": "mw/plate-slide-side-v3",
+    "suite": "Meta-World",
+    "file": "plate_slide_side",
+    "name": "Slide sideways"
+  },
+  {
+    "id": "mw/soccer-v3",
+    "suite": "Meta-World",
+    "file": "soccer",
+    "name": "Soccer"
+  },
+  {
+    "id": "mw/stick-pull-v3",
+    "suite": "Meta-World",
+    "file": "stick_pull",
+    "name": "Stick pull"
+  },
+  {
+    "id": "mw/stick-push-v3",
+    "suite": "Meta-World",
+    "file": "stick_push",
+    "name": "Stick push"
+  },
+  {
+    "id": "mw/sweep-v3",
+    "suite": "Meta-World",
+    "file": "sweep",
+    "name": "Sweep"
+  },
+  {
+    "id": "mw/sweep-into-v3",
+    "suite": "Meta-World",
+    "file": "sweep_into",
+    "name": "Sweep into"
+  },
+  {
+    "id": "mw/window-close-v3",
+    "suite": "Meta-World",
+    "file": "window_close",
+    "name": "Window close"
+  },
+  {
+    "id": "mw/window-open-v3",
+    "suite": "Meta-World",
+    "file": "window_open",
+    "name": "Window open"
+  }
+]

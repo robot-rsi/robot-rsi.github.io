@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="roborsi" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>RoboRSI</title>
+  <!-- The loop passes behind the foot of the arm. Both joints have transparent centers. -->
+  <path d="M29.15 18.01A13.4 13.4 0 0 1 25.31 25.09
+           M8.51 26.56A13.4 13.4 0 1 1 28.24 10
+           M30.12 5.1L28.24 10 23.34 8.12"
+        stroke="var(--priv, #d6603a)" stroke-width="2.4"/>
+  <g transform="translate(1.4 0) scale(1.04)" fill="var(--ink, #0f141a)">
+    <rect x="8.5" y="25.6" width="13" height="3.6" rx="1.8"/>
+    <rect x="12.6" y="10.7" width="4.8" height="11.6"/>
+    <g stroke="var(--ink, #0f141a)" fill="none" stroke-width="2.2">
+      <path d="M13.7 10.3L8.6 15.4" stroke-linecap="butt" stroke-width="4.4"/>
+      <path d="M10.3 17.1L6.9 13.7M10.3 17.1L8.5 18.9M6.9 13.7L5.1 15.5"/>
+      <circle cx="15" cy="24" r="2.4"/>
+      <circle cx="15" cy="9" r="2.4" stroke="var(--std, #2491a8)"/>
+    </g>
+  </g>
+</svg>

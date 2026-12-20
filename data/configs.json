@@ -1,0 +1,93 @@
+{
+  "efe": [
+    "configs/run/27b.yaml",
+    "configs/run/coevolve-probe.yaml",
+    "configs/run/coevolve.yaml",
+    "configs/run/coevolve_model.yaml",
+    "configs/run/easy.yaml",
+    "configs/run/neso/check/libero_spatial.yaml",
+    "configs/run/pear/check/libero.yaml",
+    "configs/run/pear/check/robodojo.yaml",
+    "configs/run/pear_perturb.yaml",
+    "configs/run/pear_unseen.yaml",
+    "configs/run/suites.yaml",
+    "eval.yaml",
+    "neso.yaml",
+    "rl.yaml"
+  ],
+  "embodiedbench": [
+    "eval.yaml",
+    "rl.yaml"
+  ],
+  "libero_plus": [
+    "eval.yaml"
+  ],
+  "liberosim": [
+    "configs/run/harness_eval_empty_s2_real2sim.yaml",
+    "configs/run/harness_eval_real2sim.yaml",
+    "configs/run/harness_loop_empty_s1_codex.yaml",
+    "configs/run/harness_loop_empty_s2_codex.yaml",
+    "configs/run/harness_loop_h0.yaml",
+    "configs/run/sim_build_empty_hdf5_video_s1_codex.yaml",
+    "configs/run/sim_build_empty_hdf5_video_s2_codex.yaml",
+    "configs/run/sim_build_empty_s1_codex.yaml",
+    "configs/run/sim_build_empty_s2_codex.yaml",
+    "configs/run/sim_build_empty_s2_real2sim.yaml",
+    "configs/run/sim_build_empty_v2_s1_codex.yaml",
+    "configs/run/sim_build_empty_v2_s2_codex.yaml",
+    "configs/run/sim_build_s1_codex.yaml",
+    "configs/run/sim_build_s1_opus.yaml",
+    "configs/run/sim_build_s1_real2sim.yaml",
+    "configs/run/sim_build_s2_codex.yaml",
+    "configs/run/sim_build_s2_opus.yaml",
+    "configs/run/sim_build_s2_real2sim.yaml",
+    "configs/run/sim_loop.yaml"
+  ],
+  "openrua": [
+    "eval.yaml",
+    "rl.yaml"
+  ],
+  "qa": [
+    "configs/run/arith-image.yaml",
+    "configs/run/arith.yaml",
+    "configs/run/chain.yaml",
+    "configs/run/gsm8k-sft.yaml",
+    "configs/run/gsm8k.yaml",
+    "configs/run/ledger.yaml"
+  ],
+  "real_fr3_cube": [
+    "configs/run/camera_fit_codex.yaml",
+    "configs/run/policy_code_codex.yaml",
+    "configs/run/policy_t1_robust_multi_agent_codex.yaml",
+    "configs/run/policy_t1_robust_multi_baseline.yaml",
+    "configs/run/policy_t1_robust_single_agent_codex.yaml",
+    "configs/run/policy_t1_robust_single_baseline.yaml",
+    "configs/run/policy_video.yaml",
+    "configs/run/policy_video_probe.yaml",
+    "configs/run/sim_build_codex.yaml"
+  ],
+  "aspire": [
+    "configs/run/aspire.yaml",
+    "configs/run/loop.yaml"
+  ],
+  "autoresearch": [
+    "configs/run/autoresearch.yaml"
+  ],
+  "circle_pack": [
+    "configs/run/alphaevolve.yaml"
+  ],
+  "enpire": [
+    "configs/run/enpire-cam.yaml",
+    "configs/run/enpire.yaml",
+    "configs/run/reward.yaml"
+  ],
+  "neso": [
+    "run.yaml"
+  ],
+  "pear": [
+    "run.yaml"
+  ],
+  "real2sim2real": [
+    "run.yaml"
+  ]
+}
