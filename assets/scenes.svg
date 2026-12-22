@@ -166,4 +166,20 @@
       <circle cx="112" cy="86" r="7" fill="#fff"/>
     </g>
   </symbol>
+  <symbol id="compute" viewBox="0 0 240 155">
+    <use href="#base"/>
+    <g fill="none" stroke="#253747" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <g id="rack">
+        <path d="m52 85 62-29 69 32v15l-62 29-69-32Z" fill="#b6d0df"/>
+        <path d="m52 85 62-29 69 32-62 29Z" fill="#f6fbff"/>
+        <path d="m121 117 62-29v15l-62 29Z" fill="#71cdd9"/>
+        <path d="m76 104 35 16"/>
+        <circle cx="63" cy="98" r="3.3" fill="#ff9869"/>
+      </g>
+      <use href="#rack" y="-20"/>
+      <use href="#rack" y="-40"/>
+      <path d="m86 46 28-13 32 15-28 13Z" fill="#ffad83"/>
+      <path d="m91 38-8-4m18 0-8-4m34 31 8 4m2-11 9 4M92 52l-8 4m18 1-8 4m35-25 8-4m2 10 9-4"/>
+    </g>
+  </symbol>
 </svg>

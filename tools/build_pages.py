@@ -1,10 +1,41 @@
 """Rebuild the standalone pages using the same navigation and sections as the homepage."""
 
-from pathlib import Path
+import json
 import re
+from pathlib import Path
+
+from support import render_support
+from task_map import overview
+from sync_environments import control_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
 home = (ROOT / "index.html").read_text()
+# Render the tab icon from the same orange loop and robot arm as the wordmark.
+mark = (ROOT / "assets/roborsi.svg").read_text().replace(' id="roborsi"', '')
+mark = mark.replace('<title>RoboRSI</title>', '<title>RoboRSI</title>\n  <rect width="32" height="32" rx="8" fill="#0f141a"/>')
+for color, value in [('ink', '#f4f6f9'), ('priv', '#ff7b4f'), ('std', '#4fc1d4')]:
+    mark = re.sub(rf'var\(--{color}, [^)]+\)', value, mark)
+(ROOT / "assets/mark.svg").write_text(mark)
+coverage = json.loads((ROOT / "data/coverage.json").read_text())
+collections = coverage['collections']
+totals = {key: sum(row[3] for row in source['catalog']) for key, source in collections.items()}
+for source in collections.values():
+    selected = {row[0]: row[-1] for row in source['rows']}
+    subset = {env: n for env, _, n, _ in source['catalog'] if n}
+    if selected != subset or sum(subset.values()) != sum(source['splits']):
+        raise ValueError(f"Split total mismatch for {source['name']}")
+    if any(n > total or bases > total for _, bases, n, total in source['catalog']):
+        raise ValueError(f"Invalid catalog counts for {source['name']}")
+environments = json.loads((ROOT / "data/environments.json").read_text())
+home = re.sub(r'(<span id="hero-task-count">)[^<]*', rf'\g<1>{sum(totals.values()):,} tasks', home)
+efe = json.loads((ROOT / 'data/task-index.json').read_text())['efe']
+if (efe.get('controls') != control_tasks(efe['rows'], environments)
+        or len(efe['controls']) != coverage['native']['vla']):
+    raise ValueError('Refresh the VLA mapping with tools/sync_coverage.py')
+start = home.index('\n', home.index('    <section class="section band" id="experience">'))
+end = home.index('    </section>', start)
+home = home[:start] + '\n' + overview(coverage, totals) + '\n' + home[end:]
+(ROOT / "index.html").write_text(home)
 
 
 def part(start, end):
@@ -25,8 +56,11 @@ def page(name, title, script, content, dialogs=""):
         "<body>", f'<body class="standalone {name}-page">'
     )
     if name == "guide":
-        head = head.replace("</head>", '  <link rel="stylesheet" href="assets/guide.css?v=33">\n</head>')
-    body = content if name == "guide" else content.replace("<h2>", "<h1>", 1).replace("</h2>", "</h1>", 1)
+        head = re.sub(r'assets/guide\.js\?v=\d+', 'assets/guide.js?v=48', head)
+        head = head.replace("</head>", '  <link rel="stylesheet" href="assets/guide.css?v=48">\n</head>')
+    if name == "coverage":
+        head = head.replace("</head>", '  <link rel="stylesheet" href="assets/coverage.css?v=42">\n</head>')
+    body = content if name == "guide" else content.replace("<h2", "<h1", 1).replace("</h2>", "</h1>", 1)
     footer = part("  <footer", '  <dialog class="ol-card" id="demo"')
     repo = home[home.index('  <dialog class="ol-card" id="repo"') :]
     html = head + nav(name) + "  <main>\n" + body + "  </main>\n\n" + footer + dialogs + repo
@@ -69,36 +103,7 @@ page(
 """,
 )
 
-cards = part('      <div class="experience-grid">', "    </section>").replace("#configure", "#collection")
-search = part('    <div class="catalog-tools">', '    <div id="all-tasks">')
-page(
-    "experience",
-    "Experience",
-    "experience",
-    """    <section class="section" id="experience">
-      <div class="sec-head">
-        <div class="sec-title"><h2>Learn from diverse experience</h2></div>
-        <a class="doc-link" href="builder.html?goal=model&tasks=my-harbor">Use your own tasks ↗</a>
-      </div>
-"""
-    + cards
-    + """      <div id="collection">
-        <div class="collection-toolbar">
-        <div class="collection-head">
-          <h2 id="collection-title">Simulator tasks</h2>
-"""
-    + search
-    + """        </div>
-        <div class="collection-actions">
-          <button id="clear-all" class="link-btn">Clear selection</button>
-          <button id="add-all" class="link-btn">Add all</button>
-          <a id="build-selection" class="btn primary" href="builder.html">Build recipe →</a>
-        </div>
-        </div>
-        <div id="all-tasks"></div>
-      </div>
-    </section>
-""",
-)
+page("coverage", "Task library", "coverage",
+     (ROOT / "tools/coverage.html").read_text().replace('<!-- integrations -->', render_support(coverage)))
 
 page("guide", "Training guide", "guide", (ROOT / "tools/guide.html").read_text())

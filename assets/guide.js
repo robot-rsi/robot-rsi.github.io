@@ -1,13 +1,14 @@
+import {logo,dataLogo,modelLogo} from './logos.js?v=45';
 import './shared.js?v=33';
-import { $, $$, icon, loadEnvironments, drawing, taskTitle, preview } from './components.js?v=33';
-import { makeLibrary, methods, goals, isEval, examples, example } from './recipes.js?v=33';
-import { revision } from './catalog.js?v=33';
-import { readRecipe,recipeQuery } from './state.js?v=33';
-import { compile } from './compiler.js?v=33';
-import { downloadLink, install, inspect, sourceUrl, plan } from './run.js?v=33';
+import { $, $$, icon, loadEnvironments, drawing, methodMark, experienceTitle, preview } from './components.js?v=46';
+import { makeLibrary, methods, goals, isEval, examples, example } from './recipes.js?v=42';
+import { tracks,recipes,labels } from './blocks.js?v=46';
+import { readBuild,recipeQuery } from './state.js?v=46';
+import { compile } from './compiler.js?v=45';
+import { downloadLink, install, inspect, sourceUrl, plan } from './run.js?v=45';
 
 const library=makeLibrary(await loadEnvironments());
-const state=readRecipe(library);
+const state=readBuild(library);
 const query=recipeQuery(state);
 const main=$('#instructions'),rail=$('.guide-rail');
 let commands=0;
@@ -53,27 +54,39 @@ function extra(parent,title,text) {
   return details;
 }
 function setup(p) {
-  const section=step('Install RoboRSI','Start in the repository root on Linux with uv installed.');
-  extra(section,'New checkout · GitHub access required',p.clone);
+  const section=step('Install RoboRSI',p.installNote);
+  const checkout=block(section,'div','checkout-links');
+  const clone=block(checkout,'code','',p.clone);
+  clone.id='checkout-commands';
+  clone.hidden=true;
+  const copy=block(checkout,'button','link-btn','Copy checkout commands');
+  copy.insertAdjacentHTML('afterbegin',icon('copy'));
+  copy.dataset.copy=clone.id;
+  link(checkout,'Matching source ↗',sourceUrl('README.md',p.revision));
+  if (p.trainer) link(section,'SkyRL setup ↗',p.trainer);
+  if (p.quickstart) link(section,'Fast-RUA setup · Steps 1–8 ↗',sourceUrl(p.quickstart,p.revision));
   code(section,p.install);
   if(p.build) code(section,p.build,'Copy image build command');
 }
 function firstRun() {
   setup(install());
-  const check=step('Check the example','Read the resolved configuration without starting a trial.');
+  const check=step('Check the example');
   code(check,'cd examples/minimal\nruainfra run --config run.yaml --explain');
   const run=step('Run four rounds','This local example runs in the current process without isolation.');
   code(run,'ruainfra run --config run.yaml');
-  const results=step('Inspect the result','Find the chosen version in summary.json or print the version graph.');
+  const results=step('Inspect the result');
   code(results,inspect('runs'));
   const pane=block(rail,'div','guide-tile');
-  block(pane,'h2','','A first loop');
-  block(pane,'div','local-label','CPU only · No API key');
-  block(pane,'p','','One number, four rounds. The gate keeps the version closest to 7.');
+  const heading=block(pane,'h2','','A first loop');
+  const source=link(heading,'',sourceUrl('examples/minimal/run.yaml'),'icon-btn');
+  source.title='View example on GitHub';
+  source.setAttribute('aria-label',source.title);
+  source.innerHTML='<svg aria-hidden="true"><use href="#github"/></svg>';
   const plot=block(pane,'div','trace');
   plot.setAttribute('role','group');
-  plot.setAttribute('aria-label','Example validation scores by round');
+  plot.setAttribute('aria-label','Validation scores by round. The value closest to 7 wins.');
   const detail=block(pane,'div','score');
+  detail.setAttribute('aria-live','polite');
   const values=[0,2,4,6,4];
   values.forEach((val,i)=>{
     const b=block(plot,'button');
@@ -87,11 +100,15 @@ function firstRun() {
     };
     if (i===3) b.click();
   });
-  link(pane,'View example source ↗',sourceUrl('examples/minimal/run.yaml'));
   link(rail,'Run my recipe →','#run','btn primary');
 }
 function recipeRun() {
-  const result=state.missing?null:compile(state);
+  const result=compile(state);
+  if (!state.tasks.length) {
+    step('Finish your recipe','Choose one or more tasks to continue.');
+    link(main,'Open builder →','builder.html?'+query,'btn primary');
+    return;
+  }
   if (!result) {
     step('Confirm your input paths','Custom paths stay in the tab where you entered them. Re-enter them in Settings to continue.');
     link(main,'Open builder →','builder.html?'+query,'btn primary');
@@ -99,14 +116,21 @@ function recipeRun() {
   }
   const p=plan(state);
   const pane=block(rail,'div','guide-tile');
-  block(pane,'h2','',goals[state.goal]);
+  const b=state.blocks;
+  block(pane,'h2','',b?tracks[b.track].name:goals[state.goal]);
   const recipe=block(pane,'div','mini-stack');
-  for (const [label,visual] of [[taskTitle(state),preview(state.tasks[0])],[methods[state.method].name,icon('flask')],[state.model,icon('chip')]]) {
+  const experience=b?.data==='episodes'?(state.tasks.length>1?state.tasks.length+' EFE tasks':
+    state.tasks[0].suite+' · '+state.tasks[0].name):experienceTitle(state);
+  const model=b?[...new Set(tracks[b.track].fields.map(k=>labels[b[k]]))].join(' · '):state.model;
+  const method=b?recipes[b.recipe].name:methods[state.method].name;
+  const stack=[[experience,dataLogo(b?.data)||preview(state.tasks[0])],
+    [method,methodMark(b?.recipe||state.method)],[model,modelLogo(b?.model)||logo(b?.base)||icon('chip')]];
+  for (const [label,visual] of stack) {
     const el=block(recipe,'div','');
     el.innerHTML=visual;
     block(el,'b','',label);
   }
-  block(pane,'p','',state.counts.map(([label,n])=>label+' × '+n).join(' · '));
+  if (state.counts.length) block(pane,'p','',state.counts.map(([label,n])=>label+' × '+n).join(' · '));
   link(pane,'Edit recipe →','builder.html?'+query,'btn');
   const needs=block(rail,'div','requirements');
   block(needs,'h3','','Requirements');
@@ -115,20 +139,21 @@ function recipeRun() {
     el.innerHTML=icon('check');
     block(el,'span','',r);
   }
-  for (const f of result.files) link(needs,f.file.split('/').pop()+' ↗',sourceUrl(f.file));
-  if (state.method==='titan') link(needs,'TorchTitan setup ↗',sourceUrl('ruainfra/improver/torchtitan/README.md'));
-  if (p.needs.includes('SkyRL')) link(needs,'SkyRL setup ↗',sourceUrl('ruainfra/improver/skyrl/README.md'));
+  for (const f of result.files) link(needs,f.file.split('/').pop()+' ↗',sourceUrl(f.file,p.revision));
+  if (state.method==='titan' || b?.backend==='titan') link(needs,'TorchTitan setup ↗',
+    sourceUrl(p.revision?'ruainfra/improver/trainer/torchtitan/README.md':'ruainfra/improver/torchtitan/README.md',p.revision));
+  if (p.needs.includes('SkyRL')) link(needs,'SkyRL setup ↗',sourceUrl(p.quickstart?'ruainfra/trainer/skyrl/README.md':p.revision?'ruainfra/improver/trainer/skyrl/README.md':'ruainfra/improver/skyrl/README.md',p.revision));
   if (!p.project && state.tasks[0].kind==='harbor') {
     const task=state.tasks[0];
     const folder=task.id==='my-harbor'?state.runs[0].file.split('/').slice(0,-1).join('/'):'benchmarks/'+task.base.split('/')[0];
     link(needs,'Harbor setup ↗',sourceUrl(folder+'/README.md'));
   }
-  if (p.project) link(needs,'Data preparation ↗',sourceUrl(p.project+'/README.md'));
+  if (p.project) link(needs,'Data preparation ↗',sourceUrl(p.project+'/README.md',p.revision));
   setup(p);
   if (p.notes.length || p.commands.length || Object.keys(p.paths).length) {
     const prep=step('Prepare inputs');
     for(const text of p.notes) block(prep,'p','',text);
-    if (p.project) link(prep,'Data preparation ↗',sourceUrl(p.project+'/README.md'),'doc-link mobile-link');
+    if (p.project) link(prep,'Data preparation ↗',sourceUrl(p.project+'/README.md',p.revision),'doc-link mobile-link');
     if (Object.keys(p.paths).length) {
       const details=extra(prep,'Input paths');
       details.open=state.tasks[0].source==='own';
@@ -140,10 +165,12 @@ function recipeRun() {
     if (p.commands.length) code(prep,p.commands.join('\n'),'Copy preparation commands');
   }
   if (p.serve) {
-    const section=step('Start the model server','Run vLLM in a separate terminal on the same GPU host.');
+    const section=step('Start the model server',p.serverNote || 'Run vLLM in a separate terminal on the same GPU host.');
     code(section,p.serve,'Copy server command');
-    block(section,'p','','Back in your training terminal');
-    code(section,p.connect);
+    if (p.connect) {
+      block(section,'p','','Back in your training terminal');
+      code(section,p.connect);
+    }
   }
   const save=step(result.files.length>1?'Save both files':'Save the recipe','Place the YAML in the repository root.');
   for (const f of result.files) {
@@ -159,7 +186,12 @@ function recipeRun() {
   code(start,result.check,'Copy check command');
   code(start,result.run,'Copy run command');
   extra(start,'Write YAML and run in one command',result.command);
-  const final=step('Inspect the result','Read the latest run graph and follow each gate decision.');
+  if (state.preset?.cli) {
+    const summary=step('Inspect the result');
+    code(summary,'latest=$(ls -dt '+result.files[0].results+'/run-*/ | head -n 1)\ncat "$latest/summary.json"');
+    return;
+  }
+  const final=step('Inspect the result');
   code(final,inspect(result.files.at(-1).results));
 }
 function reference() {
@@ -169,7 +201,8 @@ function reference() {
     link(nav,title+' ↗',sourceUrl('docs/user-guide/'+file+'.md'));
   }
   link(nav,'TorchTitan RL & SFT ↗',sourceUrl('ruainfra/improver/torchtitan/README.md'));
-  block(nav,'p','rev','Revision '+revision.slice(0,9));
+  link(nav,'Run configs →','coverage.html#configs');
+  link(nav,'Task collections →','coverage.html#collections');
   link(rail,'Build a recipe →','builder.html','btn primary');
   const loops=step('How a loop works');
   const flow=block(loops,'div','loop-cards');
@@ -189,50 +222,10 @@ function reference() {
   const recipes=step('Recipe examples');
   const cards=block(recipes,'div','example-links');
   for(const key of Object.keys(examples)) link(cards,examples[key][0]+' →','builder.html?'+recipeQuery(example(library,key)));
-  const catalog=extra(recipes,'All source configurations');
-  const pattern=block(catalog,'input');
-  pattern.type='search';pattern.placeholder='Find a configuration';
-  pattern.setAttribute('aria-label',pattern.placeholder);
-  const list=block(catalog,'div','config-list');
-  fetch('data/configs.json?v=33').then(r=>r.json()).then(groups=>{
-    const files=Object.entries(groups).flatMap(([key,files])=>files.map(file=>{
-      const dir=Object.hasOwn(examples,key)?'recipes/experimental/':'benchmarks/';
-      return dir+key+'/'+file;
-    }));
-    pattern.oninput=()=>{
-      const q=pattern.value.toLowerCase().trim();
-      list.replaceChildren();
-      for(const file of files.filter(f=>f.toLowerCase().includes(q))) {
-        const item=extra(list,file);
-        link(item,'View source ↗',sourceUrl(file));
-        code(item,'ruainfra run --config '+file+' --explain');
-      }
-      if (!list.children.length) list.textContent='No matching configurations.';
-    };
-    pattern.oninput();
-  }).catch(()=>{list.textContent='Could not load source configurations.';});
-  const folders=step('Harbor task splits');
-  const selects=block(folders,'div','split-selects');
-  const name=block(selects,'select'),split=block(selects,'select'),search=block(folders,'input');
-  search.placeholder='Filter task IDs';search.type='search';search.setAttribute('aria-label',search.placeholder);
-  name.setAttribute('aria-label','Task collection');split.setAttribute('aria-label','Split');
-  const ids=block(folders,'div','split-list');
-  fetch('data/splits.json?v=33').then(r=>r.json()).then(data=>{
-    for (const key of Object.keys(data)) name.add(new Option(({efe:'EFE',openrua:'OpenRUA',embodiedbench:'EmbodiedBench'})[key]||key,key));
-    function render() {
-      const items=data[name.value][split.value].filter(x=>x.toLowerCase().includes(search.value.toLowerCase()));
-      ids.replaceChildren();
-      items.forEach(item=>block(ids,'code','',item));
-      if (!items.length) ids.textContent='No matching tasks.';
-    }
-    name.onchange=()=>{
-      split.replaceChildren();
-      Object.entries(data[name.value]).forEach(([key,items])=>split.add(new Option(key+' · '+items.length,key)));
-      render();
-    };
-    split.onchange=search.oninput=render;
-    name.onchange();
-  }).catch(()=>{ids.textContent='Could not load task splits.';});
+  const tasks=step('Tasks and data');
+  const links=block(tasks,'div','example-links');
+  link(links,'Explore tasks →','coverage.html#tasks');
+  link(links,'Training data →','coverage.html#demonstrations');
 }
 function render() {
   const key=location.hash.slice(1);

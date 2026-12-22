@@ -1,0 +1,247 @@
+collection,grouping,environment,base_groups,default_tasks,catalog_tasks
+Embodied First Exam,suites,ABC Sim,29,0,29
+Embodied First Exam,suites,AM-Bench,9,0,9
+Embodied First Exam,suites,AutoBio,9,0,9
+Embodied First Exam,suites,BEHAVIOR-1K,100,0,100
+Embodied First Exam,suites,BiGym 2.0,13,0,13
+Embodied First Exam,suites,DexHand,30,0,30
+Embodied First Exam,suites,DexJoCo,11,0,11
+Embodied First Exam,suites,DexToolBench,21,0,21
+Embodied First Exam,suites,Embodied Olympics - Fun,79,0,79
+Embodied First Exam,suites,Embodied Olympics - Match,14,0,14
+Embodied First Exam,suites,Embodied Safety Exam,72,0,72
+Embodied First Exam,suites,EmbodiedSWE,24,0,24
+Embodied First Exam,suites,HumanCLAW,55,0,55
+Embodied First Exam,suites,HumanoidBench,10,0,10
+Embodied First Exam,suites,iSpatialGym,12,0,12
+Embodied First Exam,suites,KinDER,5,0,5
+Embodied First Exam,suites,LabUtopia,9,0,9
+Embodied First Exam,suites,LIBERO-MAX,64,57,64
+Embodied First Exam,suites,ManiGuard,30,0,30
+Embodied First Exam,suites,MetaWorld+,50,0,50
+Embodied First Exam,suites,MolmoSpaces,8,0,8
+Embodied First Exam,suites,MuJoCo Playground,13,0,13
+Embodied First Exam,suites,MyoSuite,22,0,22
+Embodied First Exam,suites,Panda Dynamic Scenes,25,0,25
+Embodied First Exam,suites,RoboARC,106,0,106
+Embodied First Exam,suites,RoboCasa,29,27,29
+Embodied First Exam,suites,RoboCasa-GR1,24,0,24
+Embodied First Exam,suites,RoboCasa365,50,0,50
+Embodied First Exam,suites,RoboDojo,54,0,54
+Embodied First Exam,suites,roboEngineer,30,0,30
+Embodied First Exam,suites,RoboLab,53,0,53
+Embodied First Exam,suites,RoboPaint,43,0,43
+Embodied First Exam,suites,RoboTwin 2.0,47,0,47
+Embodied First Exam,suites,RoboWits,15,0,15
+Embodied First Exam,suites,VLABench,36,0,36
+Embodied First Exam,suites,YAMLab,10,0,10
+RoboWild,scenes,scene01,9,12,12
+RoboWild,scenes,scene02,12,18,18
+RoboWild,scenes,scene03,11,11,11
+RoboWild,scenes,scene04,10,16,16
+RoboWild,scenes,scene05,13,13,13
+RoboWild,scenes,scene06,7,13,13
+RoboWild,scenes,scene07,4,4,4
+RoboWild,scenes,scene08,6,6,6
+RoboWild,scenes,scene09,11,17,17
+RoboWild,scenes,scene10,7,10,10
+RoboWild,scenes,scene11,4,4,4
+RoboWild,scenes,scene12,6,9,9
+RoboWild,scenes,scene13,3,6,6
+RoboWild,scenes,scene14,4,4,4
+RoboWild,scenes,scene15,3,3,3
+RoboWild,scenes,scene16,3,6,6
+RoboWild,scenes,scene17,2,2,2
+RoboWild,scenes,scene18,6,9,9
+RoboWild,scenes,scene19,6,6,6
+RoboWild,scenes,scene20,7,7,7
+RoboWild,scenes,scene21,9,12,12
+RoboWild,scenes,scene22,11,17,17
+RoboWild,scenes,scene23,9,15,15
+RoboWild,scenes,scene24,3,3,3
+RoboWild,scenes,scene25,4,7,7
+RoboWild,scenes,scene26,9,15,15
+RoboWild,scenes,scene27,7,13,13
+RoboWild,scenes,scene28,7,7,7
+RoboWild,scenes,scene29,6,12,12
+RoboWild,scenes,scene30,9,15,15
+RoboWild,scenes,scene31,6,9,9
+RoboWild,scenes,scene32,3,6,6
+RoboWild,scenes,scene33,3,6,6
+RoboWild,scenes,scene34,7,7,7
+RoboWild,scenes,scene35,4,7,7
+RoboWild,scenes,scene36,3,6,6
+RoboWild,scenes,scene37,2,5,5
+RoboWild,scenes,scene38,3,3,3
+EmbodiedBench · Navigation,scenes,FloorPlan11,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan12,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan13,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan14,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan15,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan16,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan17,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan18,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan19,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan20,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan21,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan211,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan212,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan213,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan214,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan215,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan216,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan217,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan218,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan219,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan22,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan220,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan221,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan222,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan223,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan224,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan225,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan226,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan227,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan228,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan229,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan23,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan230,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan24,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan25,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan26,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan27,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan28,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan29,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan30,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan311,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan312,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan313,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan314,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan315,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan316,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan317,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan318,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan319,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan320,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan321,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan322,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan323,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan324,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan325,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan326,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan327,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan328,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan329,1,5,5
+EmbodiedBench · Navigation,scenes,FloorPlan330,1,5,5
+EmbodiVerse L1,embodiments,E001 · Franka Panda,1,1,1
+EmbodiVerse L1,embodiments,E002 · Franka Panda Cobot Pump,1,1,1
+EmbodiVerse L1,embodiments,E004 · UR5e Shadow Hand,1,1,1
+EmbodiVerse L1,embodiments,E005 · X Arm7 Aero Hand,1,1,1
+EmbodiVerse L1,embodiments,E006 · KUKA Iiwa7 LEAP Hand,1,1,1
+EmbodiVerse L1,embodiments,E007 · Franka Panda Allegro V5,1,1,1
+EmbodiVerse L1,embodiments,E008 · Sphinx Hand,1,1,1
+EmbodiVerse L1,embodiments,E010 · X Arm7 HASHI,1,1,1
+EmbodiVerse L1,embodiments,E012 · Franka Panda Spi Robs,1,1,1
+EmbodiVerse L1,embodiments,E013 · Rainbow RBY1 A,1,1,1
+EmbodiVerse L1,embodiments,E014 · ARXA Cone,1,1,1
+EmbodiVerse L1,embodiments,E015 · Dual Arm Mobile Manipulator,1,1,1
+EmbodiVerse L1,embodiments,E016 · Hello Robot Stretch4,1,1,1
+EmbodiVerse L1,embodiments,E017 · Unitree B1 Z1,1,1,1
+EmbodiVerse L1,embodiments,E018 · Spot Arm,1,1,1
+EmbodiVerse L1,embodiments,E019 · Microduck,1,1,1
+EmbodiVerse L1,embodiments,E020 · Phantom X Hexapod,1,1,1
+EmbodiVerse L1,embodiments,E021 · Unitree G1 Dex3,1,1,1
+EmbodiVerse L1,embodiments,E022 · Unitree H2 Inspire,1,1,1
+EmbodiVerse L1,embodiments,E024 · Drill Pipe Handling System,1,1,1
+EmbodiVerse L1,embodiments,E025 · ABBIRB6700,1,1,1
+EmbodiVerse L1,embodiments,E026 · Juki AMS221 F,1,1,1
+EmbodiVerse L1,embodiments,E029 · Haas DT1,1,1,1
+EmbodiVerse L1,embodiments,E030 · Schmidt Servo Press616,1,1,1
+EmbodiVerse L1,embodiments,E031 · Counterbalance Forklift,1,1,1
+EmbodiVerse L1,embodiments,E032 · Kr AZ64431,1,1,1
+EmbodiVerse L1,embodiments,E033 · Vanderlande Bagload,1,1,1
+EmbodiVerse L1,embodiments,E034 · Towbarless Aircraft Tractor,1,1,1
+EmbodiVerse L1,embodiments,E035 · Toyota RRE160 H,1,1,1
+EmbodiVerse L1,embodiments,E036 · Toyota Turret Forklift,1,1,1
+EmbodiVerse L1,embodiments,E037 · Combilift C4000 E,1,1,1
+EmbodiVerse L1,embodiments,E038 · Manitou Telehandler,1,1,1
+EmbodiVerse L1,embodiments,E039 · Automated Parking System,1,1,1
+EmbodiVerse L1,embodiments,E040 · Mecalux SCX,1,1,1
+EmbodiVerse L1,embodiments,E041 · Branching Conveyor System,1,1,1
+EmbodiVerse L1,embodiments,E043 · Ship To Shore Crane,1,1,1
+EmbodiVerse L1,embodiments,E044 · Overhead Bridge Crane,1,1,1
+EmbodiVerse L1,embodiments,E045 · Harbor Slewing Crane,1,1,1
+EmbodiVerse L1,embodiments,E046 · Gantry Crane,1,1,1
+EmbodiVerse L1,embodiments,E047 · Tower Crane,1,1,1
+EmbodiVerse L1,embodiments,E048 · Truck Mounted Crane,1,1,1
+EmbodiVerse L1,embodiments,E049 · VMTCET200,1,1,1
+EmbodiVerse L1,embodiments,E050 · Wheeled Demolition Robot,1,1,1
+EmbodiVerse L1,embodiments,E051 · Wheeled Breaker Carrier,1,1,1
+EmbodiVerse L1,embodiments,E053 · Single Drum Road Roller,1,1,1
+EmbodiVerse L1,embodiments,E054 · Dump Truck,1,1,1
+EmbodiVerse L1,embodiments,E058 · Vogele Super1800 Dash5 X,1,1,1
+EmbodiVerse L1,embodiments,E059 · Falcon100,1,1,1
+EmbodiVerse L1,embodiments,E060 · Built Robotics RPD35,1,1,1
+EmbodiVerse L1,embodiments,E061 · Built Robotics RPS25,1,1,1
+EmbodiVerse L1,embodiments,E062 · FBR Hadrian X,1,1,1
+EmbodiVerse L1,embodiments,E063 · Hilti Jaibot,1,1,1
+EmbodiVerse L1,embodiments,E064 · AES Maximo,1,1,1
+EmbodiVerse L1,embodiments,E065 · Okibo EG6,1,1,1
+EmbodiVerse L1,embodiments,E066 · Smartlift SL608 HLE,1,1,1
+EmbodiVerse L1,embodiments,E067 · Sandvik DS412i,1,1,1
+EmbodiVerse L1,embodiments,E069 · Westinghouse Pegasys,1,1,1
+EmbodiVerse L1,embodiments,E074 · Heil Sentien ASL,1,1,1
+EmbodiVerse L1,embodiments,E075 · Winch Snow Groomer,1,1,1
+EmbodiVerse L1,embodiments,E076 · X Human Lingkong K3,1,1,1
+EmbodiVerse L1,embodiments,E078 · Forestry Forwarder,1,1,1
+EmbodiVerse L1,embodiments,E079 · Ponsse Scorpion King H7,1,1,1
+EmbodiVerse L1,embodiments,E080 · Woody1 Tree Climbing Pruner,1,1,1
+EmbodiVerse L1,embodiments,E083 · Ripe Robotics Eve Mk5,1,1,1
+EmbodiVerse L1,embodiments,E084 · DFKI Shivaa,1,1,1
+EmbodiVerse L1,embodiments,E086 · Mammotion Yuka Sweeper,1,1,1
+EmbodiVerse L1,embodiments,E087 · DVRK Dual PSM,1,1,1
+EmbodiVerse L1,embodiments,E089 · Aescape Massage System,1,1,1
+EmbodiVerse L1,embodiments,E090 · Toyota HSRB,1,1,1
+EmbodiVerse L1,embodiments,E091 · ADA Wheelchair,1,1,1
+EmbodiVerse L1,embodiments,E093 · Nordic Dino WB Electric,1,1,1
+EmbodiVerse L1,embodiments,E094 · Saros Z70 Inspired,1,1,1
+EmbodiVerse L1,embodiments,E096 · Karcher CW3,1,1,1
+EmbodiVerse L1,embodiments,E097 · Magirus M32 L,1,1,1
+EmbodiVerse L1,embodiments,E098 · Rosenbauer Panther6x6 Stinger54,1,1,1
+EmbodiVerse L1,embodiments,E099 · Shark Colossus,1,1,1
+EmbodiVerse L1,embodiments,E102 · Teodor EVO,1,1,1
+EmbodiVerse L1,embodiments,E103 · Canadarm2 Dextre,1,1,1
+EmbodiVerse L1,embodiments,E106 · Astrobee Three Finger,1,1,1
+EmbodiVerse L1,embodiments,E107 · Lunar Excavator,1,1,1
+EmbodiVerse L1,embodiments,E112 · NASAARMADAS,1,1,1
+EmbodiVerse L1,embodiments,E113 · Apollo Lunar Module,1,1,1
+EmbodiVerse L1,embodiments,E120 · Seaeye Falcon HLK43000,1,1,1
+EmbodiVerse L1,embodiments,E121 · Clearbot Class3,1,1,1
+EmbodiVerse L1,embodiments,E123 · Erickson S64 E Air Crane,1,1,1
+EmbodiVerse L1,embodiments,E124 · M600 Spi Robs,1,1,1
+EmbodiVerse L1,embodiments,E125 · M600 Sling,1,1,1
+EmbodiVerse L1,embodiments,E127 · UMI On Air,1,1,1
+EmbodiVerse L1,embodiments,E128 · FA Hexa Viper X300 Vacuum,1,1,1
+EmbodiVerse L1,embodiments,E129 · M4 Morphobot,1,1,1
+EmbodiVerse L1,embodiments,E131 · CMUHEBI Snake,1,1,1
+EmbodiVerse L1,embodiments,E132 · Olympus Jumping Robot,1,1,1
+EmbodiVerse L1,embodiments,E133 · Tesla Roadster Thruster Concept,1,1,1
+EmbodiVerse L1,embodiments,E134 · Doc Ock,1,1,1
+EmbodiVerse L1,embodiments,E135 · Array Bot,1,1,1
+EmbodiVerse L1,embodiments,E136 · Handroid,1,1,1
+EmbodiVerse L1,embodiments,E137 · Detachable Crawling Hand,1,1,1
+EmbodiVerse L1,embodiments,E138 · Modular Foldable Surface,1,1,1
+ALE Robotics,platforms,arm,27,27,27
+ALE Robotics,platforms,ground,8,8,8
+ALE Robotics,platforms,hand,6,6,6
+ALE Robotics,platforms,humanoid,5,5,5
+ALE Robotics,platforms,quadruped,6,6,6
+ALE Robotics,platforms,soft,4,4,4
+ALE Robotics,platforms,space,5,5,5
+ALE Robotics,platforms,swarm,2,2,2
+ALE Robotics,platforms,uav,6,6,6
+ALE Robotics,platforms,underwater,4,4,4
+OpenRUA · LIBERO,suites,libero_10,10,10,10
+OpenRUA · LIBERO,suites,libero_goal,10,10,10
+OpenRUA · LIBERO,suites,libero_object,10,10,10
+OpenRUA · LIBERO,suites,libero_spatial,10,10,10

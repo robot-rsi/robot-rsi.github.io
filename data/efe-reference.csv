@@ -1,0 +1,37 @@
+suite,paper_tasks,core_tasks,github_tasks,standard,privileged,realtime,mode_directories,roborsi_default_tasks
+ABC Sim,29,0,29,29,29,2,60,0
+AM-Bench,9,2,9,9,8,0,17,0
+AutoBio,9,0,9,9,9,0,18,0
+BEHAVIOR-1K,100,71,100,100,100,0,200,0
+BiGym 2.0,13,10,13,13,13,13,39,0
+DexHand,30,23,30,30,30,0,60,0
+DexJoCo,11,2,11,11,11,0,22,0
+DexToolBench,21,20,21,21,21,0,42,0
+Embodied Olympics - Fun,79,56,79,79,79,21,179,0
+Embodied Olympics - Match,14,13,14,14,14,13,41,0
+Embodied Safety Exam,72,50,72,71,0,5,76,0
+EmbodiedSWE,24,12,24,24,24,0,48,0
+HumanCLAW,0,0,55,55,55,0,110,0
+HumanoidBench,10,8,10,10,10,10,30,0
+iSpatialGym,12,8,12,12,12,0,24,0
+KinDER,5,4,5,5,5,0,10,0
+LabUtopia,9,0,9,9,9,0,18,0
+LIBERO-MAX,64,2,64,64,64,0,128,57
+ManiGuard,30,7,30,30,30,0,60,0
+MetaWorld+,50,2,50,50,50,0,100,0
+MolmoSpaces,8,2,8,8,8,0,16,0
+MuJoCo Playground,13,7,13,13,13,1,27,0
+MyoSuite,22,13,22,22,22,1,45,0
+Panda Dynamic Scenes,25,10,25,25,25,19,69,0
+RoboARC,106,58,106,106,106,0,212,0
+RoboCasa,29,2,29,29,29,0,58,27
+RoboCasa-GR1,24,1,24,24,24,0,48,0
+RoboCasa365,50,5,50,50,50,1,101,0
+RoboDojo,54,37,54,54,54,0,108,0
+roboEngineer,30,15,30,30,0,0,30,0
+RoboLab,53,6,53,53,53,0,106,0
+RoboPaint,43,22,43,43,43,0,86,0
+RoboTwin 2.0,47,3,47,47,47,0,94,0
+RoboWits,15,6,15,15,15,0,30,0
+VLABench,36,2,36,36,36,0,72,0
+YAMLab,10,2,10,10,10,0,20,0

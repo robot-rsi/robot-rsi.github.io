@@ -1,10 +1,9 @@
 """Refresh the visual task picker from RoboRSI's installed efe package and EFE's local media."""
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
-
-from efe.benches import ACTIONS, FAMILIES
 
 SITE = Path(__file__).resolve().parents[1]
 SUITES = {
@@ -37,7 +36,27 @@ LABELS = {
 }
 
 
+def control_tasks(rows, media):
+    """Match a direct control to one frozen task by suite and task name, independent of trial seeds."""
+    matches = {}
+    for _, task, _, path in rows:
+        suite = path.split('/')[0]
+        name = re.sub(r'-i\d+$', '', task.removeprefix(suite + '-'))
+        matches.setdefault((suite, name), []).append(task)
+    controls = {}
+    for item in media:
+        family, name = item['id'].split('/')
+        suite, label = SUITES[family]
+        key = (suite, name.removesuffix('-v3').replace('_', '-'))
+        candidates = matches.get(key, [])
+        if len(candidates) != 1 or candidates[0] in controls or label != item['suite']:
+            raise ValueError(f"Check the EFE task for {item['id']}: {candidates}")
+        controls[candidates[0]] = item['id']
+    return controls
+
+
 def build(assets):
+    from efe.benches import ACTIONS, FAMILIES
     entries = []
     for key in ACTIONS:
         directory, suite = SUITES[key]
@@ -55,7 +74,7 @@ def build(assets):
     priority = {stem: i for i, stem in enumerate(FEATURED)}
     entries.sort(key=lambda e: (priority.get(e['file'], len(priority)), e['name']))
     (SITE / 'data' / 'environments.json').write_text(json.dumps(entries, indent=2) + '\n')
-    print(f'Wrote {len(entries)} environments from {len(ACTIONS)} simulators')
+    print(f'Wrote {len(entries)} VLA tasks from {len(ACTIONS)} suites')
 
 
 if __name__ == '__main__':

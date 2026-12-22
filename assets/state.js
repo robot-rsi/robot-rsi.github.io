@@ -1,15 +1,18 @@
-import {goals,methods,examples,example,compose,forGoal,compatible} from './recipes.js?v=33';
-import {controls} from './compiler.js?v=33';
+import {assemble,fromSource,tracks,defaults} from './blocks.js?v=46';
+import {goals,methods,examples,example,compose,forGoal,compatible} from './recipes.js?v=42';
+import {controls} from './compiler.js?v=45';
 
 function load(key) { try {return sessionStorage.getItem(key);} catch {return null;} }
 function save(key,value) { try {sessionStorage.setItem(key,value);} catch {} }
 const last='roborsi-v2';
 export function recipeQuery(s) {
-  if (!s.tasks.length) return '';
-  const params=new URLSearchParams({goal:s.goal,tasks:s.tasks.map(t=>t.id).join(','),method:s.method,model:s.model});
-  params.set('rounds',s.counts.map(c=>c[1]).join(','));
+  if (!s.blocks && !s.tasks.length) return '';
+  const params=new URLSearchParams(s.blocks || {goal:s.goal,tasks:s.tasks.map(t=>t.id).join(','),method:s.method,model:s.model});
+  if (s.blocks?.data==='episodes') params.set('tasks',s.tasks.map(t=>t.id).join(','));
+  if (s.counts.length) params.set('rounds',s.counts.map(c=>c[1]).join(','));
+  if (s.missing) params.set('local','missing');
   // Folder names stay in the current tab, out of server logs and shared URLs.
-  if (Object.keys(s.params).length) {
+  else if (Object.keys(s.params).length) {
     const str=JSON.stringify(s.params);
     let key=load('current-inputs');
     if (!key || load(key)!==str) {
@@ -27,14 +30,37 @@ export function remember(state) {
   if (!document.querySelector('#wall') && location.pathname+location.search!==dest) history.replaceState(null,'',dest);
   return query;
 }
-const aliases={'lift-camera':'lift','reward-only':'lift','fr3-camera':'camera','fr3-scene':'table','fr3-cube':'grasp',
+const aliases={demos:'gsm','lift-camera':'lift','reward-only':'lift','fr3-camera':'camera','fr3-scene':'table','fr3-cube':'grasp',
   'neso-tools':'efe','rl':'my-harbor','tools':'my-harbor',vision:'arith-image','skills-val':'skills'};
 const legacyMethods={'lift-camera':'camera','reward-only':'reward','fr3-camera':'fit','fr3-cube':'policy','skills-val':'validation',
   'tools':'gepa',perturb:'perturb'};
 
+function selection() {
+  const p=new URLSearchParams(location.search);
+  return ['track','goal','source','framework','tasks','method'].some(k=>p.has(k))?p:new URLSearchParams(load(last)||'');
+}
+export function readBuild(library) {
+  const p=selection();
+  if (!p.size) return assemble(library,{track:'rl'});
+  if (!p.has('track')) return fromSource(library,readRecipe(library));
+  const input=Object.fromEntries(p);
+  // Old custom-demo links used the same GSM8K evaluator and SFT file.
+  if (input.track==='sft' && input.data==='demos') input.data='gsm';
+  if (p.has('tasks')) input.tasks=p.get('tasks').split(',');
+  if (!Object.hasOwn(tracks,input.track)) return assemble(library,defaults('rl'));
+  let state=assemble(library,input);
+  if (!state) {
+    // Older URLs can contain unsupported combinations. Preserve the dataset
+    // where possible, and never apply saved paths to an unrelated preset.
+    const {track,data,recipe,tasks}=input;
+    const fallback=defaults(track,data,recipe) || defaults(track,data);
+    if (!fallback) return assemble(library,defaults(track));
+    state=assemble(library,{...fallback,tasks});
+  }
+  return restoreInputs(state,p);
+}
 export function readRecipe(library) {
-  let p=new URLSearchParams(location.search);
-  if (!['goal','source','framework','tasks','method'].some(k=>p.has(k))) p=new URLSearchParams(load(last)||'');
+  const p=selection();
   const framework=p.get('framework');
   const sample=Object.hasOwn(examples,framework) ? example(library,framework) : null;
   const id=p.get('tasks') || '';
@@ -53,6 +79,9 @@ export function readRecipe(library) {
   if (!tasks.length) return forGoal(library,goal||'model');
   if (!compatible(goal,tasks).length || !goal) goal=methods[compatible(null,tasks)[0]].goal;
   const state=compose(goal,tasks,{method,model:p.get('model')});
+  return restoreInputs(state,p);
+}
+function restoreInputs(state,p) {
   const counts=(p.get('repeat')||p.get('rounds')||'').split(',').map(Number);
   counts.forEach((n,i)=>{if(state.counts[i] && Number.isInteger(n) && n>=1 && n<=100) state.counts[i][1]=n;});
   const key=p.get('local');
@@ -60,7 +89,7 @@ export function readRecipe(library) {
     let data;
     try {if (/^inputs-\d+-\d+$/.test(key)) data=JSON.parse(load(key));} catch {}
     if (data) {
-      if (data.separate===true && state.goal==='policy' && state.tasks[0].kind==='episodes') state.params.separate=true;
+      if (data.separate===true && state.goal==='policy' && state.tasks[0]?.kind==='episodes') state.params.separate=true;
       for(const {key:name} of controls(state)) if(typeof data[name]==='string') state.params[name]=data[name];
     } else state.missing=true;
   }

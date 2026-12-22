@@ -1,0 +1,74 @@
+    <section class="section" id="coverage">
+      <div class="sec-head">
+        <div class="sec-title"><h2>Task library</h2></div>
+        <a class="doc-link" href="builder.html">Build a recipe →</a>
+      </div>
+      <nav class="coverage-tabs" aria-label="Task library">
+        <a href="#tasks">Tasks</a>
+        <a href="#collections">Collections</a>
+        <a href="#tools">Tools &amp; data</a>
+        <a href="#configs">Run configs</a>
+      </nav>
+      <div data-panel="tasks" hidden>
+        <div class="finder" id="task-filters">
+          <h2 aria-live="polite"><strong id="task-total"></strong> <span id="task-unit">tasks</span></h2>
+          <input type="search" id="task-search" placeholder="Search tasks or scenes" aria-label="Search tasks or scenes">
+          <select id="task-source" aria-label="Collection"><option value="">All collections</option></select>
+          <select id="task-environment" aria-label="Environment"><option value="">All environments</option></select>
+        </div>
+        <div class="result-bar">
+          <div class="source-summary" id="source-summary"></div>
+          <button type="button" class="link-btn" id="add-visible" hidden>Add all</button>
+        </div>
+        <div class="task-head"><span>Task</span><span>Environment</span><span>Collection</span><span class="sr">Details</span></div>
+        <div id="task-list"></div>
+        <div class="paging">
+          <button type="button" class="btn" id="page-back">← Previous</button>
+          <span id="task-range" role="status"></span>
+          <button type="button" class="btn" id="page-next">Next →</button>
+        </div>
+        <div id="selection" hidden>
+          <div class="chosen"></div>
+          <strong id="selected-count" role="status"></strong>
+          <button type="button" id="clear-selection" class="link-btn">Clear</button>
+          <a id="build-selection" class="btn primary" href="builder.html">Build recipe →</a>
+        </div>
+      </div>
+      <div data-panel="collections" id="inventory" hidden>
+        <div class="inventory">
+          <div class="scope-bar">
+            <div class="scope" role="group" aria-label="Task inventory">
+              <button type="button" data-scope="catalog" aria-pressed="true">All tasks</button>
+              <button type="button" data-scope="splits" aria-pressed="false">Default splits</button>
+            </div>
+            <div class="scope-total" aria-live="polite"><strong id="settings-count"></strong> tasks</div>
+          </div>
+          <p id="scope-note" hidden></p>
+          <div id="coverage-rows"></div>
+          <div class="inventory-foot">
+            <a href="#tasks" class="doc-link">Browse tasks →</a>
+            <a class="doc-link" href="data/catalog-counts.csv" download>Download CSV <svg class="line" aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div data-panel="tools" hidden>
+        <div id="capabilities">
+        <!-- integrations -->
+        </div>
+      </div>
+      <div data-panel="configs" hidden>
+        <div class="finder">
+          <h2><strong id="config-total"></strong> run configs</h2>
+          <input type="search" id="config-search" placeholder="Search configs" aria-label="Search configs">
+          <select id="config-type" aria-label="Config category">
+            <option value="">All categories</option>
+            <option value="collections">Task collections</option>
+            <option value="benchmarks">Training &amp; evaluation</option>
+            <option value="recipes">Research recipes</option>
+          </select>
+        </div>
+        <div class="source-summary" id="config-source"></div>
+        <div id="config-list"></div>
+      </div>
+      <noscript>Open the <a href="data/catalog-counts.csv" class="link">task inventory</a> or <a href="guide.html" class="link">training guide</a>.</noscript>
+    </section>

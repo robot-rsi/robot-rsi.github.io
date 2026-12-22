@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recipe builder · RoboRSI</title>
   <meta name="description" content="Train self-improving robots across simulators, demonstrations and real-world recordings. Combine tasks, models and training methods into a runnable RoboRSI recipe.">
-  <link rel="icon" href="assets/mark.svg?v=9" type="image/svg+xml">
+  <link rel="icon" href="assets/mark.svg?v=10" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/environments.json?v=33" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/efe.css">
   <link rel="stylesheet" href="assets/site.css?v=33">
-  <link rel="stylesheet" href="assets/builder.css?v=33">
+  <link rel="stylesheet" href="assets/builder.css?v=45">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('roborsi-theme');
       if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script type="module" src="assets/builder.js?v=33"></script>
+  <script type="module" src="assets/builder.js?v=46"></script>
 </head>
 <body class="standalone builder-page">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbol-bank" aria-hidden="true">
@@ -29,8 +29,7 @@
     <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
     <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
-    <symbol id="undo" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11c5-9 16-6 16 2a8 8 0 0 1-14 5"/></symbol>
-    <symbol id="reset" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1 .4 7M5 4v5h5"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h11a7 7 0 0 1 7 7v2"/></symbol>
     <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
     <symbol id="edit" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15Z"/></symbol>
@@ -47,7 +46,7 @@
     <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="assets/roborsi.svg?v=9#roborsi"/></svg>RoboRSI</a>
     <div class="nav-links" id="links">
       <a href="./">Home</a>
-      <a href="experience.html">Experience</a>
+      <a href="coverage.html">Task library</a>
       <a href="builder.html" class="active" aria-current="page">Recipe builder</a>
       <a href="framework.html">Framework</a>
       <a href="guide.html">Guide</a>
@@ -68,11 +67,11 @@
         <div class="sec-title"><h1>Build your recipe</h1></div>
         <button class="btn example-btn" data-open="examples" aria-haspopup="dialog"><svg class="line" aria-hidden="true"><use href="#stack"/></svg> Load example</button>
       </div>
-      <div class="goal-picker" id="goal-picker" role="group" aria-label="What do you want to do?"></div>
+      <div class="goal-picker" id="goal-picker" role="group" aria-label="What do you want to improve?"></div>
       <div id="workbench">
         <div id="ingredients">
           <div class="steps-bar" role="group" aria-label="Choose a recipe component">
-            <button data-part="tasks" aria-pressed="true"><span>1</span>Tasks</button>
+            <button data-part="tasks" aria-pressed="true"><span>1</span>Experience data</button>
             <button data-part="method" aria-pressed="false"><span>2</span>Recipe</button>
             <button data-part="settings" aria-pressed="false"><span>3</span>Settings</button>
           </div>
@@ -81,16 +80,16 @@
             <div id="pieces"></div>
             <div id="settings" hidden></div>
             <div class="actions">
-              <button id="browse" class="link-btn"><svg class="line" aria-hidden="true"><use href="#search"/></svg> Browse all 57 tasks</button>
-              <button id="continue" class="btn">Choose method <svg class="line" aria-hidden="true"><use href="#next"/></svg></button>
+              <button id="browse" class="link-btn"><svg class="line" aria-hidden="true"><use href="#search"/></svg> Browse tasks</button>
+              <button id="continue" class="btn">Choose recipe <svg class="line" aria-hidden="true"><use href="#next"/></svg></button>
             </div>
           </div>
         </div>
         <aside id="recipe" aria-label="Assembled recipe">
           <div class="recipe-top">
             <h3><svg class="line" aria-hidden="true"><use href="#chef"/></svg> Your recipe</h3>
-            <button id="undo-btn" class="icon-btn" title="Undo" aria-label="Undo last change" disabled><svg class="line" aria-hidden="true"><use href="#undo"/></svg></button>
-            <button id="reset-btn" class="icon-btn" title="Start from scratch" aria-label="Clear recipe"><svg class="line" aria-hidden="true"><use href="#reset"/></svg></button>
+            <button id="undo-btn" title="Undo last change" disabled><svg class="line" aria-hidden="true"><use href="#undo"/></svg>Undo</button>
+            <button id="reset-btn" title="Reset to default" hidden>Reset</button>
           </div>
           <div class="brick-stack">
             <div id="task-block" class="brick" data-slot="tasks"></div>
@@ -98,7 +97,7 @@
             <div id="model-block" class="brick" data-slot="model"></div>
           </div>
           <div id="counters"></div>
-          <div id="status" hidden role="alert"></div>
+          <div id="status" hidden role="status"></div>
           <div class="recipe-actions">
             <button class="btn" id="copy-recipe" data-copy="primary-code"><svg class="line" aria-hidden="true"><use href="#copy"/></svg> <span>Copy YAML</span></button>
             <a class="btn primary" id="preview" href="guide.html#run">How to run <svg class="line" aria-hidden="true"><use href="#next"/></svg></a>
@@ -124,6 +123,9 @@
   <footer class="footer">
     <div class="footer-grid">
       <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="assets/roborsi.svg?v=9#roborsi"/></svg>RoboRSI</a>
+      <a href="coverage.html">Task library</a>
+      <a href="builder.html">Recipe builder</a>
+      <a href="framework.html">Framework</a>
       <a href="guide.html">Training guide</a>
       <a href="https://www.embodied-first-exam.ai/">Embodied First Exam ↗</a>
       <button data-open="repo">GitHub ↗</button>
@@ -132,10 +134,10 @@
 
   <dialog class="ol-card" id="catalog" aria-labelledby="all-title">
     <button class="ol-x" aria-label="Close"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>
-    <h3 id="all-title">Simulator tasks</h3>
+    <h3 id="all-title">Choose tasks</h3>
     <div class="catalog-tools">
       <label><svg class="line" aria-hidden="true"><use href="#search"/></svg><input type="search" id="find" placeholder="Find a task" aria-label="Find a task"></label>
-      <select id="suite" aria-label="Filter by simulator"><option value="">All simulators</option></select>
+      <select id="suite" aria-label="Filter by suite"><option value="">All suites</option></select>
     </div>
     <div id="all-tasks"></div>
     <div class="actions">

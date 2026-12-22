@@ -1,17 +1,18 @@
+import {fastRevision,nesoRevision,tinkerRevision} from './presets.js?v=45';
 import {revision} from './catalog.js?v=33';
-import {controls} from './compiler.js?v=33';
-import {checkpoint,isRL,isEval} from './recipes.js?v=33';
+import {controls} from './compiler.js?v=45';
+import {checkpoint,isRL,isEval} from './recipes.js?v=42';
 
 const repo='https://github.com/williamzhangNU/robo_rsi';
-export const sourceUrl=path=>repo+'/blob/'+revision+'/'+path;
+export const sourceUrl=(path,rev=revision)=>repo+'/blob/'+rev+'/'+path;
 export function downloadLink(link,file) {
   link.download=file.name;
   link.href='data:text/yaml;charset=utf-8,'+encodeURIComponent(file.yaml+'\n');
   (link.querySelector('span')||link).textContent=file.name;
 }
-export function install(pkg='',extras='',harbor=false) {
+export function install(pkg='',extras='',harbor=false,rev=revision) {
   const clone=document.querySelector('#clone-command').textContent.trim();
-  return {clone:clone+'\ngit checkout --detach '+revision,
+  return {clone:clone+'\ngit checkout --detach '+rev,
     install:['[ -d .venv ] || uv venv -p 3.11 .venv','source .venv/bin/activate',
       'uv pip install -c tools/ci-constraints.txt -e '+(extras?'".['+extras+']"':'.')+(pkg?' -e '+pkg:''),
       ...(harbor?['uv tool install harbor==0.26.0']:[]),'ruainfra --version'].join('\n')};
@@ -20,7 +21,76 @@ export function inspect(root) {
   return 'latest=$(ls -dt '+root+'/run-*/ | head -n 1)\nruainfra graph "$latest"';
 }
 const quoted=v=>"'"+v+"'";
+// Each archived example uses the loader, checkpoints and trainer it shipped with.
+function trainingSetup(s,base) {
+  const {revision:rev,paths}=base;
+  const {clone}=install('','',false,rev);
+  const version='python -m roborsi --version';
+  if (rev===nesoRevision) {
+    return {...base,clone,project:'tasks/efe',
+      install:['source "${SKYRL_ENV:?Set SKYRL_ENV}/bin/activate"',
+        'uv pip install -e . -e std -e tasks/efe -e trainers/skyrl',
+        '[ -d .venv ] || uv venv --python 3.12 .venv','uv pip install --python .venv/bin/python -e . -e std -e tasks/efe',version].join('\n'),
+      trainer:sourceUrl('trainers/skyrl/docker/Dockerfile','c0e2dd17f2a1aaeab8f10c7f6098f6cb3115fdf5'),
+      installNote:'Set SKYRL_ENV to a prepared SkyRL Megatron environment with patches 0001–0018. Use the linked build instructions for the training environment.',
+      needs:['8 GPUs · Megatron','Managed vLLM','Docker · Codex + LIBERO','Stage 4 weights'],
+      build:'bash docker/build.sh efe --only none --only codex --only suite/libero',
+      notes:['Point Settings to the local Stage 4 checkpoint. The recipe includes 500 training starts and four validation starts.'],
+      commands:['test -f '+quoted(paths.weights+'/config.json')]};
+  }
+  const mw=s.blocks.data==='episodes',sft=s.blocks.track==='sft';
+  const project=mw?'tasks/efe':'tasks/qa';
+  const server='std/roborsi_std/model/skyrl_box/start.sh';
+  const prepare='python -m qa.gen gsm8k tasks/qa/runs/qa/gsm8k --src "${GSM8K_SRC:?Set GSM8K_SRC}"';
+  return {...base,clone,project,
+    install:['[ -d .venv ] || uv venv --python 3.12 .venv','source .venv/bin/activate',
+      'uv pip install -e . -e "std[skyrl]" -e '+(mw?project:'"tasks/qa[gsm8k]"')+' tinker==0.27.2',version].join('\n'),
+    needs:['SkyRL · Tinker SDK 0.27.2',mw?'H200 · Docker':'GPU · Bubblewrap'],
+    build:mw?'bash docker/build.sh efe --only none --only suite/mw':'',
+    notes:mw?[]:['Set GSM8K_SRC to the folder containing SkyRL’s train.parquet and validation.parquet.',
+      ...(sft && s.params.demos?['The Tinker API example reads demos.jsonl in the selected demonstration folder.']:[])],
+    commands:mw?[]:[prepare+(sft && !s.params.demos?' --demos 1024':'')],
+    serverNote:'Run the pinned SkyRL server in another terminal on the GPU host. The Tinker SDK connects to port 8000 and the sampler uses port 8001.',
+    serve:'bash '+server+' '+(mw?'9b':'arith-own'),trainer:sourceUrl(server,rev)};
+}
+function presetSetup(s) {
+  const {revision:rev,project}=s.preset;
+  const paths=Object.fromEntries(controls(s).map(f=>[f.key,f.value.trim()]));
+  const base={revision:rev,paths,notes:[],commands:[]};
+  if (rev===tinkerRevision || rev===nesoRevision) return trainingSetup(s,base);
+  if (rev===fastRevision) {
+    const setup=install('','skyrl',false,rev);
+    return {...base,...setup,project:'recipes/experimental/fastrua_sft',
+      install:'source "${FASTRUA_WORK:?Set FASTRUA_WORK}/skyrl/.venv/bin/activate"\nruainfra --version',
+      quickstart:'recipes/experimental/fastrua_sft_gen/COLLABORATOR_QUICKSTART.md',
+      needs:['SkyRL','Slurm · 2 nodes × 8 GPUs','ShareRUA demonstrations + VQA'],
+      notes:['Use the verified rollouts from stage 3 and the visual questions prepared in step 7. Set both paths in Settings or place the data in the folders below.'],
+      commands:['test -d '+quoted(paths.demos)+' && test -d '+quoted(paths.vqa)]};
+  }
+  const harness=s.goal==='harness',id=s.blocks.data,titan=s.blocks.backend==='titan';
+  const setup=install('',harness?'':titan?'torchtitan,hf':'skyrl',true,rev);
+  setup.install=setup.install.replace('uv tool install harbor', 'uv tool install --exclude-newer 2026-11-20T00:00:00Z harbor');
+  const needs=['Docker + Harbor',...(harness?['Codex','Azure OpenAI']:titan?['TorchTitan · 8 GPUs','Managed vLLM']:['SkyRL','GPU + vLLM'])];
+  const {commands,notes}=base;
+  if (titan) {
+    notes.push('Install the TorchTitan RL environment and vLLM on one eight-GPU host. RoboRSI restarts vLLM for each full checkpoint.');
+    commands.push('hf download meta-models/Muse-Glimmer-1.5-30B --local-dir '+quoted(paths.weights));
+  }
+  if (harness) notes.push('Set AZURE_OPENAI_ENDPOINT and AZURE_API_KEY for a gateway with the gpt-6-luna deployment.');
+  if (s.params.root) notes.push('Use converted Harbor tasks with matching train and validation splits.');
+  else if (id==='efe') {
+    notes.push('Set EFE_REPO to the Embodied First Exam Git URL. Authenticate with the registry for the simulator images.');
+    commands.push('export EFE_HOME="$PWD/runs/efe-source"','bash benchmarks/efe/verify.sh fetch');
+  } else {
+    commands.push('export '+id.toUpperCase()+'_TASKS="$PWD/'+paths.root+'"','bash '+project+'/verify.sh fetch');
+  }
+  if (id==='robowild') notes.push('Set ROBOWILD_RUNTIME to the simulator image by digest and reserve an RTX device with ROBOWILD_GPU.');
+  if (id==='embodiedbench') notes.push('Reserve a GPU for the navigation simulator.');
+  if (id==='embodiverse') notes.push('Set EMBODIVERSE_MANIFEST for conversion. Configure OPERATOR and CONNECTION_FILE for the host bridge before starting the run.');
+  return {...base,...setup,project,needs};
+}
 function prerequisites(s) {
+  if (s.preset) return presetSetup(s);
   const t=s.tasks[0],key=s.method,harbor=s.runs[0].backend==='harbor';
   const sky=isRL(key) || ['sft','coevolve'].includes(key);
   const extras=['sim','policy',...(sky?['skyrl']:[]),...(t.kind==='demos'?['hf']:[]),...(key==='titan'?['torchtitan']:[])];
@@ -59,7 +129,7 @@ function prerequisites(s) {
       notes.push('Set GSM8K_SRC to the folder with train.parquet and validation.parquet.');
       args=' --src "${GSM8K_SRC:?Set GSM8K_SRC}"';
       if (t.id==='gsm' && !s.params.demos) args+=' --demos 1024';
-      if (t.kind==='demos' && (t.id==='demos'||s.params.demos)) notes.push('Supply demos.jsonl or an rr-demos/2 directory. GSM8K supplies validation and test questions.');
+      if (t.kind==='demos' && s.params.demos) notes.push('Supply demos.jsonl or an rr-demos/2 directory. GSM8K supplies validation and test questions.');
     }
     commands.push('python -m qa.gen '+name+' benchmarks/qa/runs/qa/'+name+args);
     if (t.kind==='demos') notes.push('The gateway starts vLLM for validation. Install vLLM on the training host.');
@@ -128,8 +198,9 @@ function prerequisites(s) {
 }
 export function plan(s) {
   const steps=prerequisites(s);
+  if (s.preset?.cli) return steps;
   const role=s.method;
-  if (isEval(s)||isRL(role)||role==='coevolve') {
+  if (s.blocks?.backend!=='titan' && (isEval(s)||isRL(role)||role==='coevolve')) {
     const lora=!isEval(s);
     let flags=lora?' --enable-lora --max-lora-rank 32':' --max-model-len 260096';
     if (s.tasks[0].kind==='harbor' && lora) flags+=' --max-model-len 65536';

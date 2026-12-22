@@ -1,18 +1,19 @@
+import {presetConfig} from './presets.js?v=45';
 import {runs} from './catalog.js?v=33';
-import {checkpoint, isRL, isEval} from './recipes.js?v=33';
+import {checkpoint, isRL, isEval} from './recipes.js?v=42';
 
 const clone = data=>JSON.parse(JSON.stringify(data));
 const inputNames = {episodes:'Episode folder', labels:'Label folder', sim:'Practice simulator',
   target:'Evaluation target', dev:'Development simulator', tasks:'Training and validation table',
   test_tasks:'Test table', splits:'Split folder', demos:'Demonstrations'};
 const custom = {episodes:'runs/my-task/episodes',labels:'runs/my-task/labels',sim:'runs/my-task/sim',
-  target:'runs/my-task/target',tasks:'runs/my-task/tasks',test_tasks:'runs/my-task/test',demos:'runs/my-demos'};
+  target:'runs/my-task/target',tasks:'runs/my-task/tasks',test_tasks:'runs/my-task/test'};
 const signals = /^[a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*$/;
 const folder = /^(?!-)[a-zA-Z0-9_./ -]+$/;
 
 // The same fields supply the form, defaults, validation and YAML bindings.
 export function controls(state) {
-  if (!state.tasks.length) return [];
+  if (!state?.tasks.length) return [];
   const task=state.tasks[0], base=state.runs[0], fields=[];
   const add = (key,label,initial) => {
     const value = state.params[key] ?? initial;
@@ -20,6 +21,10 @@ export function controls(state) {
       (key==='obs' ? signals : folder).test(value.trim()) && !/[\r\n]/.test(value);
     fields.push({key,label,initial,value,valid:!!valid});
   };
+  if (state.preset) {
+    for (const field of state.preset.fields) add(...field);
+    return fields;
+  }
   if (['episodes','skills','regrasp','boxes','harbor','demos'].includes(task.kind)) {
     if (task.kind==='harbor') {
       const src = task.id==='my-harbor' ? base : runs[task.base];
@@ -140,17 +145,19 @@ function yaml(value,indent='') {
 }
 export function compile(state) {
   const fields=controls(state);
-  if (!state.tasks.length || fields.some(f=>!f.valid)) return null;
+  if (!state?.tasks.length || state.missing || fields.some(f=>!f.valid)) return null;
   const values=Object.fromEntries(fields.map(f=>[f.key,f.value.trim()]));
   const files=state.runs.map((base,i)=>{
-    const doc=configure(state,base,i,values);
+    const doc=state.preset?presetConfig(state,values):configure(state,base,i,values);
     const name=state.runs.length===1?'recipe.yaml':i===0?'harness.yaml':'model.yaml';
     return {name,yaml:yaml(doc).trim(),file:base.file,results:base.results};
   });
-  const action = name=>'ruainfra run --config '+name;
+  const action = name=>(state.preset?.cli||'ruainfra')+' run --config '+name;
+  const launch = name=>state.blocks?.data==='embodiverse'?
+    'bash benchmarks/embodiverse/verify.sh serve-all -- '+action(name)+' run.salt=ev-$(date +%s)':action(name);
   const command = ['(', '  set -e', ...files.flatMap(f=>[
     '  recipe=$(mktemp ./roborsi-XXXXXX.yaml)',
-    '  cat > "$recipe" <<\'ROBORSI\'',f.yaml,'ROBORSI','  '+action('"$recipe"')]),')'].join('\n');
-  return {files,command,run:files.map(f=>action(f.name)).join(' &&\n'),
+    '  cat > "$recipe" <<\'ROBORSI\'',f.yaml,'ROBORSI','  '+launch('"$recipe"')]),')'].join('\n');
+  return {files,command,run:files.map(f=>launch(f.name)).join(' &&\n'),
     check:files.map(f=>action(f.name)+' --explain').join(' &&\n')};
 }

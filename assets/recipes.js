@@ -62,9 +62,8 @@ export function makeLibrary(envs) {
     task('script','Train on TinyStories','programs','text','docs','autoresearch/autoresearch'),
     task('circles','Pack 26 circles','programs','circles','packing','circle_pack/alphaevolve'),
     task('my-episodes','My MuJoCo task','own','episodes','sft'),
-    task('my-harbor','My Harbor tasks','own','harbor','control','own_agent_rl/run'),
-    task('my-tables','My simulator tasks','own','skills','docs'),
-    task('demos','My demonstrations','own','demos','sft','qa/gsm8k-sft'),
+    task('my-harbor','Custom Harbor tasks','own','harbor','control','own_agent_rl/run'),
+    task('my-tables','Custom ASPIRE tables','own','skills','docs'),
   ];
 }
 
