@@ -3,9 +3,11 @@
 import json
 import re
 from pathlib import Path
+from textwrap import indent
 
 from support import render_support
 from task_map import overview
+from task_library import merge_library
 from sync_environments import control_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +20,14 @@ for color, value in [('ink', '#f4f6f9'), ('priv', '#ff7b4f'), ('std', '#4fc1d4')
 (ROOT / "assets/mark.svg").write_text(mark)
 coverage = json.loads((ROOT / "data/coverage.json").read_text())
 collections = coverage['collections']
-totals = {key: sum(row[3] for row in source['catalog']) for key, source in collections.items()}
+release = {key: sum(source['splits']) for key, source in collections.items()}
+index = json.loads((ROOT / 'data/task-index.json').read_text())
+if index.keys() != collections.keys():
+    raise ValueError('Task index and collection list differ')
+for key, size in release.items():
+    group = index[key]
+    if size != collections[key]['directories'] or size != len(group.get('included', group['rows'])):
+        raise ValueError(f"Release inventory mismatch for {key}")
 for source in collections.values():
     selected = {row[0]: row[-1] for row in source['rows']}
     subset = {env: n for env, _, n, _ in source['catalog'] if n}
@@ -26,15 +35,24 @@ for source in collections.values():
         raise ValueError(f"Split total mismatch for {source['name']}")
     if any(n > total or bases > total for _, bases, n, total in source['catalog']):
         raise ValueError(f"Invalid catalog counts for {source['name']}")
+folders = json.loads((ROOT / 'data/robouniverse.json').read_text())
+library, aliases = merge_library(coverage, index, folders)
+if library != coverage['library'] or aliases != index['efe_rl']['aliases']:
+    raise ValueError('Refresh the merged task library with tools/sync_coverage.py')
+totals = {key: sum(n for _, n in group['rows']) for key, group in library.items()}
 environments = json.loads((ROOT / "data/environments.json").read_text())
 home = re.sub(r'(<span id="hero-task-count">)[^<]*', rf'\g<1>{sum(totals.values()):,} tasks', home)
-efe = json.loads((ROOT / 'data/task-index.json').read_text())['efe']
+efe = index['efe']
 if (efe.get('controls') != control_tasks(efe['rows'], environments)
         or len(efe['controls']) != coverage['native']['vla']):
     raise ValueError('Refresh the VLA mapping with tools/sync_coverage.py')
 start = home.index('\n', home.index('    <section class="section band" id="experience">'))
 end = home.index('    </section>', start)
-home = home[:start] + '\n' + overview(coverage, totals) + '\n' + home[end:]
+home = '\n'.join((home[:start], overview(coverage, totals), render_support(coverage, home=True), home[end:]))
+architecture = (ROOT / "tools/architecture.html").read_text().strip()
+start = home.index('      <!-- architecture -->')
+end = home.index('    </section>', start)
+home = home[:start] + '      <!-- architecture -->\n' + indent(architecture, '      ') + '\n' + home[end:]
 (ROOT / "index.html").write_text(home)
 
 
@@ -55,11 +73,12 @@ def page(name, title, script, content, dialogs=""):
     head = head.replace("assets/builder.js", f"assets/{script}.js").replace(
         "<body>", f'<body class="standalone {name}-page">'
     )
+    if name != "framework":
+        head = re.sub(r'  <link [^>]+href="assets/architecture.css[^>]+>\n', '', head)
     if name == "guide":
-        head = re.sub(r'assets/guide\.js\?v=\d+', 'assets/guide.js?v=48', head)
         head = head.replace("</head>", '  <link rel="stylesheet" href="assets/guide.css?v=48">\n</head>')
     if name == "coverage":
-        head = head.replace("</head>", '  <link rel="stylesheet" href="assets/coverage.css?v=42">\n</head>')
+        head = head.replace("</head>", '  <link rel="stylesheet" href="assets/coverage.css?v=57">\n</head>')
     body = content if name == "guide" else content.replace("<h2", "<h1", 1).replace("</h2>", "</h1>", 1)
     footer = part("  <footer", '  <dialog class="ol-card" id="demo"')
     repo = home[home.index('  <dialog class="ol-card" id="repo"') :]
@@ -67,8 +86,8 @@ def page(name, title, script, content, dialogs=""):
     (ROOT / (name + ".html")).write_text(html)
 
 
-builder = part(
-    '    <section class="section" id="configure"', '    <section class="section band" id="framework"'
+builder = part('    <section class="section band" id="configure"', '  </main>').replace(
+    'class="section band"', 'class="section"', 1
 )
 dialogs = part('  <dialog class="ol-card" id="catalog"', '  <dialog class="ol-card" id="repo"')
 builder = builder.replace(
@@ -78,19 +97,22 @@ builder = builder.replace(
       </div>
       <noscript>""",
 )
-page("builder", "Recipe builder", "builder", builder, dialogs)
+page("builder", "Get Started Quickly", "builder", builder, dialogs)
 
 picker = part('      <div class="goal-picker"', '      <div id="workbench">')
-diagram = part('      <figure id="diagram"', "    </section>")
+diagram = (ROOT / "tools/workflow.html").read_text()
 page(
     "framework",
     "Framework",
     "framework-page",
-    """    <section class="section" id="framework">
-      <div class="sec-head">
-        <div class="sec-title"><h2>The RoboRSI framework</h2></div>
-        <a class="doc-link" href="guide.html#framework">Training loops ↗</a>
-      </div>
+    '    <section class="section" id="framework">\n'
+    + re.sub(
+        r'<a [^>]+id="view-framework".*?</a>',
+        """<a class="doc-link arch-brief" href="assets/roborsi-framework-overview.png" download><svg class="line" aria-hidden="true"><use href="#down"/></svg>Download</a>
+          <a class="doc-link arch-detail" href="assets/roborsi-framework.png" download><svg class="line" aria-hidden="true"><use href="#down"/></svg>Download</a>""",
+        part("      <!-- architecture -->", "    </section>"),
+    )
+    + """      <h2 id="workflow">Recipe workflow</h2>
 """
     + picker
     + """      <div class="flow-controls">

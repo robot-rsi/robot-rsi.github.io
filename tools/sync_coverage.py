@@ -20,15 +20,22 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import yaml
+from site_configs import run_configs
 from sync_environments import control_tasks
+from task_library import merge_library
 
 SITE = Path(__file__).resolve().parents[1]
 SPLITS = ('train', 'val', 'test')
 EFE = 'mll-lab-nu/embodied-first-exam'
+UNIVERSE = 'https://huggingface.co/datasets/Einsia/RoboUniverse-10K'
+UNIVERSE_PIN = '0775b4832b70997eb9b138072566cff5d13b254a'
+RL_SUITES = {'abc-sim': 'ABC-Sim', 'metaworldplus': 'MetaWorld+', 'molmospaces': 'MolmoSpaces',
+             'robocasa365': 'RoboCasa365', 'robodojo': 'RoboDojo', 'robouniverse': 'RoboUniverse-10K'}
 MODES = ('standard', 'privileged', 'realtime')
 SOURCES = {
     'efe': ('Embodied First Exam', 'suites'),
     'robowild': ('RoboWild', 'scenes'),
+    'efe_rl': ('EFE-RL', 'suites'),
     'embodiedbench': ('EmbodiedBench · Navigation', 'scenes'),
     'embodiverse': ('EmbodiVerse L1', 'embodiments'),
     'ale': ('ALE Robotics', 'platforms'),
@@ -100,6 +107,52 @@ def efe_tasks(root):
         yield Task(labels[suite], scene, mode, (f'{suite}/{slug}',), doc['metadata']['simulator'])
 
 
+def universe_catalog(cache, tasks):
+    """Cross-reference the MuJoCo ports with the original Isaac Sim cases by ID."""
+    def read(name):
+        path = cache / f'robouniverse-{UNIVERSE_PIN}-{Path(name).name}'
+        if not path.exists():
+            with urllib.request.urlopen(f'{UNIVERSE}/resolve/{UNIVERSE_PIN}/{name}', timeout=45) as response:
+                path.write_bytes(response.read())
+        with path.open(encoding='utf-8', newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        check(len(rows) == len({r['case'] for r in rows}), f'Duplicate RoboUniverse case in {name}')
+        return {r['case']: r for r in rows}
+
+    cases = read('catalog.csv')
+    heldout = read('splits/heldout500.csv')
+    check(heldout.keys() <= cases.keys() and all(cases[k]['robot'] == v['robot'] for k, v in heldout.items()),
+          'RoboUniverse evaluation split changed')
+    check(len({r['sha256'] for r in cases.values()}) == len(cases), 'Duplicate RoboUniverse archives')
+    ports = {t.scene for t in tasks if t.environment == RL_SUITES['robouniverse']}
+    check(ports and ports <= cases.keys() and not ports.intersection(heldout), 'Check RoboUniverse ports')
+    robots = {'franka': 'Franka', 'agilex': 'AgileX'}
+    groups = defaultdict(list)
+    for case, row in cases.items():
+        robot = row['robot']
+        folder = case[:3] if robot == 'franka' else case[:14]
+        check(row['archive'] == f'tasks/{robot}/{folder}/{case}.zip', f'Check archive for {case}')
+        groups[robot, folder].append(case)
+    # Store the shared folder once. The browser fetches this only for the upstream view.
+    folders = {f'{r}/{folder}': ids for (r, folder), ids in sorted(groups.items())}
+    counts = Counter(row['robot'] for row in cases.values())
+    included = Counter(cases[case]['robot'] for case in ports)
+    return dict(name='RoboUniverse-10K', url=UNIVERSE, base=f'{UNIVERSE}/blob/{UNIVERSE_PIN}/tasks/',
+                heldout=len(heldout), robots=robots,
+                rows=[[name, included[r], counts[r]] for r, name in robots.items()]), folders
+
+
+def efe_rl_tasks(folder):
+    for path in sorted(split_paths(folder)):
+        suite, slug = path.split('/')
+        check(slug.endswith('-standard'), f'Unexpected EFE-RL mode in {slug}')
+        scene = slug.removesuffix('-standard').replace('-mj4', '').removeprefix('efetrain-')
+        scene = scene.removeprefix(suite + '-').removesuffix('-tv2')
+        if suite == 'robouniverse':
+            scene = scene.replace('-', '_')
+        yield Task(RL_SUITES[suite], scene, 'MuJoCo 4', (path,))
+
+
 def inventory(bench, cache, main):
     # Use the exact converter pins and validation code in the training checkout.
     def converter(name):
@@ -132,6 +185,9 @@ def inventory(bench, cache, main):
         anchor = profiles[file][robot]
         tasks.append(Task(key.split('/')[0], setup, robot, (key,), public_path=f'{file}#L{anchor}'))
     yield 'robowild', tasks, f"https://github.com/{repo}/tree/{rw['SOURCE']}"
+
+    rl_pin = pin(bench / 'efe_rl', 'PIN')
+    yield 'efe_rl', list(efe_rl_tasks(bench / 'efe_rl')), f'https://github.com/{EFE}-rl/tree/{rl_pin}/tasks'
 
     eb = converter('embodiedbench')
     repo = 'EmbodiedBench/EmbodiedBench'
@@ -188,8 +244,11 @@ def inventory(bench, cache, main):
     for (suite, task), paths in groups.items():
         file = f'libero/libero/bddl_files/{suite}/{task}.bddl'
         check(file in files, f'Missing LIBERO task {task}')
-        tasks.append(Task(suite, task, 'ROS 2', tuple(paths),
-                          public_path=f"https://github.com/uynitsuj/LIBERO-PRO/blob/{orua['LIBERO_PRO']}/{file}"))
+        # Each frozen initial state has its own directory in the release manifest.
+        for path in paths:
+            init = int(orua['NAME'].fullmatch(path).group(3))
+            tasks.append(Task(suite, task, f'Start {init}', (path,),
+                              public_path=f"https://github.com/uynitsuj/LIBERO-PRO/blob/{orua['LIBERO_PRO']}/{file}"))
     yield 'openrua', tasks, f"https://github.com/terminalworld/OpenRUA/tree/{orua['OPENRUA']}"
 
 
@@ -238,7 +297,7 @@ def efe_reference(cache, main, tasks, paths):
 
 
 def catalog_rows(key, tasks, paths, audit):
-    """Count scene/goal variants. EFE access modes and repeated starts share an entry."""
+    """Keep frozen settings distinct and collapse only EFE access modes."""
     variants = defaultdict(list)
     for t in tasks:
         variant = '' if key == 'efe' else t.setting
@@ -274,7 +333,7 @@ def efe_representatives(tasks):
     return selected
 
 
-def public_index(key, tasks, info):
+def public_index(key, tasks, info, paths):
     """Index public definitions in name order, independent of private split membership."""
     rows = []
     base = info['url']
@@ -291,24 +350,14 @@ def public_index(key, tasks, info):
         details = task.public_label or task.simulator or task.setting
         rows.append([task.environment, task.scene, details, task.public_path or task.paths[0]])
     check(Counter(r[0] for r in rows) == {row[0]: row[3] for row in info['catalog']}, f'Index mismatch for {key}')
-    check(len({r[3] for r in rows}) == len(rows), f'Duplicate source link in {key}')
-    return dict(base=base, rows=sorted(rows))
-
-
-def run_configs(repo):
-    """Use only CLI-listed benchmark and experimental run files, excluding the tutorial examples."""
-    items = json.loads(subprocess.check_output(
-        [sys.executable, '-m', 'ruainfra', 'list', 'tasks', '--json'], cwd=repo))
-    groups = {}
-    for item in items:
-        if item['kind'] not in {'benchmark', 'experimental recipe'} or not item['configs']:
-            continue
-        folder = repo / item['path']
-        files = item['configs']
-        check((folder / 'README.md').is_file() and all((folder / f).is_file() for f in files), item['path'])
-        check(len(files) == len(set(files)), item['path'])
-        groups[item['path']] = files
-    return groups
+    # Two initial states may share one public LIBERO goal definition.
+    check(len({(r[3], r[2] if key == 'openrua' else '') for r in rows}) == len(rows),
+          f'Duplicate task in {key}')
+    index = dict(base=base, rows=sorted(rows))
+    if key == 'efe':
+        index['included'] = sorted(t.scene for t in tasks if t.paths[0] in paths)
+        check(len(set(index['included'])) == len(paths), 'Check EFE default tasks')
+    return index
 
 
 def check_harbor(root, key, tasks, split_folder):
@@ -317,6 +366,12 @@ def check_harbor(root, key, tasks, split_folder):
     from ruainfra.evaluator.harbor_tasks import HarborTasks, TaskSplits, grader_of
 
     expected = {p for t in tasks for p in t.paths}
+    if key == 'efe_rl':
+        upstream = (root / key).resolve().parent / 'splits'
+        source = tomllib.loads((split_folder / 'splits.toml').read_text())
+        for split in SPLITS:
+            names = (upstream / (split + '.txt')).read_text().splitlines()
+            check(names == ['tasks/' + p for p in source[split]['dirs']], f'EFE-RL {split} mismatch')
     ev = HarborTasks(root=str((root / key).resolve()))
     with tempfile.TemporaryDirectory() as d:
         if key == 'efe':
@@ -454,7 +509,7 @@ def main():
     parser.add_argument('--efe-revision', help='Use this EFE commit for a reproducible build (default main)')
     parser.add_argument('--audit-dir', type=Path, help='Optional local task-level CSV, outside the website')
     parser.add_argument('--harbor-root', type=Path,
-                        help='Parse converted Harbor folders under DIR/{efe,robowild,embodiedbench,embodiverse,ale,openrua}')
+                        help='Parse converted Harbor folders and the EFE and EFE-RL task roots under DIR')
     args = parser.parse_args()
     repo = args.repo.resolve()
     bench = repo / 'benchmarks'
@@ -468,15 +523,20 @@ def main():
                   efePin=pin(bench / 'efe', 'EFE_COMMIT'), efeMain=latest, collections={})
     audit, catalog, manifests = [], [], {}
     index = {}
+    result["configRevision"] = result["revision"]
     result["configs"] = run_configs(repo)
     for key, tasks, url in inventory(bench, args.cache.expanduser(), latest):
         check_recipes(repo, key)
         paths = split_paths(bench / key)
         info = summarize(key, tasks, paths, url, audit)
         info['catalog'] = catalog_rows(key, tasks, paths, catalog)
-        index[key] = public_index(key, tasks, info)
+        index[key] = public_index(key, tasks, info, paths)
         info['catalogDirs'] = sum(len(t.paths) for t in tasks)
         check(sum(row[2] for row in info['catalog']) == sum(info['splits']), f'{key} default count mismatch')
+        sizes = Counter(paths.values())
+        check(info['splits'] == [sizes[s] for s in SPLITS], f'{key} split mismatch')
+        if key == 'efe_rl':
+            result['universe'], folders = universe_catalog(args.cache.expanduser(), tasks)
         if args.harbor_root:
             info['parsed'] = check_harbor(args.harbor_root, key, tasks, bench / key / 'splits')
             check(info['parsed'] == info['catalogDirs'], f'{key} Harbor count mismatch')
@@ -488,6 +548,11 @@ def main():
         print(key, len(info['catalog']), info['unit'], sum(r[3] for r in info['catalog']), 'tasks,',
               info['catalogDirs'], 'directories, default splits', info['splits'], flush=True)
         result['collections'][key] = info
+    library, aliases = merge_library(result, index, folders, args.harbor_root)
+    result['library'] = library
+    index['efe_rl']['aliases'] = aliases
+    total = sum(n for group in library.values() for _, n in group['rows'])
+    print(f'{total:,} merged settings, {len(aliases)} EFE-RL ports with upstream definitions')
     native = []
     result['native'] = native_inventory(bench, native, index['efe'])
     print('Native', result['native'])
@@ -510,6 +575,7 @@ def main():
                      lambda match: '[' + re.sub(r',\s+', ', ', match[1]) + ']', payload)
     check(json.loads(payload) == result, 'Unexpected JSON rendering change')
     (SITE / 'data/task-index.json').write_text(json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n')
+    (SITE / 'data/robouniverse.json').write_text(json.dumps(folders, separators=(',', ':')) + '\n')
     (SITE / 'data/coverage.json').write_text(payload + '\n')
     ref = result['efeReference']
     def bases(rows):
@@ -518,9 +584,14 @@ def main():
     write_csv(SITE / 'data/efe-reference.csv',
               ['suite', 'paper_tasks', 'core_tasks', 'github_tasks', *MODES, 'mode_directories', 'roborsi_default_tasks'],
               [(row[0], paper[row[0]], core[row[0]], *row[1:], selected[row[0]]) for row in ref['github']])
+    write_csv(SITE / 'data/upstream-counts.csv',
+              ['catalog', 'environment', 'included', 'upstream'],
+              [(result['collections']['efe']['name'], env, default, total)
+               for env, _, default, total in result['collections']['efe']['catalog']] +
+              [(result['universe']['name'], *row) for row in result['universe']['rows']])
     write_csv(SITE / 'data/catalog-counts.csv',
-              ['collection', 'grouping', 'environment', 'base_groups', 'default_tasks', 'catalog_tasks'],
-              [(info['name'], info['unit'], *row) for info in result['collections'].values() for row in info['catalog']])
+              ['collection', 'grouping', 'environment', 'catalog_tasks'],
+              [(info['name'], info['unit'], *row) for info in library.values() for row in info['rows']])
     counts = []
     for info in result['collections'].values():
         for label, bases, *modes, total in info['rows']:

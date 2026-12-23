@@ -1,5 +1,13 @@
 // Source paths stay in links and CLI commands. These names describe the runs.
 const labels={
+  fastrua:{
+    stage1_collect:'1 · Collect demonstrations',
+    stage2_sft_skyrl:'2 · Supervised fine-tuning · SkyRL',
+    stage2_sft_torchtitan:'2 · Supervised fine-tuning · TorchTitan',
+    stage3_rl_skyrl:'3 · GRPO · SkyRL',
+    stage3_rl_torchtitan:'3 · GRPO · TorchTitan',
+  },
+  efe_rl:{sanity:'Check the EFE-RL evaluator'},
   efe:{
     '27b':'VLA training with Qwen3.8 27B',
     'coevolve-probe':'Meta-World · Initial evaluation',
@@ -23,7 +31,7 @@ const labels={
   },
   qa:{
     arith:'Arithmetic', 'arith-image':'Read expressions from images', chain:'Chained reasoning',
-    'gsm8k-sft':'GSM8K · Supervised fine-tuning',gsm8k:'GSM8K · Reinforcement learning',ledger:'Balance a ledger',
+    ledger:'Balance a ledger',
   },
   real_fr3_cube:{
     camera_fit_codex:'Fit a camera to orbit video',
@@ -40,9 +48,12 @@ const labels={
   autoresearch:{autoresearch:'Optimize training on TinyStories'},
   circle_pack:{alphaevolve:'AlphaEvolve · Pack 26 circles'},
   enpire:{enpire:'Improve a lifting policy','enpire-cam':'Learn from camera frames',reward:'Learn a reward function'},
-  neso:{run:'Evaluate on LIBERO Spatial'},
-  pear:{run:'Evaluate on LIBERO'},
-  real2sim2real:{run:'Reconstruct a Franka FR3 scene'},
+  neso:{eval_efe:'Evaluate on EFE',eval_libero:'Evaluate on LIBERO Spatial',
+    rl:'Train with GRPO on EFE',sft:'Fine-tune on demonstrations'},
+  pear:{eval_efe:'Evaluate on EFE',eval_libero:'Evaluate on LIBERO',
+    eval_robodojo:'Evaluate on RoboDojo',rl:'Train with GRPO on Meta-World'},
+  real2sim2real:{camera_fit:'Fit the camera',sim_build:'Reconstruct a Franka FR3 scene',
+    policy_agent:'Improve the agent harness',policy_code:'Improve the control policy'},
 };
 const scene={
   '':'Reconstruct the scene',empty:'Reconstruct from an empty scene',

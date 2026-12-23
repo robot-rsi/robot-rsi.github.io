@@ -10,14 +10,14 @@
   <link rel="preload" href="data/environments.json?v=33" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/efe.css">
   <link rel="stylesheet" href="assets/site.css?v=33">
-  <link rel="stylesheet" href="assets/builder.css?v=45">
+  <link rel="stylesheet" href="assets/builder.css?v=59">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('roborsi-theme');
       if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script type="module" src="assets/guide.js?v=48"></script>
+  <script type="module" src="assets/guide.js?v=58"></script>
   <link rel="stylesheet" href="assets/guide.css?v=48">
 </head>
 <body class="standalone guide-page">
@@ -48,8 +48,8 @@
     <div class="nav-links" id="links">
       <a href="./">Home</a>
       <a href="coverage.html">Task library</a>
-      <a href="builder.html">Recipe builder</a>
       <a href="framework.html">Framework</a>
+      <a href="builder.html">Get started</a>
       <a href="guide.html" class="active" aria-current="page">Guide</a>
     </div>
     <button class="icon-btn gh-btn" data-open="repo" aria-label="GitHub repository" title="GitHub" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#github"/></svg></button>
@@ -79,8 +79,8 @@
     <div class="footer-grid">
       <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="assets/roborsi.svg?v=9#roborsi"/></svg>RoboRSI</a>
       <a href="coverage.html">Task library</a>
-      <a href="builder.html">Recipe builder</a>
       <a href="framework.html">Framework</a>
+      <a href="builder.html">Get started</a>
       <a href="guide.html">Training guide</a>
       <a href="https://www.embodied-first-exam.ai/">Embodied First Exam ↗</a>
       <button data-open="repo">GitHub ↗</button>

@@ -1,19 +1,24 @@
-"""Draw the task map at build time. One cell corresponds to one catalog entry."""
+"""Draw the task map at build time. Keep exact counts on each collection link."""
 from html import escape
 from math import ceil, sqrt
+
+
+TASKS_PER_CELL = 10
 
 
 def task_map(collections, counts):
     # Fill columns top to bottom. Each colored area is one keyboard link,
     # independent of the number of cells it contains.
     total = sum(counts.values())
-    height = max(1, round(sqrt(total / 3.6)))
-    width = ceil(total / height)
+    cells = {key: max(1, round(n / TASKS_PER_CELL)) for key, n in counts.items()}
+    area = sum(cells.values())
+    height = max(1, round(sqrt(area / 3.6)))
+    width = ceil(area / height)
     lines = [f'<svg class="task-map" viewBox="0 0 {10 * width} {10 * height}" role="group" '
-             f'aria-label="{total:,} tasks, one square per task. Choose a collection.">']
+             f'aria-label="{total:,} tasks, around {TASKS_PER_CELL} tasks per square. Choose a collection.">']
     start = 0
     for key, n in counts.items():
-        stop = start + n
+        stop = start + cells[key]
         label = f'{escape(collections[key]["name"])} · {n:,} tasks'
         lines += [
             f'<a href="coverage.html#{key}" class="source-{key}" data-size="{n}" aria-label="{label}">',
@@ -37,7 +42,7 @@ def task_map(collections, counts):
 
 
 def overview(coverage, counts):
-    collections = coverage['collections']
+    collections = coverage['library']
     configs = sum(map(len, coverage['configs'].values()))
     return f'''      <div class="coverage-overview">
         <div class="key-figures">
@@ -51,7 +56,7 @@ def overview(coverage, counts):
         <figure class="map-wrap">
           {task_map(collections, counts)}
           <figcaption>
-            <span id="map-readout">One square per task</span>
+            <span id="map-readout">≈ {TASKS_PER_CELL} tasks per square</span>
             <a class="doc-link" href="coverage.html">Open task library →</a>
           </figcaption>
         </figure>

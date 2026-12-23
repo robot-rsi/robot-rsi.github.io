@@ -1,7 +1,8 @@
-import {fastRevision,nesoRevision,tinkerRevision} from './presets.js?v=45';
-import {revision} from './catalog.js?v=33';
-import {controls} from './compiler.js?v=45';
-import {checkpoint,isRL,isEval} from './recipes.js?v=42';
+import {preparation} from './training-data.js?v=55';
+import {sftRevision,nesoRevision,tinkerRevision} from './presets.js?v=55';
+import {revision} from './catalog.js?v=55';
+import {controls} from './compiler.js?v=55';
+import {checkpoint,isRL,isEval} from './recipes.js?v=55';
 
 const repo='https://github.com/williamzhangNU/robo_rsi';
 export const sourceUrl=(path,rev=revision)=>repo+'/blob/'+rev+'/'+path;
@@ -16,6 +17,18 @@ export function install(pkg='',extras='',harbor=false,rev=revision) {
     install:['[ -d .venv ] || uv venv -p 3.11 .venv','source .venv/bin/activate',
       'uv pip install -c tools/ci-constraints.txt -e '+(extras?'".['+extras+']"':'.')+(pkg?' -e '+pkg:''),
       ...(harbor?['uv tool install harbor==0.26.0']:[]),'ruainfra --version'].join('\n')};
+}
+// Fresh checkout for Step 1. The guide covers additional trainer-only environments.
+export function quickSetup(s) {
+  const p=prerequisites(s);
+  let setup=p.install;
+  if (p.revision===nesoRevision) {
+    setup='uv venv --python 3.12 .venv && source .venv/bin/activate\nuv pip install -e . -e std -e tasks/efe';
+  }
+  const fresh=setup.replace('[ -d .venv ] || ','')
+    .replace('.venv\nsource .venv/', '.venv && source .venv/')
+    .replace(/\n(ruainfra|python -m roborsi) --version$/,'');
+  return p.clone.replace('\ngit checkout ', ' && git checkout ')+'\n'+fresh;
 }
 export function inspect(root) {
   return 'latest=$(ls -dt '+root+'/run-*/ | head -n 1)\nruainfra graph "$latest"';
@@ -33,39 +46,33 @@ function trainingSetup(s,base) {
         '[ -d .venv ] || uv venv --python 3.12 .venv','uv pip install --python .venv/bin/python -e . -e std -e tasks/efe',version].join('\n'),
       trainer:sourceUrl('trainers/skyrl/docker/Dockerfile','c0e2dd17f2a1aaeab8f10c7f6098f6cb3115fdf5'),
       installNote:'Set SKYRL_ENV to a prepared SkyRL Megatron environment with patches 0001–0018. Use the linked build instructions for the training environment.',
-      needs:['8 GPUs · Megatron','Managed vLLM','Docker · Codex + LIBERO','Stage 4 weights'],
+      needs:['8 GPUs · Megatron','Managed vLLM','Docker · Codex + LIBERO','Neso-4B'],
       build:'bash docker/build.sh efe --only none --only codex --only suite/libero',
-      notes:['Point Settings to the local Stage 4 checkpoint. The recipe includes 500 training starts and four validation starts.'],
-      commands:['test -f '+quoted(paths.weights+'/config.json')]};
+      notes:['The recipe includes 500 training starts and four validation starts.'],
+      commands:[]};
   }
-  const mw=s.blocks.data==='episodes',sft=s.blocks.track==='sft';
-  const project=mw?'tasks/efe':'tasks/qa';
+  const project='tasks/efe';
   const server='std/roborsi_std/model/skyrl_box/start.sh';
-  const prepare='python -m qa.gen gsm8k tasks/qa/runs/qa/gsm8k --src "${GSM8K_SRC:?Set GSM8K_SRC}"';
   return {...base,clone,project,
     install:['[ -d .venv ] || uv venv --python 3.12 .venv','source .venv/bin/activate',
-      'uv pip install -e . -e "std[skyrl]" -e '+(mw?project:'"tasks/qa[gsm8k]"')+' tinker==0.27.2',version].join('\n'),
-    needs:['SkyRL · Tinker SDK 0.27.2',mw?'H200 · Docker':'GPU · Bubblewrap'],
-    build:mw?'bash docker/build.sh efe --only none --only suite/mw':'',
-    notes:mw?[]:['Set GSM8K_SRC to the folder containing SkyRL’s train.parquet and validation.parquet.',
-      ...(sft && s.params.demos?['The Tinker API example reads demos.jsonl in the selected demonstration folder.']:[])],
-    commands:mw?[]:[prepare+(sft && !s.params.demos?' --demos 1024':'')],
+      'uv pip install -e . -e "std[skyrl]" -e tasks/efe tinker==0.27.2',version].join('\n'),
+    needs:['SkyRL · Tinker SDK 0.27.2','H200 · Docker'],
+    build:'bash docker/build.sh efe --only none --only suite/mw',
+    notes:[],commands:[],
     serverNote:'Run the pinned SkyRL server in another terminal on the GPU host. The Tinker SDK connects to port 8000 and the sampler uses port 8001.',
-    serve:'bash '+server+' '+(mw?'9b':'arith-own'),trainer:sourceUrl(server,rev)};
+    serve:'bash '+server+' 9b',trainer:sourceUrl(server,rev)};
 }
 function presetSetup(s) {
   const {revision:rev,project}=s.preset;
   const paths=Object.fromEntries(controls(s).map(f=>[f.key,f.value.trim()]));
   const base={revision:rev,paths,notes:[],commands:[]};
   if (rev===tinkerRevision || rev===nesoRevision) return trainingSetup(s,base);
-  if (rev===fastRevision) {
-    const setup=install('','skyrl',false,rev);
-    return {...base,...setup,project:'recipes/experimental/fastrua_sft',
-      install:'source "${FASTRUA_WORK:?Set FASTRUA_WORK}/skyrl/.venv/bin/activate"\nruainfra --version',
-      quickstart:'recipes/experimental/fastrua_sft_gen/COLLABORATOR_QUICKSTART.md',
-      needs:['SkyRL','Slurm · 2 nodes × 8 GPUs','ShareRUA demonstrations + VQA'],
-      notes:['Use the verified rollouts from stage 3 and the visual questions prepared in step 7. Set both paths in Settings or place the data in the folders below.'],
-      commands:['test -d '+quoted(paths.demos)+' && test -d '+quoted(paths.vqa)]};
+  if (rev===sftRevision) {
+    const titan=s.blocks.backend==='titan';
+    const setup=install('',titan?'torchtitan,hf':'skyrl,hf',false,rev);
+    return {...base,...setup,project,needs:[titan?'TorchTitan':'SkyRL','Training GPUs'],
+      notes:['The command downloads a small training sample, verifies the images and prepares one update.'],
+      commands:[preparation(s.blocks)]};
   }
   const harness=s.goal==='harness',id=s.blocks.data,titan=s.blocks.backend==='titan';
   const setup=install('',harness?'':titan?'torchtitan,hf':'skyrl',true,rev);
@@ -92,13 +99,12 @@ function presetSetup(s) {
 function prerequisites(s) {
   if (s.preset) return presetSetup(s);
   const t=s.tasks[0],key=s.method,harbor=s.runs[0].backend==='harbor';
-  const sky=isRL(key) || ['sft','coevolve'].includes(key);
-  const extras=['sim','policy',...(sky?['skyrl']:[]),...(t.kind==='demos'?['hf']:[]),...(key==='titan'?['torchtitan']:[])];
+  const sky=isRL(key) || key==='coevolve';
+  const extras=['sim','policy',...(sky?['skyrl']:[])];
   const pkg=t.kind==='harbor'?'':s.runs[0].file.split('/').slice(0,2).join('/');
   const needs=[harbor?'Docker + Harbor':'Bubblewrap'];
   if (sky) needs.push('SkyRL');
-  if (key==='titan') needs.push('TorchTitan · 8 GPUs');
-  else if (key==='coevolve'||(t.kind==='env' && sky)) needs.push('4 training GPUs');
+  if (key==='coevolve'||(t.kind==='env' && sky)) needs.push('4 training GPUs');
   else if (s.goal==='model'||isEval(s)||key==='autoresearch') needs.push('GPU');
   const paths=Object.fromEntries(controls(s).map(f=>[f.key,f.value.trim()]));
   const commands=[],notes=[];
@@ -123,20 +129,8 @@ function prerequisites(s) {
     if (t.id==='robodojo') notes.push('The eight Isaac simulations each use a GPU alongside the model server.');
   }
   if (project==='benchmarks/qa') {
-    const name=t.kind==='demos'?'gsm8k':t.id;
-    let args=['ledger','chain'].includes(name)?' --train 16':'';
-    if (name==='gsm8k') {
-      notes.push('Set GSM8K_SRC to the folder with train.parquet and validation.parquet.');
-      args=' --src "${GSM8K_SRC:?Set GSM8K_SRC}"';
-      if (t.id==='gsm' && !s.params.demos) args+=' --demos 1024';
-      if (t.kind==='demos' && s.params.demos) notes.push('Supply demos.jsonl or an rr-demos/2 directory. GSM8K supplies validation and test questions.');
-    }
-    commands.push('python -m qa.gen '+name+' benchmarks/qa/runs/qa/'+name+args);
-    if (t.kind==='demos') notes.push('The gateway starts vLLM for validation. Install vLLM on the training host.');
-    if (key==='titan') {
-      notes.push('Use the pinned TorchTitan VLM environment with FlashAttention 3 and a compatible vLLM build.');
-      commands.push('hf download meta-models/Muse-Glimmer-1.5-30B --local-dir '+quoted(paths.weights));
-    }
+    const args=['ledger','chain'].includes(t.id)?' --train 16':'';
+    commands.push('python -m qa.gen '+t.id+' benchmarks/qa/runs/qa/'+t.id+args);
   }
   if (t.kind==='kitchen') {
     notes.push('Export the kitchen with LIBERO and robosuite 1.4.0 installed.');
@@ -198,6 +192,12 @@ function prerequisites(s) {
 }
 export function plan(s) {
   const steps=prerequisites(s);
+  if (s.blocks?.track==='harness' && s.blocks.base!=='codex' && s.blocks.recipe!=='aspire') {
+    const worker={claude:'Claude Code',terminus:'Terminus 2',chat:'Chat'}[s.blocks.base];
+    steps.needs.push(worker+' worker');
+    steps.notes.push('Use '+worker+' for the worker and Codex for the proposer.'+
+      (s.blocks.base==='chat'?' Chat reads AGENTS.md and returns text. Use text-only tasks that need no tools.':''));
+  }
   if (s.preset?.cli) return steps;
   const role=s.method;
   if (s.blocks?.backend!=='titan' && (isEval(s)||isRL(role)||role==='coevolve')) {

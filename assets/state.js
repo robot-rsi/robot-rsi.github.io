@@ -1,6 +1,6 @@
-import {assemble,fromSource,tracks,defaults} from './blocks.js?v=46';
-import {goals,methods,examples,example,compose,forGoal,compatible} from './recipes.js?v=42';
-import {controls} from './compiler.js?v=45';
+import {assemble,fromSource,tracks,defaults} from './blocks.js?v=55';
+import {goals,methods,examples,example,compose,forGoal,compatible} from './recipes.js?v=55';
+import {controls} from './compiler.js?v=55';
 
 function load(key) { try {return sessionStorage.getItem(key);} catch {return null;} }
 function save(key,value) { try {sessionStorage.setItem(key,value);} catch {} }
@@ -30,7 +30,7 @@ export function remember(state) {
   if (!document.querySelector('#wall') && location.pathname+location.search!==dest) history.replaceState(null,'',dest);
   return query;
 }
-const aliases={demos:'gsm','lift-camera':'lift','reward-only':'lift','fr3-camera':'camera','fr3-scene':'table','fr3-cube':'grasp',
+const aliases={'lift-camera':'lift','reward-only':'lift','fr3-camera':'camera','fr3-scene':'table','fr3-cube':'grasp',
   'neso-tools':'efe','rl':'my-harbor','tools':'my-harbor',vision:'arith-image','skills-val':'skills'};
 const legacyMethods={'lift-camera':'camera','reward-only':'reward','fr3-camera':'fit','fr3-cube':'policy','skills-val':'validation',
   'tools':'gepa',perturb:'perturb'};
@@ -39,13 +39,23 @@ function selection() {
   const p=new URLSearchParams(location.search);
   return ['track','goal','source','framework','tasks','method'].some(k=>p.has(k))?p:new URLSearchParams(load(last)||'');
 }
-export function readBuild(library) {
-  const p=selection();
+export function readBuild(library,p=selection()) {
   if (!p.size) return assemble(library,{track:'rl'});
-  if (!p.has('track')) return fromSource(library,readRecipe(library));
+  // A retired example must not generate a different run with stale inputs.
+  const unknownData=p.has('track') && p.has('data') && !tracks[p.get('track')]?.data.includes(p.get('data'));
+  const unknownTask=p.get('tasks')?.split(',').some(id=>id && !['unseen','perturb'].includes(id) &&
+    !library.some(t=>t.id===(aliases[id]||id)));
+  if (unknownData || unknownTask || (p.has('framework') && !Object.hasOwn(examples,p.get('framework')))) {
+    return assemble(library,{track:'rl',tasks:[]});
+  }
+  if (!p.has('track')) return fromSource(library,readRecipe(library,p));
   const input=Object.fromEntries(p);
-  // Old custom-demo links used the same GSM8K evaluator and SFT file.
-  if (input.track==='sft' && input.data==='demos') input.data='gsm';
+  // Bookmarks predating the method picker used the project as the algorithm.
+  if (input.track==='harness' && input.recipe==='harness-rsi') input.recipe='gepa';
+  if (input.track==='rl' && input.recipe==='neso') {
+    input.data??='spatial';
+    input.recipe='grpo';
+  }
   if (p.has('tasks')) input.tasks=p.get('tasks').split(',');
   if (!Object.hasOwn(tracks,input.track)) return assemble(library,defaults('rl'));
   let state=assemble(library,input);
@@ -59,8 +69,7 @@ export function readBuild(library) {
   }
   return restoreInputs(state,p);
 }
-export function readRecipe(library) {
-  const p=selection();
+export function readRecipe(library,p=selection()) {
   const framework=p.get('framework');
   const sample=Object.hasOwn(examples,framework) ? example(library,framework) : null;
   const id=p.get('tasks') || '';

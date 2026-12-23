@@ -1,6 +1,6 @@
 # Project artwork
 
-The files here are unmodified copies of the following project marks. The PEAR icon is the SVG embedded in its project page. GSM8K uses the dataset publisher’s OpenAI mark. FR3 inputs use the Franka Robotics mark. Tinker uses its publisher’s site icon. Each project retains its own branding.
+The files here are unmodified copies of the following project marks. The PEAR icon is the SVG embedded in its project page. FR3 inputs use the Franka Robotics mark. Tinker uses its publisher’s site icon. Each project retains its own branding.
 
 | Asset | Source |
 | --- | --- |

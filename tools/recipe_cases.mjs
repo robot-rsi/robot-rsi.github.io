@@ -1,11 +1,11 @@
 // Emit the real outputs of the browser compiler, including multi-file pipelines.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {makeLibrary, goals, pool, compatible, compose, example, examples} from '../assets/recipes.js?v=42';
-import {controls,compile} from '../assets/compiler.js?v=45';
-import {recipeQuery,readBuild,readRecipe} from '../assets/state.js?v=46';
-import {plan} from '../assets/run.js?v=45';
-import {configName} from '../assets/config-names.js?v=39';
+import {makeLibrary, goals, pool, compatible, compose, example, examples} from '../assets/recipes.js?v=55';
+import {compile} from '../assets/compiler.js?v=55';
+import {recipeQuery,readBuild,readRecipe} from '../assets/state.js?v=55';
+import {plan} from '../assets/run.js?v=55';
+import {configName} from '../assets/config-names.js?v=51';
 
 const lib=makeLibrary(JSON.parse(readFileSync(new URL('../data/environments.json',import.meta.url))));
 globalThis.document={querySelector:()=>({textContent:'git clone git@github.com:williamzhangNU/robo_rsi.git\ncd robo_rsi'})};
@@ -21,7 +21,7 @@ const sizes=Array.from(home.matchAll(/data-size="(\d+)"/g),match=>Number(match[1
 const total=sizes.reduce((a,b)=>a+b,0);
 assert.equal(total,Number(home.match(/id="catalog-count">([\d,]+)/)[1].replaceAll(',','')));
 assert.ok(home.includes('id="hero-task-count">'+total.toLocaleString('en-US')+' tasks'));
-assert.ok(home.includes('<b>'+Object.keys(coverage.collections).length+'</b>Collections'));
+assert.ok(home.includes('<b>'+Object.keys(coverage.library).length+'</b>Collections'));
 const controlIds=Object.values(index.efe.controls);
 assert.equal(controlIds.length,coverage.native.vla);
 assert.deepEqual(controlIds.sort(),lib.filter(t=>t.kind==='env').map(t=>t.id).sort());
@@ -29,29 +29,62 @@ const ids=new Set(index.efe.rows.map(row=>row[1]));
 for(const task of Object.keys(index.efe.controls)) assert.ok(ids.has(task),task);
 for (const page of [home,details]) assert.doesNotMatch(page,/VLA tasks|[?&]vla=1/i);
 assert.equal((home.match(/class="metrics">([\s\S]*?)<\/div>/)[1].match(/<a /g)||[]).length,2);
+assert.match(coverage.configRevision,/^[0-9a-f]{40}$/);
+assert.ok(coverage.configs['recipes/fastrua'].some(f=>f.startsWith('stage3_rl_')));
 for(const [folder,files] of Object.entries(coverage.configs)) {
+  assert.ok(files.every(f=>!f.startsWith('profile.')),folder);
   const labels=files.map(file=>configName(folder.split('/').at(-1),file));
   assert.ok(labels.every(Boolean),folder);
   assert.equal(new Set(labels).size,files.length,folder);
 }
 assert.ok(home.includes('<b>'+Object.values(coverage.configs).flat().length+'</b>Run configs'));
 const taskLinks=new Set();
-for (const [i,key] of Object.keys(coverage.collections).entries()) {
+for (const [i,key] of Object.keys(coverage.library).entries()) {
   assert.ok(home.includes('href="coverage.html#'+key+'"'),key);
-  assert.equal(index[key].rows.length,sizes[i]);
-  assert.equal(sizes[i],coverage.collections[key].catalog.reduce((n,r)=>n+r[3],0));
+  assert.equal(sizes[i],coverage.library[key].rows.reduce((n,row)=>n+row[1],0));
+}
+for (const key of Object.keys(coverage.collections)) {
+  const info=coverage.collections[key];
+  const selected=new Set(index[key].included);
+  assert.equal(info.directories,info.splits.reduce((sum,n)=>sum+n,0));
+  assert.equal(index[key].rows.length,info.catalog.reduce((n,r)=>n+r[3],0));
   const grouped=new Map();
-  for (const [env,,,path] of index[key].rows) {
+  const defaults=new Map();
+  for (const [env,id,setting,path] of index[key].rows) {
     const url=new URL(index[key].base+path);
     assert.equal(url.protocol,'https:');
-    taskLinks.add(url.href);
     grouped.set(env,(grouped.get(env) || 0)+1);
+    if (index[key].included && !selected.has(id)) continue;
+    defaults.set(env,(defaults.get(env) || 0)+1);
+    taskLinks.add(key==='openrua'?url.href+' '+setting:url.href);
   }
-  assert.deepEqual(grouped,new Map(coverage.collections[key].catalog.map(([name,,,n])=>[name,n])));
+  assert.deepEqual(grouped,new Map(info.catalog.map(([name,,,n])=>[name,n])));
+  assert.deepEqual(defaults,new Map(info.rows.map(row=>[row[0],row.at(-1)])));
   const files=coverage.configs['recipes/experimental/'+key+'_baselines'];
   for (const file of ['rl.yaml','eval.yaml']) assert.ok(files.includes(file),key+'/'+file);
 }
-assert.equal(taskLinks.size,total);
+assert.equal(taskLinks.size,Object.values(coverage.collections).reduce((sum,c)=>sum+c.directories,0));
+const folders=JSON.parse(readFileSync(new URL('../data/robouniverse.json',import.meta.url)));
+const casesById=new Set(Object.values(folders).flat());
+const ports=index.efe_rl.rows.filter(row=>row[0]===coverage.universe.name);
+assert.equal(casesById.size,coverage.universe.rows.reduce((n,r)=>n+r[2],0));
+assert.equal(ports.length,coverage.universe.rows.reduce((n,r)=>n+r[1],0));
+assert.ok(ports.every(row=>casesById.has(row[1])));
+const merged=new Set();
+for (const id of casesById) merged.add('universe/'+id);
+for (const [key,group] of Object.entries(index)) {
+  for (const [,id,setting,path] of group.rows) {
+    const alias=group.aliases?.[path];
+    if (alias) {
+      assert.ok(merged.has(alias.join('/')),path);
+      continue;
+    }
+    const identity=key+'/'+(key==='efe'?id:path)+(key==='openrua'?' '+setting:'');
+    assert.ok(!merged.has(identity),identity);
+    merged.add(identity);
+  }
+}
+assert.equal(merged.size,total);
 for (const [,href] of support.matchAll(/href="((?:builder\.html|#tasks)\?[^"]+)"/g)) {
   const url=new URL(href.replaceAll('&amp;','&'),'https://example.test/');
   if (url.hash) {
@@ -97,17 +130,13 @@ for(const goal of Object.keys(goals)) {
     for(const model of compose(goal,[t],{method}).models) {
       const s=compose(goal,[t],{model,method});
       s.counts.forEach(c=>c[1]=7);
-      if (goal==='policy' && t.kind==='episodes') s.params.separate=true;
-      for(const {key} of controls(s)) s.params[key]=key==='obs'?'arm_q, object_pose':'runs/custom/'+key;
       add(s);
     }
   }
   if (['model','eval'].includes(goal)) add(compose(goal,items.filter(t=>t.kind==='env')));
 }
-const custom=compose('policy',[lib.find(t=>t.id==='my-episodes')]);
-add(custom);
-custom.params.sim='unsafe\nROBORSI\nexit';
-assert.equal(compile(custom),null);
+assert.ok(!lib.some(t=>t.source==='own'));
+for (const row of cases) for (const f of row.files) assert.doesNotMatch(f.yaml,/^ *(?:file|use|extends):|runs\/my-/m);
 const mixed=example(lib,'skyrl');
 assert.ok(!mixed.choices.includes('coevolve'));
 assert.equal(compatible('policy',mixed.tasks).length,0);

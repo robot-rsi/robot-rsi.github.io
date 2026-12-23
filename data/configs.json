@@ -51,8 +51,6 @@
     "configs/run/arith-image.yaml",
     "configs/run/arith.yaml",
     "configs/run/chain.yaml",
-    "configs/run/gsm8k-sft.yaml",
-    "configs/run/gsm8k.yaml",
     "configs/run/ledger.yaml"
   ],
   "real_fr3_cube": [

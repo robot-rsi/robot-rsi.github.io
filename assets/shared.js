@@ -1,6 +1,9 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
 const byId = id => document.getElementById(id);
+if (byId('arch-full') && new URLSearchParams(location.search).get('diagram') === 'full') {
+  byId('arch-full').checked = true;
+}
 // Navigation and dialogs
 const menu = $('#menu-toggle');
 function toggleMenu(open) {
@@ -70,7 +73,8 @@ document.addEventListener('click', async event => {
   const ok = await copyText(byId(button.dataset.copy));
   const toast = $('.toast');
   (button.closest('dialog') || document.body).append(toast);
-  const message = button.id === 'copy-recipe' && button.textContent.includes('YAML') ? 'YAML copied · Save as recipe.yaml' : 'Copied';
+  const yamlFile = button.id === 'copy-code' && button.textContent.includes('YAML') ? $('#download').download : null;
+  const message = yamlFile ? 'YAML copied · Save as ' + yamlFile : 'Copied';
   toast.textContent = ok ? message : 'Text selected. Press Ctrl+C or ⌘C to copy.';
   toast.hidden = false;
   clearTimeout(toastTimer);

@@ -1,7 +1,8 @@
-import {logo,dataLogo,modelLogo} from './logos.js?v=45';
+import {projects} from './examples.js?v=55';
+import {logo,dataLogo,modelLogo} from './logos.js?v=55';
 import { playClip, stopClip } from './tasks.js?v=33';
-import { tracks, datasets, recipes, labels, activeTracks } from './blocks.js?v=46';
-import { methods } from './recipes.js?v=42';
+import { tracks, datasets, recipes, labels, activeTracks } from './blocks.js?v=55';
+import { methods } from './recipes.js?v=55';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const icon = id => `<svg class="line" aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -39,7 +40,7 @@ function tile(task, modal = false) {
   }
   return button;
 }
-// Small diagrams use the same vocabulary in the method tray and the framework.
+// Small diagrams for the workflow page and guide.
 function makeDrawings() {
   const dot = (x,y,fill='var(--surface)',r=5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
   const teal = '#79cfdd', orange = '#ff9a71';
@@ -47,6 +48,10 @@ function makeDrawings() {
   const groups = [14,32,50].map((y,i) => `<path d="M14 32 45 ${y} 80 32"/>${dot(45,y,i===0 ? teal : 'var(--surface)')}`).join('');
   const loop = '<path d="M17 30a30 24 0 0 1 55-11l6 9m2-13-2 13-14-2M79 36a30 24 0 0 1-55 11l-6-9m-2 13 2-13 14 2"/>';
   return {
+    fast: '<rect x="5" y="8" width="53" height="43" rx="7" fill="#a2e1e6" stroke="#203741"/>'+
+      '<path d="M9 43 24 26 33 36 42 28 54 43" stroke="#203741"/>'+dot(42,19,orange,5)+
+      '<path d="M51 24h31q7 0 7 7v12q0 7-7 7H65l-11 9v-9h-3q-7 0-7-7V31q0-7 7-7Z" fill="#ffbe94" stroke="#203741"/>'+
+      '<path d="M54 34h25M54 41h16" stroke="#203741"/>',
     tool: '<path d="M22 32h12q6 0 6-6v-5q0-6 6-6h15M40 30v13q0 6 6 6h15"/>' +
       dot(16,32,teal,8)+'<rect x="61" y="5" width="24" height="20" rx="5" fill="#ffbb94"/><path d="M68 15h10M73 10v10"/>'+
       '<rect x="61" y="39" width="24" height="20" rx="5" fill="#9cdee7"/><path d="m67 49 4 4 8-9"/>',
@@ -85,24 +90,26 @@ function drawing(kind) {
 export { $, $$, icon, reduce, loadEnvironments, setPressed, preview, tile, drawing };
 export function methodMark(id) {
   const rule=recipes[id]||methods[id];
-  return logo(id)||(rule?drawing(Object.hasOwn(drawings,id)?id:rule.art):'');
+  const mark=Object.hasOwn(projects,id)?'':logo(id);
+  return mark||(rule?drawing(Object.hasOwn(drawings,id)?id:rule.art):'');
 }
 export function goalPicker(select) {
   const picker=$('#goal-picker');
-  let active=[];
+  let active=[],modular=false;
   for (const [key,track] of Object.entries(tracks)) {
     const btn=document.createElement('button');
     btn.dataset.goal=key;
     btn.title=track.action;
     btn.textContent=track.name;
     btn.onclick=()=>{
-      if (active.length===1 && active[0]===key) return;
+      if (modular && active.length===1 && active[0]===key) return;
       select(key);
     };
     picker.append(btn);
   }
   return state=>{
     active=activeTracks(state);
+    modular=!!state.blocks;
     for (const btn of picker.children) btn.setAttribute('aria-pressed',active.includes(btn.dataset.goal));
   };
 }
@@ -124,11 +131,11 @@ function blockFlow(state) {
     sft:'Demonstrations',rl:'Training tasks',harness:b.recipe==='aspire'?'Task tables':'Agent tasks',
     artifact:b.recipe==='build'?'Video and depth':'Simulation',
   })[b.track],null,dataLogo(b.data)];
-  const model=labels[b.model];
+  const model=state.model;
   const recipe=subtitle=>[r.name,subtitle,null,methodMark(b.recipe)];
   if (b.track==='sft') return [input,recipe(labels[b.backend]),[model,'Fine-tune weights','network',modelLogo(b.model)],
-    b.recipe==='fast'?['Checkpoint','Keep latest','store']:['Validate','GSM8K score','verify']];
-  if (b.recipe==='neso') return [input,['Rollouts','Robot tools','episodes'],recipe('GRPO · SkyRL'),['Validate','Policy checkpoint','verify']];
+    ['Checkpoint','Keep latest','store']];
+  if (state.preset?.projectId==='neso') return [input,['Rollouts','Robot tools','episodes'],recipe(labels[b.backend]),['Validate','Policy checkpoint','verify']];
   if (b.track==='rl') return [input,['Rollouts',model,'episodes',modelLogo(b.model)],recipe(labels[b.backend]),['Validate','Model checkpoint','verify']];
   if (b.track==='harness') return [input,[labels[b.base],'Worker · '+model,'episodes',logo(b.base)],recipe('Proposer · '+labels[b.proposer]),['Validate','Keep the better harness','verify']];
   return [input,[labels[b.base],model,'network',logo(b.base)],recipe(b.recipe==='build'?'Fit scene':'Update policy'),
@@ -145,15 +152,15 @@ export function drawFramework(state) {
     else if (method==='coevolve') stages=[first,['GEPA','Improve harness',null,methodMark('gepa')],['GRPO','Train with harness',null,methodMark('grpo')],['Gate','Keep the best model','store']];
     else if (goal==='policy' && method!=='policy') stages=[first,['Learn reward',method==='camera'?'Camera frames':'Labeled episodes','episodes'],
       ['Improve policy','Frozen reward','loop'],['Test policy','Task success','verify']];
-    else if (goal==='model') stages=[first,[task.kind==='demos'?'Load demos':'Collect rollouts',model,'episodes'],
-      [name,task.kind==='demos'?'Fine-tuning':'SkyRL',null,methodMark(method)],['Gate','Validation score','verify']];
+    else if (goal==='model') stages=[first,['Collect rollouts',model,'episodes'],
+      [name,'SkyRL',null,methodMark(method)],['Gate','Validation score','verify']];
     else stages=[first,[name,model,null,methodMark(method)],['Validate',({reward:'Label agreement',sim:'Simulation fit',policy:'Regrasp score',harness:'Task score',code:'Candidate score'})[goal],'verify'],
       ['Gate','Keep the best version','store']];
   }
   $('#flow').innerHTML=stages.map(([title,desc,art,mark])=>
     '<div class="node">'+(mark||(['network','loop','episodes','verify','store','groups','others','clip'].includes(art)?drawing(art):scene(art)))+
     '<div><b>'+title+'</b><span>'+desc+'</span></div></div>').join('<div class="flow-arrow">'+icon('next')+'</div>');
-  $('.return-path').hidden=goal==='eval' || state.blocks?.recipe==='fast';
+  $('.return-path').hidden=goal==='eval' || state.blocks?.track==='sft';
   $('#diagram').setAttribute('aria-label',goal==='eval'?'Evaluation workflow':'Improvement loop');
   $('#feedback-label').textContent=counts.length>1 ? counts.map(([label,n])=>label+' × '+n).join(' · ') :
     counts.length?'Up to '+counts[0][1]+' round'+(counts[0][1]===1?'':'s'):'Next round';

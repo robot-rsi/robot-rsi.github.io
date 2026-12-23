@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Recipe builder · RoboRSI</title>
+  <title>Get Started Quickly · RoboRSI</title>
   <meta name="description" content="Train self-improving robots across simulators, demonstrations and real-world recordings. Combine tasks, models and training methods into a runnable RoboRSI recipe.">
   <link rel="icon" href="assets/mark.svg?v=10" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/environments.json?v=33" as="fetch" crossorigin>
   <link rel="stylesheet" href="assets/efe.css">
   <link rel="stylesheet" href="assets/site.css?v=33">
-  <link rel="stylesheet" href="assets/builder.css?v=45">
+  <link rel="stylesheet" href="assets/builder.css?v=59">
   <script>
     try {
       const theme = new URLSearchParams(location.search).get('theme') || localStorage.getItem('roborsi-theme');
       if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <script type="module" src="assets/builder.js?v=46"></script>
+  <script type="module" src="assets/builder.js?v=58"></script>
 </head>
 <body class="standalone builder-page">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbol-bank" aria-hidden="true">
@@ -47,8 +47,8 @@
     <div class="nav-links" id="links">
       <a href="./">Home</a>
       <a href="coverage.html">Task library</a>
-      <a href="builder.html" class="active" aria-current="page">Recipe builder</a>
       <a href="framework.html">Framework</a>
+      <a href="builder.html" class="active" aria-current="page">Get started</a>
       <a href="guide.html">Guide</a>
     </div>
     <button class="icon-btn gh-btn" data-open="repo" aria-label="GitHub repository" title="GitHub" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#github"/></svg></button>
@@ -64,68 +64,80 @@
   <main>
     <section class="section" id="configure">
       <div class="sec-head">
-        <div class="sec-title"><h1>Build your recipe</h1></div>
-        <button class="btn example-btn" data-open="examples" aria-haspopup="dialog"><svg class="line" aria-hidden="true"><use href="#stack"/></svg> Load example</button>
+        <div class="sec-title"><h1>Get Started Quickly</h1></div>
+      </div>
+      <details class="setup-fold" open>
+        <summary class="quick-step"><span>Step 1</span>Clone &amp; Install</summary>
+        <div class="setup-terminal">
+          <pre><code id="setup-code"></code></pre>
+          <button class="icon-btn" data-copy="setup-code" title="Copy setup commands" aria-label="Copy setup commands"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+      </details>
+      <div id="build-recipe">
+        <h3 class="quick-step"><span>Step 2</span>Build Your Recipe</h3>
+        <button id="sample-clear" hidden></button>
       </div>
       <div class="goal-picker" id="goal-picker" role="group" aria-label="What do you want to improve?"></div>
       <div id="workbench">
         <div id="ingredients">
-          <div class="steps-bar" role="group" aria-label="Choose a recipe component">
-            <button data-part="tasks" aria-pressed="true"><span>1</span>Experience data</button>
-            <button data-part="method" aria-pressed="false"><span>2</span>Recipe</button>
-            <button data-part="settings" aria-pressed="false"><span>3</span>Settings</button>
+          <div class="module-row" id="method-row">
+            <h4 id="method-label">Method</h4>
+            <div class="choices" id="method-options" role="group" aria-labelledby="method-label"></div>
           </div>
-          <div id="shelf">
-            <div id="source-picker" role="group" aria-label="Type of experience"></div>
-            <div id="pieces"></div>
-            <div id="settings" hidden></div>
-            <div class="actions">
-              <button id="browse" class="link-btn"><svg class="line" aria-hidden="true"><use href="#search"/></svg> Browse tasks</button>
-              <button id="continue" class="btn">Choose recipe <svg class="line" aria-hidden="true"><use href="#next"/></svg></button>
+          <div class="module-row" id="data-row">
+            <div class="row-heading">
+              <h4 id="data-label">Experience data</h4>
+              <button id="browse" class="link-btn" aria-haspopup="dialog">Choose tasks <svg class="line" aria-hidden="true"><use href="#next"/></svg></button>
             </div>
+            <div id="data-options" class="choices" role="group" aria-labelledby="data-label"></div>
+            <div id="selected-tasks" hidden></div>
           </div>
+          <div class="module-row" id="harness-row" hidden>
+            <h4 id="harness-label">Base harness</h4>
+            <div class="choices" id="harness-options" role="group" aria-labelledby="harness-label"></div>
+          </div>
+          <details class="module-row" id="settings-row">
+            <summary><h4>Settings</h4><span id="settings-summary"></span></summary>
+            <div id="settings"></div>
+            <div id="counters"></div>
+            <div id="path-editor"></div>
+          </details>
+          <div id="status" hidden role="status"></div>
         </div>
-        <aside id="recipe" aria-label="Assembled recipe">
+        <aside id="recipe" aria-label="Recipe preview">
           <div class="recipe-top">
-            <h3><svg class="line" aria-hidden="true"><use href="#chef"/></svg> Your recipe</h3>
+            <h3>YAML preview</h3>
             <button id="undo-btn" title="Undo last change" disabled><svg class="line" aria-hidden="true"><use href="#undo"/></svg>Undo</button>
             <button id="reset-btn" title="Reset to default" hidden>Reset</button>
           </div>
-          <div class="brick-stack">
-            <div id="task-block" class="brick" data-slot="tasks"></div>
-            <div id="method-block" class="brick" data-slot="method"></div>
-            <div id="model-block" class="brick" data-slot="model"></div>
-          </div>
-          <div id="counters"></div>
-          <div id="status" hidden role="status"></div>
+          <pre id="yaml-preview" tabindex="0" aria-label="Simplified recipe"></pre>
           <div class="recipe-actions">
-            <button class="btn" id="copy-recipe" data-copy="primary-code"><svg class="line" aria-hidden="true"><use href="#copy"/></svg> <span>Copy YAML</span></button>
-            <a class="btn primary" id="preview" href="guide.html#run">How to run <svg class="line" aria-hidden="true"><use href="#next"/></svg></a>
+            <button class="btn" id="view-yaml" data-open="export" aria-haspopup="dialog"><svg class="line" aria-hidden="true"><use href="#code"/></svg> View YAML</button>
+            <a class="doc-link" id="preview" href="guide.html#run">How to run <svg class="line" aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div class="sr" role="status" id="announce"></div>
         </aside>
       </div>
-      <div class="launch-bar" id="launch-bar">
-        <button class="link-btn" id="view-yaml" data-open="export"><svg class="line" aria-hidden="true"><use href="#docs"/></svg> <span>View YAML</span></button>
-        <pre id="primary-code" hidden></pre>
-        <div class="shell-line"><span aria-hidden="true">$</span><code id="launch-line">ruainfra run --config recipe.yaml</code>
-          <button class="icon-btn" aria-label="Copy run command" title="Copy run command" data-copy="launch-line"><svg class="line" aria-hidden="true"><use href="#copy"/></svg></button>
+      <div class="example-bar" role="group" aria-labelledby="load-example">
+        <h3 id="load-example">Load Example</h3>
+        <div id="featured-examples">
+          <button id="customize"><svg class="line" aria-hidden="true"><use href="#edit"/></svg>Customize</button>
         </div>
+        <button class="link-btn example-btn" data-open="examples" aria-haspopup="dialog">View More <svg class="line" aria-hidden="true"><use href="#next"/></svg></button>
       </div>
       <div class="builder-foot">
         <a class="doc-link" href="framework.html" id="view-framework">View this workflow →</a>
       </div>
       <noscript>Enable JavaScript to build a recipe or <a class="link" href="guide.html">open the setup guide</a>.</noscript>
     </section>
-
   </main>
 
   <footer class="footer">
     <div class="footer-grid">
       <a class="wordmark" href="./"><svg class="mark" aria-hidden="true"><use href="assets/roborsi.svg?v=9#roborsi"/></svg>RoboRSI</a>
       <a href="coverage.html">Task library</a>
-      <a href="builder.html">Recipe builder</a>
       <a href="framework.html">Framework</a>
+      <a href="builder.html">Get started</a>
       <a href="guide.html">Training guide</a>
       <a href="https://www.embodied-first-exam.ai/">Embodied First Exam ↗</a>
       <button data-open="repo">GitHub ↗</button>
@@ -148,8 +160,20 @@
 
   <dialog class="ol-card" id="examples" aria-labelledby="example-title">
     <button class="ol-x" aria-label="Close"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>
-    <h3 id="example-title">Start from an example</h3>
+    <h3 id="example-title">Load Example</h3>
+    <div id="example-filters" role="group" aria-label="Filter examples"></div>
     <div id="example-list"></div>
+    <div id="saved-examples" hidden>
+      <form id="save-example">
+        <input type="text" maxlength="60" required autocomplete="off" aria-label="Example name" placeholder="Name">
+        <button class="btn primary" type="submit">Save current</button>
+      </form>
+      <div id="my-examples"></div>
+    </div>
+    <div class="example-links">
+      <button class="link-btn" id="my-examples-btn" aria-controls="saved-examples" aria-expanded="false">My examples</button>
+      <a class="doc-link" href="coverage.html#configs">All run configs <svg class="line" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
   </dialog>
   <dialog class="ol-card" id="export" aria-labelledby="export-title">
     <button class="ol-x" aria-label="Close"><svg class="line" aria-hidden="true"><use href="#close"/></svg></button>

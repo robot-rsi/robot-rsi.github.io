@@ -1,23 +1,22 @@
-import {logo,dataLogo,exampleLogo,modelLogo} from './logos.js?v=45';
-import './shared.js?v=33';
-import { makeLibrary, pool, compose, goals, methods, sources, examples, example, selectTasks, isEval } from './recipes.js?v=42';
-import { compile,controls } from './compiler.js?v=45';
+import {logo,dataLogo,exampleLogo} from './logos.js?v=55';
+import './shared.js?v=55';
+import { makeLibrary, pool, compose, goals, methods, compatible, selectTasks, isEval } from './recipes.js?v=55';
+import { compile,controls } from './compiler.js?v=55';
 import { setupWall, stopClip } from './tasks.js?v=33';
-import { $, $$, icon, reduce, loadEnvironments, setPressed, preview, tile, drawing, methodMark, drawFramework, goalPicker, taskTitle, experienceTitle } from './components.js?v=46';
-import { tracks,datasets,recipes,fields,labels,options,defaults,selectBlock,pairingHint,assemble,revise,fromSource,checkpoints,activeTracks } from './blocks.js?v=46';
-import { readBuild, remember, recipeQuery } from './state.js?v=46';
-import { downloadLink } from './run.js?v=45';
+import { $, $$, icon, loadEnvironments, setPressed, tile, methodMark, goalPicker, taskTitle, experienceTitle } from './components.js?v=55';
+import { tracks,datasets,recipes,fields,labels,choicesFor,defaults,selectBlock,assemble,revise,modelName,activeTracks } from './blocks.js?v=55';
+import { readBuild, remember, recipeQuery } from './state.js?v=55';
+import {recipeExamples,projects,projectFor,featured} from './examples.js?v=55';
+import { downloadLink, quickSetup } from './run.js?v=55';
 
 const envs=await loadEnvironments();
 const library=makeLibrary(envs);
 const startingQueries=Object.fromEntries(Object.keys(tracks).map(track=>[track,recipeQuery(assemble(library,defaults(track)))]));
 const past=[], recalled=new Map();
 let state=readBuild(library);
-let tab=state.tasks[0]?.source==='own'?'settings':'tasks', source=state.tasks[0]?.source, pending, result;
-const pieces=$('#pieces');
+let result,expanded=false;
 const activeTask=t=>state.tasks.includes(t);
 const selected=()=>state.tasks[0];
-const modelLabel=()=>isEval(state)?'Checkpoint':state.goal==='model'?'Model':'Agent';
 function btn(label,fn,into) {
   const b=document.createElement('button');
   b.textContent=label;
@@ -25,78 +24,28 @@ function btn(label,fn,into) {
   into?.append(b);
   return b;
 }
-function drag(el,slot,apply) {
-  el.draggable=true;
-  el.ondragstart=e=>{
-    e.dataTransfer.setData('text/plain',el.textContent);
-    e.dataTransfer.effectAllowed='copy';
-    pending={slot,apply};
-    $('[data-slot="'+slot+'"]').classList.add('accept');
-  };
-  el.ondragend=endDrag;
-}
-function endDrag() {
-  pending=null;
-  $$('.brick.accept').forEach(el=>el.classList.remove('accept'));
-}
-for (const el of $$('.brick')) {
-  el.ondragover=e=>{ if(pending?.slot===el.dataset.slot) e.preventDefault(); };
-  el.ondrop=e=>{
-    if (pending?.slot!==el.dataset.slot) return;
-    e.preventDefault();
-    const apply=pending.apply;
-    endDrag();
-    apply();
-  };
-}
-function animate(slot,rect) {
-  if (!slot || reduce.matches || $('dialog[open]')) return;
-  const target=$('[data-slot="'+slot+'"]'),dest=target.getBoundingClientRect();
-  if (rect && dest.bottom>0 && dest.top<innerHeight) {
-    const chip=document.createElement('div');
-    chip.className='flying-brick';
-    Object.assign(chip.style,{background:getComputedStyle(target).backgroundColor,
-      left:rect.x+rect.width/2-24+'px',top:rect.y+rect.height/2-15+'px'});
-    document.body.append(chip);
-    const dx=dest.x+dest.width/2-rect.x-rect.width/2, dy=dest.y+dest.height/2-rect.y-rect.height/2;
-    chip.animate([{transform:'rotate(-9deg)'},{transform:'translate('+dx+'px,'+dy+'px) rotate(0)',opacity:.6}],
-      {duration:245,easing:'ease-in'}).finished.then(()=>chip.remove());
-  }
-  target.animate([{transform:'translateY(-6px)'},{transform:'translateY(3px)'},{transform:'none'}],
-    {duration:220,delay:rect?200:0,easing:'ease-out'});
-}
 
-const focusKey=el=>['block','id','value','type','count','field'].find(key=>el?.dataset?.[key]);
-function change(next,slot,el,part=tab) {
-  const rect=el?.getBoundingClientRect();
-  if (state.blocks && state.tasks.length) recalled.set(state.blocks.track,state);
+function change(next,editing=false) {
+  if (!next || next===state) return;
+  if (state.blocks && !state.sample && state.tasks.length) recalled.set(state.blocks.track,state);
   past.push(state);
   if (past.length>80) past.shift();
+  // Retain the exit route for edits within a project-specific example.
+  if (editing && state.sample) next={...next,sample:state.sample};
+  if (next.blocks?.data!==state.blocks?.data || next.method!==state.method) expanded=false;
   state=next;
-  if (selected()) source=selected().source;
-
-  tab=selected()?part:'tasks';
-  if (!state.blocks && tab==='method' && state.choices.length===1) tab='tasks';
   render();
-  animate(slot,rect);
 }
 function withTasks(tasks) {
   return state.blocks?revise(library,state,'tasks',tasks.map(t=>t.id)):compose(state.goal,tasks,state);
 }
-function pick(task,el,addOnly=false) {
-  const tasks=selectTasks(state.tasks,task,addOnly);
-  if (addOnly && activeTask(task)) return;
-  change(withTasks(tasks),'tasks',activeTask(task)?null:el,
-    task.source==='own'?'settings':'tasks');
-}
-function taskButton(t,modal=false) {
-  const b=tile(t,modal);
-  b.onclick=()=>pick(t,modal?null:b);
-  if (!modal) drag(b,'tasks',()=>pick(t,null,true));
+function taskButton(task) {
+  const b=tile(task,true);
+  b.onclick=()=>change(withTasks(selectTasks(state.tasks,task)),true);
   return b;
 }
 function checks() {
-  for (const b of $$('.task-piece')) {
+  for (const b of $$('#all-tasks .task-piece')) {
     const yes=state.tasks.some(t=>t.id===b.dataset.id);
     b.setAttribute('aria-pressed',yes);
     b.querySelector('.badge').innerHTML=icon(yes?'check':'add');
@@ -105,307 +54,126 @@ function checks() {
   $('#add-all').disabled=!filtered.some(t=>!activeTask(t));
   $('#add-all').textContent='Add all'+(filtered.length?' '+filtered.length:'');
 }
-function choose(key,value,el) {
-  const next=compose(state.goal,state.tasks,{...state,[key]:value});
-  change(next,key,el);
-}
-function choice(key,value,name,desc,mark,into) {
-  const b=btn('',()=>choose(key,value,b),into);
-  b.className='choice-piece';
-  b.dataset.value=value;
-  b.setAttribute('aria-pressed',state[key]===value);
-  b.innerHTML=mark+'<span><b>'+name+'</b>'+desc+'</span><i>'+icon('check')+'</i>';
-  drag(b,key,()=>choose(key,value));
-}
-function showTasks() {
-  const available=pool(library,state.goal);
-  const group=$('#source-picker');
-  group.replaceChildren();
-  const grouped=available.length>10;
-  group.hidden=!grouped;
-  if(grouped) {
-    for(const key of new Set(available.map(t=>t.source))) {
-      const b=btn(sources[key],()=>{source=key;showShelf();},group);
-      b.dataset.type=key;
-    }
-    setPressed('#source-picker button','type',source);
-  }
-  let list=grouped?available.filter(t=>t.source===source):available;
-  if(isEval(state)) list=[...list.filter(t=>!t.suite),...list.filter(t=>t.suite)];
-  const multiple=list.filter(t=>t.kind==='env');
-  const browse=$('#browse');
-  browse.hidden=multiple.length<7;
-  if(!browse.hidden) browse.innerHTML=icon('search')+' Browse compatible tasks';
-  if (list.length>6 && multiple.length>6) {
-    const extras=list.slice(6).filter(activeTask);
-    list=[...extras,...list].slice(0,6);
-  }
-  pieces.className='task-grid'+(list.length<=2?' compact':'')+(list.length>6?' many':'');
-  pieces.append(...list.map(t=>taskButton(t)));
-  const one=state.choices.length===1;
-  $('#continue').innerHTML=(one?'Settings':'Choose recipe')+icon('next');
-  if (list.length<=4 && selected() && (!grouped || selected().source===source)) {
-    const label=document.createElement('div');
-    label.className='method-line';
-    const rule=methods[state.method];
-    label.innerHTML=methodMark(state.method)+'<span><b>'+rule.name+'</b>'+rule.description+'</span>';
-    pieces.append(label);
-  }
-}
-function optionButton(into,slot,key,value,label,visual='') {
-  const current=state.blocks[key]===value;
-  const next=selectBlock(state.blocks,key,value,state.tasks);
-  const button=btn('',null,into);
-  button.className='ingredient';
+
+// A selection rebuilds downstream rows from the same
+// supported combinations that produce the run configuration.
+function chip(group,key,value,label,active,apply,mark='') {
+  const button=btn('',apply,group);
+  button.className='module-option';
   button.dataset.block=key+'-'+value;
-  button.setAttribute('aria-pressed',current);
-  button.innerHTML=visual+'<b>'+label+'</b>'+(current?icon('check'):'');
-  button.disabled=!next;
-  if (!next) {
-    const hint=pairingHint(state.blocks,key,value,state.tasks);
-    if (hint) {
-      button.title=hint;
-      button.setAttribute('aria-description',hint);
-    }
-    return button;
-  }
-  const select=el=>{
-    if (current) {
-      if (value==='episodes') $('#browse').click();
-      return;
-    }
-    // Input paths can change while this settings panel stays open.
-    change(assemble(library,next,state),slot,el);
-  };
-  button.onclick=()=>select(button);
-  drag(button,slot,()=>select());
+  button.setAttribute('aria-pressed',active);
+  if (mark) button.innerHTML=mark;
+  const name=document.createElement('span');
+  name.textContent=label;
+  button.append(name);
+  button.disabled=!apply;
   return button;
 }
-function trayNote(text) {
-  const note=document.createElement('p');
-  note.className='tray-note';
-  note.textContent=text;
-  pieces.append(note);
-}
-function showData() {
+function blockOptions(group,key,values=choicesFor(state.blocks,key)) {
   const b=state.blocks;
-  pieces.className='data-tray '+b.track;
-  if (b.track==='artifact') pieces.classList.add('pair');
-  for (const id of tracks[b.track].data) {
-    const item=datasets[id];
-    const button=optionButton(pieces,'tasks','data',id,item.name,dataLogo(id));
-    if (id==='episodes' && !button.disabled) button.title='Select scenes across EFE simulators';
-    if (id==='table' || id==='grasp') button.insertAdjacentHTML('beforeend','<span>'+(id==='table'?'Simulator':'Policy')+'</span>');
+  for (const value of values) {
+    const next=selectBlock(b,key,value,state.tasks);
+    const name=key==='recipe'?recipes[value].name:key==='data'?datasets[value].name:key==='model'?modelName(b,value):labels[value];
+    const art=key==='data'?dataLogo(value):key==='backend'?logo(value):key==='recipe' && b.track==='harness'?logo(value):'';
+    const choose=()=>{
+      if (b[key]===value) {
+        if (value==='episodes') $('#browse').click();
+        return;
+      }
+      change(assemble(library,next,state),true);
+    };
+    const button=chip(group,key,value,name,b[key]===value,next?choose:null,art);
+    if (key==='recipe') button.title=recipes[value].description;
+    if (key==='base' && value==='chat') button.title='Text-only worker, without tools';
   }
-  const browse=$('#browse');
-  browse.hidden=b.data!=='episodes';
-  if (!browse.hidden) browse.innerHTML=icon('search')+' Choose tasks';
-  $('#continue').innerHTML='Choose recipe'+icon('next');
 }
-function showRecipes() {
-  const b=state.blocks;
-  pieces.className='recipe-tray '+b.track;
-  for (const id of tracks[b.track].recipes) {
-    const r=recipes[id];
-    const button=optionButton(pieces,'method','recipe',id,r.name,methodMark(id));
-    if (!button.disabled) button.title=r.description;
+function setting(name) {
+  const label=document.createElement('div');
+  label.className='setting-name';
+  label.textContent=name;
+  const group=document.createElement('div');
+  group.className='choices';
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',name);
+  $('#settings').append(label,group);
+  return group;
+}
+function standaloneOptions(group,key,values) {
+  for (const id of values) {
+    const label=key==='method'?methods[id].name:id;
+    chip(group,key,id,label,state[key]===id,()=>{
+      if(state[key]!==id) change(compose(state.goal,state.tasks,{...state,[key]:id}),true);
+    });
   }
-  trayNote(recipes[b.recipe].description);
-  $('#continue').innerHTML='Settings'+icon('next');
 }
-function blockSettings(panel) {
+// Keep the selected dataset in view when collapsing the longer catalogs.
+function foldData(group) {
+  const options=[...group.children];
+  if (options.length<=4) return;
+  const active=options.find(b=>b.getAttribute('aria-pressed')==='true');
+  const visible=new Set(options.slice(0,3));
+  if (active && !visible.has(active)) {
+    visible.delete(options[2]);
+    visible.add(active);
+  }
+  const toggle=btn('',()=>{
+    expanded=!expanded;
+    update();
+  },group);
+  toggle.className='data-toggle';
+  function update() {
+    for (const b of options) b.hidden=!expanded && !visible.has(b);
+    toggle.textContent=expanded?'Show less':'+'+(options.length-visible.size)+' more';
+    toggle.setAttribute('aria-expanded',expanded);
+  }
+  update();
+}
+function renderOptions() {
   const b=state.blocks;
-  for (const key of tracks[b.track].fields) {
-    const group=document.createElement('fieldset');
-    group.className='setting-group';
-    group.innerHTML='<legend>'+fields[key]+'</legend>';
-    for (const id of options(b,key)) {
-      const option=optionButton(group,'model',key,id,labels[id],key==='backend' || key==='base'?logo(id):'');
-      if (!option.disabled && key==='model' && checkpoints[id]) option.title=checkpoints[id];
+  const method=$('#method-options'),data=$('#data-options'),picked=$('#selected-tasks');
+  const framework=b?.track==='harness';
+  $('#method-label').textContent=framework?'Framework':isEval(state)?'Evaluation':'Method';
+  const bases=$('#harness-options');
+  const switchBase=framework && choicesFor(b,'base').length>1;
+  $('#harness-row').hidden=!switchBase;
+  for (const row of [method,data,picked,bases,$('#settings')]) row.replaceChildren();
+  if (b) {
+    blockOptions(method,'recipe');
+    blockOptions(data,'data');
+    if (switchBase) blockOptions(bases,'base');
+    for(const key of tracks[b.track].fields) {
+      if (switchBase && key==='base') continue;
+      const values=choicesFor(b,key);
+      if (values.length>1) blockOptions(setting(fields[key]),key,values);
     }
-    panel.append(group);
-  }
-}
-function inputSettings() {
-  const panel=$('#settings');
-  panel.replaceChildren();
-  const fields=controls(state);
-  if (state.blocks) blockSettings(panel);
-  else if (state.models.length>1) {
-    const selector=document.createElement('div');
-    selector.className='choice-grid model-grid';
-    for (const value of state.models) choice('model',value,value,'',drawing('network'),selector);
-    panel.append(selector);
   } else {
-    const p=document.createElement('div');
-    p.className='fixed-agent';
-    p.innerHTML=drawing('network')+'<span>'+modelLabel()+'</span><b>'+state.model+'</b>';
-    panel.append(p);
-  }
-  if (fields.length) {
-    const t=selected();
-    const box=document.createElement('details');
-    box.id='paths';
-    box.open=t.source==='own' || Object.keys(state.params).length>0 || state.method==='titan';
-    box.innerHTML='<summary>Input paths</summary>';
-    const form=document.createElement('div');
-    form.className='paths';
-    const split=fields.some(f=>f.key==='obs');
-    if (split) {
-      const toggle=document.createElement('label');
-      toggle.className='detach';
-      toggle.innerHTML='<input type="checkbox"> Use separate task and start folders';
-      const checkbox=toggle.querySelector('input');
-      checkbox.checked=!!state.params.separate;
-      checkbox.onchange=()=>{
-        const params={...state.params};
-        if (checkbox.checked) params.separate=true;
-        else for(const name of ['separate','task_def','starts']) delete params[name];
-        change({...state,params});
-        $('#paths').open=true;
-        $('.detach input').focus({preventScroll:true});
-      };
-      box.append(toggle);
+    standaloneOptions(method,'method',state.choices);
+    const compatibleData=pool(library,state.goal).filter(t=>!state.method || compatible(state.goal,[t]).includes(state.method));
+    for (const task of compatibleData.filter(t=>!t.suite)) {
+      chip(data,'data',task.id,task.name,activeTask(task),()=>change(withTasks([task]),true),dataLogo(task.id));
     }
-    const hint=state.preset?'':{episodes:state.params.separate?'Keep the task horizon consistent with the simulator. Supply split starts for training, validation and test.':state.goal==='reward'?'Match each episode ID to a label in labels.json.':
-      'Use a compatible MuJoCo target with task.yaml and held-out starts.',
-      demos:'For custom training data, use a folder with demos.jsonl or rr-demos/2. Validation and testing use GSM8K.',
-      harbor:'Point to task directories and the folder containing splits.toml.',
-      skills:'Use ASPIRE task tables with simulation settings and trajectories.'}[t.kind];
-    if (hint) {
-      const p=document.createElement('p');
-      p.textContent=hint;
-      box.append(p);
-    }
-    for(const field of fields) {
-      const label=document.createElement('label');
-      label.textContent=field.label;
-      const input=document.createElement('input');
-      input.type='text'; input.spellcheck=false;input.autocomplete='off';
-      input.dataset.field=field.key;
-      input.value=field.value;
-      input.maxLength=320;
-      input.setAttribute('aria-invalid',!field.valid);
-      let editing=false;
-      input.onblur=()=>{editing=false;};
-      input.oninput=()=>{
-        if (!editing) {past.push(state);editing=true;$('#undo-btn').disabled=false;}
-        const params={...state.params,[field.key]:input.value};
-        if (input.value===field.initial) delete params[field.key];
-        state={...state,params,missing:false};
-        input.setAttribute('aria-invalid',!controls(state).find(f=>f.key===field.key).valid);
-        publish();
-      };
-      label.append(input);form.append(label);
-    }
-    box.append(form);
-    panel.append(box);
+    if (state.models.length>1) standaloneOptions(setting(isEval(state)?'Checkpoint':state.goal==='model'?'Model':'Agent'),'model',state.models);
   }
-  if (!state.blocks && !fields.length) {
-    const note=document.createElement('p');
-    note.className='run-note';
-    note.textContent=state.runs.length===2?'Two files run in order. The second uses the harness saved by the first.':
-      isEval(state)?'Each repeat scores the checkpoint on the same episodes. Weights stay fixed.':
-      ({code:'Each round proposes a new version of the program.',sim:'The gate keeps the simulator with the better validation score.',
-        policy:'The final score comes from the task’s own success rule.',reward:'Validation measures agreement with held-out labels.',
-        harness:'The gate compares candidate harnesses on held-out tasks.'})[state.goal] || '';
-    if (note.textContent) panel.append(note);
-  }
-}
-
-function showShelf() {
-  const single=!state.blocks && state.choices.length===1;
-  $('[data-part="method"]').hidden=single;
-  $('[data-part="settings"] span').textContent=single?'2':'3';
-  $('.steps-bar').classList.toggle('two',single);
-  if (single && tab==='method') tab='tasks';
-  const key=focusKey(document.activeElement), prev=key && document.activeElement.dataset[key];
-  setPressed('[data-part]','part',tab);
-  $('#source-picker').hidden=$('#browse').hidden=true;
-  $('#settings').hidden=tab!=='settings';
-  pieces.hidden=tab==='settings';
-  pieces.querySelectorAll('.task-piece').forEach(stopClip);
-  pieces.replaceChildren();
-  $('#continue').disabled=!selected() || (tab==='settings' && (state.missing || controls(state).some(f=>!f.valid)));
-  if(tab==='tasks') state.blocks?showData():showTasks();
-  if(tab==='method' && state.blocks) showRecipes();
-  else if(tab==='method') {
-    pieces.className='choice-grid';
-    for(const value of state.choices) {
-      const {name,description}=methods[value];
-      choice('method',value,name,description,methodMark(value),pieces);
+  if (b?.track!=='sft') foldData(data);
+  const summary=b?[state.model,labels[b.backend] || (!switchBase && labels[b.base])]:[state.model];
+  $('#settings-row').hidden=!$('#settings').children.length && !state.counts.length;
+  $('#settings-summary').textContent=summary.filter(Boolean).join(' · ');
+  const showTasks=b?b.data==='episodes':!!selected()?.suite || !selected();
+  $('#browse').hidden=!showTasks;
+  picked.hidden=!showTasks;
+  if (showTasks) {
+    const list=state.tasks;
+    for (const t of list.slice(0,3)) {
+      const task=btn(t.name,()=>$('#browse').click(),picked);
+      task.title=t.suite+' · '+t.name;
+      task.insertAdjacentHTML('beforeend',icon('edit'));
     }
-    $('#continue').innerHTML='Settings'+icon('next');
-  }
-  if(tab==='settings') {
-    inputSettings();
-    $('#continue').innerHTML='View YAML'+icon('next');
+    if (list.length>3) btn('+'+(list.length-3),()=>$('#browse').click(),picked);
+    if (!list.length) btn('Select a task',()=>$('#browse').click(),picked);
   }
   checks();
-  if (key && !$('#catalog').open) $$('#ingredients button').find(b=>b.dataset[key]===prev)?.focus({preventScroll:true});
 }
-function showPart(part) {
-  tab=selected()?part:'tasks';
-  showShelf();
-  if ($('#ingredients').getBoundingClientRect().top<65) $('#ingredients').scrollIntoView({block:'start'});
-}
-for(const b of $$('[data-part]')) b.onclick=()=>showPart(b.dataset.part);
-$('#continue').onclick=()=>{
-  if(tab==='settings') {if(result) $('#view-yaml').click();return;}
-  showPart(tab==='tasks' && (state.blocks || state.choices.length>1)?'method':'settings');
-};
-function legacyStack() {
-  const {tasks,model,method}=state;
-  const top=$('#task-block');
-  top.classList.toggle('empty',!selected());
-  top.innerHTML='<button class="block-edit" data-edit="tasks">'+icon('stack')+'<b>'+
-    (tasks.length?(tasks.length===1?'Task':taskTitle(state)):'Add tasks')+'</b>'+icon('edit')+'</button>';
-  if (tasks.length) {
-    const strip=document.createElement('div');
-    strip.className='picked'+(tasks.length===1?' single':'');
-    for(const t of tasks) {
-      const remove=btn('',()=>change(withTasks(tasks.filter(item=>item!==t)),'tasks',null,'tasks'),strip);
-      remove.setAttribute('aria-label','Remove '+t.name);
-      remove.title='Remove '+t.name;
-      remove.innerHTML=preview(t)+(tasks.length===1?'<b>'+t.name+'</b>':'')+icon('close');
-    }
-    top.append(strip);
-    strip.scrollLeft=strip.scrollWidth;
-  }
-  for(const [id,part,sym,title,value] of [
-    ['method','method','flask',isEval(state)?'Evaluation':'Recipe',methods[method]?.name],
-    ['model','settings','chip',modelLabel(),model],
-  ]) $('#'+id+'-block').innerHTML='<button class="block-edit" data-edit="'+part+'">'+(id==='method' && method?methodMark(method):icon(sym))+
-    '<span>'+title+'</span><b>'+(value||'Choose')+'</b>'+icon('edit')+'</button>';
-  for(const b of $$('[data-edit]')) b.onclick=()=>showPart(b.dataset.edit);
-  if (state.choices.length===1) {
-    const fixed=$('#method-block button');
-    fixed.disabled=true;
-    fixed.querySelector('.line:last-child')?.remove();
-  }
-}
-function renderStack() {
-  const {tasks,counts,model,method}=state;
-  const top=$('#task-block');
-  const b=state.blocks;
-  top.classList.toggle('empty',!selected());
-  if (b) {
-    const block=(id,part,symbol,rows)=>{
-      const button=btn('',()=>showPart(part));
-      button.dataset.edit=part;
-      button.className='block-edit';
-      const mark=id==='task'?dataLogo(b.data):id==='method'?methodMark(b.recipe):modelLogo(b.model)||logo(b.base);
-      button.innerHTML=(mark||icon(symbol))+'<span class="brick-rows">'+rows.map(([label,value])=>
-        '<span>'+label+'<b>'+value+'</b></span>').join('')+'</span>'+icon('edit');
-      $('#'+id+'-block').replaceChildren(button);
-    };
-    const rows=[['Data',experienceTitle(state)]];
-    if (b.data==='episodes') rows.push(['Tasks',tasks.length?taskTitle(state):'Choose tasks']);
-    block('task','tasks','stack',rows);
-    if (b.data==='episodes') $('#task-block button').onclick=()=>{showPart('tasks');$('#browse').click();};
-    block('method','method','flask',[['Recipe',recipes[b.recipe].name]]);
-    block('model','settings','chip',tracks[b.track].fields.map(key=>[fields[key],labels[b[key]]]));
-  } else legacyStack();
+function countersFor({counts}) {
   const counters=$('#counters');
   counters.replaceChildren();
   counts.forEach(([title,num],i)=>{
@@ -429,19 +197,98 @@ function renderStack() {
     counters.append(row);
   });
   $('#undo-btn').disabled=!past.length;
-  $('#announce').textContent=b?[tracks[b.track].name,experienceTitle(state),recipes[b.recipe].name,...tracks[b.track].fields.map(k=>labels[b[k]])].join(', '):selected()?[goals[state.goal],taskTitle(state),methods[method].name,model].join(', '):'Choose a task';
 }
-
+// This is a readable projection of the chosen settings. Only compile()
+// produces the downloadable YAML and the commands in the guide.
+function renderPreview() {
+  const b=state.blocks;
+  const project=projects[projectFor(state)];
+  const code=$('#yaml-preview');
+  const lines=[];
+  const row=(key,value,indent=0)=>{
+    const line=document.createElement('span');
+    line.className='yaml-line';
+    const label=document.createElement('span');
+    label.textContent=' '.repeat(indent)+(key?key+':':'-');
+    line.append(label);
+    if (value!=null) {
+      const v=document.createElement('b');
+      const str=String(value);
+      v.textContent=' '+(typeof value==='number' || /^[a-zA-Z][\w. /+·-]*$/.test(str)?str:JSON.stringify(str));
+      if (typeof value==='number') v.className='yaml-number';
+      line.append(v);
+    }
+    lines.push(line);
+  };
+  if (!b) row('goal',goals[state.goal]);
+  if (project && b?.track!=='harness' && b?.track!=='sft') row('project',project);
+  const method=b?recipes[b.recipe].name:methods[state.method]?.name;
+  row(b?.track==='harness'?'framework':isEval(state)?'evaluation':'method',method);
+  row('data',b?datasets[b.data].name:experienceTitle(state));
+  if (b?.recipe==='fast') row('auxiliary','VQA');
+  if (b?.data==='episodes' || selected()?.suite) {
+    if (state.tasks.length===1) row('task',state.tasks[0].id);
+    else row('task_count',state.tasks.length);
+  }
+  if (b?.track==='sft') row('steps',1);
+  if (b?.base) row('base_harness',labels[b.base]);
+  if (state.model) row(isEval(state)?'checkpoint':'model',state.model);
+  if (b?.backend) row('backend',labels[b.backend]);
+  if (b?.proposer) row('proposer',labels[b.proposer]);
+  for (const [name,n] of state.counts) row(name.toLowerCase().replaceAll(' ','_'),n);
+  const custom=controls(state).filter(f=>f.valid && state.params[f.key]!==undefined);
+  if (custom.length) {
+    row('inputs');
+    for (const field of custom) row(field.key,field.value,2);
+  }
+  const previous=code.querySelectorAll('.yaml-line');
+  const output=document.createDocumentFragment();
+  lines.forEach((line,i)=>{
+    if (previous.length && previous[i]?.textContent!==line.textContent) line.classList.add('changed');
+    if (i) output.append('\n');
+    output.append(line);
+  });
+  code.replaceChildren(output);
+  $('#announce').textContent=[project,method,experienceTitle(state),state.model].filter(Boolean).join(', ');
+}
+// Use the same pinned environment as the training guide, including older examples.
+function showSetup() {
+  const commands=quickSetup(state.tasks.length?state:assemble(library,defaults('rl')));
+  const code=$('#setup-code');
+  if (code.textContent===commands) return;
+  code.replaceChildren();
+  for (const [i,line] of commands.split('\n').entries()) {
+    if (i) code.append('\n');
+    const keyword=document.createElement('span');
+    const word=line.match(/^\S+/)[0];
+    keyword.textContent=word;
+    const rest=line.slice(word.length);
+    code.append(keyword,rest);
+  }
+}
 function publish() {
   result=state.missing?null:compile(state);
   const query=remember(state);
-  $('#reset-btn').hidden=state.blocks && query===startingQueries[state.blocks.track];
-  $('#launch-bar').hidden=!result;
-  $('#launch-line').textContent=$('#primary-code').textContent=$('#export-text').textContent='';
-  $('#view-framework').href='framework.html?'+query;
-  $('#copy-recipe').disabled=!result;
+  $('#reset-btn').hidden=!!state.sample || (state.blocks && query===startingQueries[state.blocks.track]);
+  renderPreview();
+  const sample=state.sample;
+  const clear=$('#sample-clear');
+  clear.hidden=!sample;
+  if (sample) {
+    clear.textContent=sample.name;
+    clear.insertAdjacentHTML('beforeend',icon('close'));
+    clear.setAttribute('aria-label','Exit '+sample.name+' and restore previous recipe');
+  }
+  $('#customize').setAttribute('aria-pressed',!sample);
+  showExamples();
+  for (const button of $$('#featured-examples [data-example]')) {
+    button.setAttribute('aria-pressed',button.dataset.example===sample?.id);
+  }
+  showSetup();
+  $('#export-text').textContent='';
+  $('#view-framework').href=query?'framework.html?'+query+'#workflow':'framework.html#workflow';
+  $('#view-yaml').disabled=!result;
   $('#preview').setAttribute('aria-disabled',!result);
-  $('#continue').disabled=!selected() || (tab==='settings' && !result);
   const invalid=controls(state).find(f=>!f.valid);
   $('#status').hidden=!invalid && !state.missing;
   $('#status').textContent=state.missing?'Re-enter the input paths in Settings on this device.':!invalid?'':invalid.key==='obs'?
@@ -450,15 +297,9 @@ function publish() {
     $('.export-tabs').replaceChildren();
     $('#download').removeAttribute('href');
     $('#preview').removeAttribute('href');
-    if (!selected()) $('#view-framework').removeAttribute('href');
     return;
   }
   $('#preview').href='guide.html?'+query+'#run';
-  const multiple=result.files.length>1;
-  $('#copy-recipe span').textContent=multiple?'Copy command':'Copy YAML';
-  $('#view-yaml span').textContent=multiple?'View 2 files':'View YAML';
-  $('#primary-code').textContent=multiple?result.command:result.files[0].yaml;
-  $('#launch-line').textContent=result.run;
   $('.export-tabs').replaceChildren();
   const views=[...result.files,{name:'One command',yaml:result.command}];
   views.forEach(({name,yaml},i)=>{
@@ -477,14 +318,12 @@ function publish() {
   $('.export-tabs button').click();
 }
 function render() {
+  const key=document.activeElement?.dataset.block;
   updateGoals(state);
-  $('#workbench').classList.toggle('blocks',!!state.blocks);
-
-  for(const b of $$('[data-part]')) b.disabled=b.dataset.part!=='tasks' && !selected();
-  showShelf();
-  renderStack();
+  renderOptions();
+  countersFor(state);
   publish();
-  if ($('#diagram')) drawFramework(state);
+  if (key) $$('#ingredients [data-block]').find(button=>button.dataset.block===key)?.focus({preventScroll:true});
 }
 const updateGoals=goalPicker(track=>{
   const next=revise(library,state,'track',track);
@@ -498,33 +337,149 @@ const updateGoals=goalPicker(track=>{
       if (state.params[key]) params[key]=state.params[key];
       else delete params[key];
     }
-    change({...last,params,missing:state.missing || last.missing},'tasks',null,'tasks');
-  } else change(restore?last:next,'tasks',null,'tasks');
+    change({...last,params,missing:state.missing || last.missing});
+  } else change(restore?last:next);
 });
-function addExample(key,name,s) {
-  const button=btn('',()=>{
-    $('#examples').close();
-    change(s,'method',null,'tasks');
-  },$('#example-list'));
-  button.dataset.framework=key;
-  const b=s.blocks;
-  button.innerHTML=(exampleLogo(key)||methodMark(b?.recipe||s.method))+'<span><b>'+name+'</b>'+
-    (b?tracks[b.track].name:goals[s.goal])+'</span>'+icon('next');
+const samples=recipeExamples(library);
+function focusBuilder() {
+  if ($('#goal-picker').getBoundingClientRect().top<70) $('#build-recipe').scrollIntoView({block:'start'});
 }
-addExample('fast','Fast-RUA',assemble(library,defaults('sft')));
-addExample('gsm','GSM8K · raw-SFT',assemble(library,defaults('sft','gsm')));
-addExample('tinker','SkyRL · Tinker API',assemble(library,{track:'sft',data:'gsm',backend:'tinker'}));
-addExample('neso-training','NESO · GRPO',assemble(library,{track:'rl',data:'spatial'}));
-addExample('robowild','RoboWild · GRPO',assemble(library,defaults('rl','robowild')));
-addExample('gepa','EFE · GEPA',assemble(library,defaults('harness')));
-for(const [key,[name]] of Object.entries(examples)) addExample(key,key==='neso'?'NESO · Evaluation':name,fromSource(library,example(library,key)));
+function exitSample() {
+  if (state.sample) change(state.sample.previous);
+  focusBuilder();
+}
+$('#sample-clear').onclick=exitSample;
+$('#customize').onclick=()=>{
+  // Detach the example while preserving its datasets, paths and run type.
+  if (state.sample) change({...state,sample:null});
+  $('#settings-row').open=true;
+  focusBuilder();
+};
+function loadExample(sample) {
+  if ($('#examples').open) $('#examples').close();
+  if (sample.id && state.sample?.id===sample.id) return exitSample();
+  const previous=state.sample?.previous||state;
+  const name=projects[sample.project] || sample.name;
+  expanded=false;
+  $('#settings-row').open=false;
+  change({...sample.state,sample:{id:sample.id,name,previous}});
+  focusBuilder();
+}
+function showExamples() {
+  const row=$('#featured-examples');
+  const tracks=activeTracks(state);
+  const track=tracks.includes('harness')?'harness':tracks[0];
+  if (row.dataset.track===track) return;
+  row.dataset.track=track;
+  row.querySelectorAll('[data-example]').forEach(button=>button.remove());
+  for (const [id,label,mark=id] of featured[track]) {
+    const sample=samples.find(item=>item.id===id);
+    const button=btn('',()=>loadExample(sample),row);
+    button.dataset.example=id;
+    button.title=sample.name;
+    button.innerHTML=(exampleLogo(mark)||methodMark(sample.state.blocks?.recipe||sample.state.method))+label;
+  }
+}
+const list=$('#example-list');
+for (const [id,title] of Object.entries(projects)) {
+  const group=document.createElement('section');
+  group.className='example-group';
+  group.dataset.project=id;
+  group.setAttribute('aria-labelledby','project-'+id);
+  group.innerHTML='<h4 id="project-'+id+'">'+exampleLogo(id)+title+'</h4>';
+  if (id==='fast') group.querySelector('h4').insertAdjacentHTML('beforeend',
+    '<a class="doc-link" href="coverage.html#configs?q=fastrua">Pipeline '+icon('out')+'</a>');
+  list.append(group);
+}
+const other=document.createElement('div');
+other.className='other-examples';
+other.innerHTML='<h4>More examples</h4>';
+list.append(other);
+for (const sample of samples) {
+  const {id,name,state:selection,mark,project,tracks:families}=sample;
+  const group=project?list.querySelector('[data-project="'+project+'"]'):other;
+  const button=btn('',()=>loadExample(sample),group);
+  button.dataset.framework=id;
+  button.dataset.track=families.join(' ');
+  const art=project?'':exampleLogo(mark)||methodMark(selection.blocks?.recipe||selection.method);
+  button.innerHTML=art+'<b>'+name+'</b>'+icon('next');
+  if (project) button.setAttribute('aria-label',projects[project]+' · '+name);
+}
+const filters=$('#example-filters');
+for (const [id,title] of Object.entries({all:'All',sft:'SFT',rl:'RL',harness:'Harness',artifact:'Artifact'})) {
+  const choice=btn(title,()=>{
+    setPressed('#example-filters button','filter',id);
+    $('#example-list').scrollTop=0;
+    for (const b of list.querySelectorAll('button')) b.hidden=id!=='all' && !b.dataset.track.split(' ').includes(id);
+    for (const group of list.children) group.hidden=!group.querySelector('button:not([hidden])');
+  },filters);
+  choice.dataset.filter=id;
+  choice.setAttribute('aria-pressed',id==='all');
+}
+// Personal examples use the same query round-trip as the guide. Custom
+// paths stay in the existing per-tab input store and never go into a URL.
+const savedPanel=$('#saved-examples'), savedButton=$('#my-examples-btn');
+const saveForm=$('#save-example'), nameInput=saveForm.querySelector('input');
+const savedKey='roborsi-examples';
+let saved=new Map();
+try {saved=new Map(JSON.parse(sessionStorage.getItem(savedKey)||'[]'));} catch {}
+function showSaved(show) {
+  savedPanel.hidden=!show;
+  list.hidden=filters.hidden=show;
+  savedButton.setAttribute('aria-expanded',show);
+  savedButton.textContent=show?'All examples':'My examples';
+  $('#example-title').textContent=show?'Saved in this tab':'Load Example';
+  nameInput.setCustomValidity('');
+  saveForm.reset();
+  saveForm.hidden=!result;
+  if (!show) return;
+  const rows=$('#my-examples');
+  rows.replaceChildren();
+  for (const [name,query] of saved) {
+    const row=document.createElement('div');
+    const sample=readBuild(library,new URLSearchParams(query));
+    const open=btn(name,()=>loadExample({name,state:sample}),row);
+    open.className='link-btn';
+    open.insertAdjacentHTML('afterbegin',icon('stack'));
+    const remove=btn('',()=>{
+      saved.delete(name);
+      storeExamples();
+      showSaved(true);
+    },row);
+    remove.className='icon-btn';
+    remove.setAttribute('aria-label','Remove '+name);
+    remove.innerHTML=icon('close');
+    rows.append(row);
+  }
+  if (!result && !saved.size) rows.textContent='Choose a task to save your first recipe.';
+}
+function storeExamples() {
+  try {sessionStorage.setItem(savedKey,JSON.stringify([...saved]));} catch {}
+}
+savedButton.onclick=()=>showSaved(savedPanel.hidden);
+nameInput.oninput=()=>nameInput.setCustomValidity('');
+saveForm.onsubmit=event=>{
+  event.preventDefault();
+  const name=nameInput.value.trim();
+  if (!name || saved.has(name)) {
+    nameInput.setCustomValidity(!name?'Enter a name.':'Choose a different name.');
+    nameInput.reportValidity();
+    return;
+  }
+  saved.set(name,recipeQuery(state));
+  storeExamples();
+  showSaved(true);
+};
+$('#examples').onclose=()=>{
+  showSaved(false);
+  filters.firstChild.click();
+};
 $('#undo-btn').onclick=()=>{
   if (!past.length) return;
-  state=past.pop();source=selected()?.source || source;
-  if(!selected()) tab='tasks';
+  state=past.pop();
   render();
 };
-$('#reset-btn').onclick=()=>change(assemble(library,defaults(activeTracks(state)[0])),'tasks',null,'tasks');
+$('#reset-btn').onclick=()=>change(assemble(library,defaults(activeTracks(state)[0])));
 const readout = $('#map-readout');
 if (readout) {
   const caption = readout.textContent;
@@ -540,11 +495,11 @@ let filtered=[];
 for (const name of new Set(envs.map(t=>t.suite))) $('#suite').add(new Option(name,name));
 function showCatalog() {
   const q=$('#find').value.toLowerCase().trim(),suite=$('#suite').value;
-  filtered=pool(library,state.blocks?'model':state.goal).filter(t=>t.suite && (!suite || t.suite===suite) &&
+  filtered=pool(library,state.blocks?'model':state.goal).filter(t=>t.suite && (state.blocks || !state.method || compatible(state.goal,[t]).includes(state.method)) && (!suite || t.suite===suite) &&
     [t.name,t.suite,t.id].join(' ').toLowerCase().includes(q));
   const all=$('#all-tasks');
   all.querySelectorAll('.task-piece').forEach(stopClip);
-  all.replaceChildren(...filtered.map(t=>taskButton(t,true)));
+  all.replaceChildren(...filtered.map(taskButton));
   if (!filtered.length) all.textContent='No matching tasks.';
   all.scrollTop=0;
   checks();
@@ -553,7 +508,7 @@ $('#find').oninput=$('#suite').onchange=showCatalog;
 $('#browse').onclick=()=>{$('#catalog').showModal();showCatalog();$('#find').focus();};
 $('#catalog').onclose=()=>$$('#all-tasks .task-piece').forEach(stopClip);
 $('#done').onclick=()=>$('#catalog').close();
-$('#add-all').onclick=()=>change(withTasks([...new Set([...state.tasks.filter(t=>t.suite),...filtered])]),'tasks');
+$('#add-all').onclick=()=>change(withTasks([...new Set([...state.tasks.filter(t=>t.suite),...filtered])]),true);
 function startWall() {
   const demos = ['pnp_counter_to_sink', 'drawer_open', 'fiber_bundling_09',
     'texas_holdem', 'turn_on_microwave', 'hedgehog_in_cage_02',
@@ -584,7 +539,7 @@ function startWall() {
     const task=demos[current];
     const b=state.blocks;
     const next=b?.track==='rl' && b.data==='episodes'?b:defaults('rl');
-    change(assemble(library,{...next,tasks:selectTasks(state.tasks,task,true).map(t=>t.id)},state),'tasks',null,'tasks');
+    change(assemble(library,{...next,tasks:selectTasks(state.tasks,task,true).map(t=>t.id)},state));
   };
   setupWall(demos, show);
 }

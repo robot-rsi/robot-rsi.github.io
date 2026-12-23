@@ -1,4 +1,4 @@
-// Keep the same marks in the data tray, recipe stack, task library and guide.
+// Share marks across the recipe builder, task library and guide.
 // The names and source URLs for the local originals are in logos/README.md.
 const files={
   efe:'efe.svg',fast:'fast-rua.svg',libero:'libero.png',universe:'robouniverse.svg',
@@ -8,11 +8,12 @@ const files={
   codex:'codex.png',qwen:'qwen.png',skyrl:'skyrl.png',titan:'torchtitan.svg',tinker:'tinker.png',
 };
 const sources={
+  efe_rl:'efe',robocasa:'fast',robodojo:'fast',robotwin:'fast',
   'efe-raw':'efe','efe-tool':'efe',episodes:'efe',spatial:'libero',kitchen:'libero',
-  gsm:'openai',gsm8k:'openai',nav:'embodiedbench','my-harbor':'harbor',
+  nav:'embodiedbench','my-harbor':'harbor',
   skills:'aspire','my-tables':'aspire',table:'franka',grasp:'franka',camera:'franka',
 };
-const examples={'neso-training':'neso',torchtitan:'titan',real2sim2real:'franka',coevolve:'gepa'};
+const examples={'neso-training':'neso',real2sim2real:'franka',coevolve:'gepa'};
 
 export function logo(key) {
   if (!Object.hasOwn(files,key)) return '';

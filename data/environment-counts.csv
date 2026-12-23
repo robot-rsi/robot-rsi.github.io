@@ -39,6 +39,12 @@ RoboWild,scenes,scene35,4,,,,7
 RoboWild,scenes,scene36,3,,,,6
 RoboWild,scenes,scene37,2,,,,5
 RoboWild,scenes,scene38,3,,,,3
+EFE-RL,suites,ABC-Sim,29,,,,29
+EFE-RL,suites,MetaWorld+,50,,,,50
+EFE-RL,suites,MolmoSpaces,88,,,,88
+EFE-RL,suites,RoboCasa365,100,,,,100
+EFE-RL,suites,RoboDojo,17,,,,17
+EFE-RL,suites,RoboUniverse-10K,19,,,,19
 EmbodiedBench · Navigation,scenes,FloorPlan11,1,,,,5
 EmbodiedBench · Navigation,scenes,FloorPlan12,1,,,,5
 EmbodiedBench · Navigation,scenes,FloorPlan13,1,,,,5
@@ -207,7 +213,7 @@ ALE Robotics,platforms,space,5,,,,5
 ALE Robotics,platforms,swarm,2,,,,2
 ALE Robotics,platforms,uav,6,,,,6
 ALE Robotics,platforms,underwater,4,,,,4
-OpenRUA · LIBERO,suites,libero_10,10,,,,10
-OpenRUA · LIBERO,suites,libero_goal,10,,,,10
-OpenRUA · LIBERO,suites,libero_object,10,,,,10
-OpenRUA · LIBERO,suites,libero_spatial,10,,,,10
+OpenRUA · LIBERO,suites,libero_10,10,,,,16
+OpenRUA · LIBERO,suites,libero_goal,10,,,,16
+OpenRUA · LIBERO,suites,libero_object,10,,,,16
+OpenRUA · LIBERO,suites,libero_spatial,10,,,,16

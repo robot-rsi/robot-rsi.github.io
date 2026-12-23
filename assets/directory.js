@@ -1,8 +1,9 @@
-import {makeLibrary, selectTasks} from './recipes.js?v=42';
-import {recipeQuery, readBuild} from './state.js?v=46';
-import {assemble,defaults} from './blocks.js?v=46';
-import {icon} from './components.js?v=46';
-import {configName} from './config-names.js?v=39';
+import {makeLibrary, selectTasks} from './recipes.js?v=55';
+import {recipeQuery, readBuild} from './state.js?v=55';
+import {assemble,defaults} from './blocks.js?v=55';
+import {icon} from './components.js?v=55';
+import {install} from './run.js?v=55';
+import {configName} from './config-names.js?v=51';
 
 const find = selector => document.querySelector(selector);
 const count = n => n.toLocaleString('en-US');
@@ -63,14 +64,38 @@ function taskName(key,id,detail,path) {
   if (key==='embodiverse') return detail;
   if (key==='robowild') return 'Setup '+id+' · '+(detail==='franka_mobile'?'Franka Mobile':detail);
   if (key==='embodiedbench') return detail==='base'?'Base instruction':title(detail.replaceAll('_',' '));
+  if (key==='efe_rl') {
+    if (path.startsWith('robouniverse/')) return universeName(id);
+    return title(id.replace(/-i00$/,'').replace(/-h(\d+)$/,' · House $1').replace(/-i(\d+)$/,' · Scene $1')
+      .replace(/-([pt]\d+)$/,' · $1').replaceAll('-',' '));
+  }
   if (key==='efe') {
     const suite=path.split('/')[0];
     const task=id.startsWith(suite+'-') ? id.slice(suite.length+1) : id;
     return title(task.replace(/-i\d+$/,'').replaceAll('-',' '));
   }
   const name=id.replaceAll('_',' ');
-  if (key==='openrua') return title(name.replace(/^([A-Z ]+) SCENE(\d+) /,(_,room,n)=>room.toLowerCase()+' '+n+' · '));
+  if (key==='openrua') return title(name.replace(/^([A-Z ]+) SCENE(\d+) /,(_,room,n)=>room.toLowerCase()+' '+n+' · '))+' · '+detail;
   return title(name);
+}
+
+function universeName(id) {
+  if (id.startsWith('agx8000__ep_')) return 'Episode '+id.slice(12,22);
+  return title(id.slice(7).replaceAll('_',' '))+' · '+id.slice(0,6);
+}
+
+function universeTasks(info,folders) {
+  const robots=new Map();
+  for (const [folder,ids] of Object.entries(folders)) {
+    const environment=info.robots[folder.split('/')[0]];
+    if (!robots.has(environment)) robots.set(environment,[]);
+    for (const id of ids) {
+      const name=universeName(id);
+      robots.get(environment).push({key:'universe',id,name,environment,hasPeers:true,
+        url:info.base+folder+'/'+id+'.zip',search:[id,name,environment,info.name,'RoboVerse-10K'].join(' ')});
+    }
+  }
+  return interleave([...robots.values()]);
 }
 
 // Show different environments on the first page, even when a single suite is much larger.
@@ -82,9 +107,10 @@ function interleave(groups) {
   return items;
 }
 
-function catalog(data,index,controls) {
+function catalog(data,index,controls,folders) {
   const sort=new Intl.Collator('en',{numeric:true}).compare;
-  const groups=Object.entries(data.collections).map(([key,info])=>{
+  const groups={};
+  for (const [key,info] of Object.entries(data.collections)) {
     const {rows,base,controls:ids={},perturbations={}}=index[key];
     const names=new Map();
     const items=rows.map(([raw,id,detail,path])=>{
@@ -93,8 +119,8 @@ function catalog(data,index,controls) {
       const name=control?.name || taskName(key,id,detail,path);
       const label=environment+' / '+name;
       names.set(label,(names.get(label)||0)+1);
-      return {key,id,environment,name,label,control,variants:perturbations[control?.id],url:base+path,
-        search:[key,info.name,id,raw,environment,detail,name,control?.id].join(' ')};
+      return {key,id,path,environment,name,label,control,variants:perturbations[control?.id],url:base+path,
+        search:[key,info.name,id,raw,environment,detail,name,control?.id,raw===data.universe.name?'RoboVerse-10K':''].join(' ')};
     });
     for (const t of items) {
       if (names.get(t.label)>1) {
@@ -110,36 +136,72 @@ function catalog(data,index,controls) {
       suites.get(item.environment).push(item);
     }
     for (const item of items) item.hasPeers=suites.get(item.environment).length>1;
-    return interleave([...suites.values()]);
-  });
-  return interleave(groups);
+    groups[key]=interleave([...suites.values()]);
+  }
+  const included=new Set(index.efe.included);
+  const defaults={...groups,efe:groups.efe.filter(t=>included.has(t.id))};
+  const universe=universeTasks(data.universe,folders);
+  const original={
+    efe:new Map(groups.efe.map(t=>[t.id,t])),
+    universe:new Map(universe.map(t=>[t.id,t])),
+  };
+  // The same setting can have two source definitions. Keep both searchable.
+  const additions=[];
+  for (const port of groups.efe_rl) {
+    const alias=index.efe_rl.aliases[port.path];
+    if (!alias) {
+      additions.push(port);
+      continue;
+    }
+    const [source,id]=alias;
+    const task=original[source].get(id);
+    if (!task || task.port) throw new Error('Invalid EFE-RL mapping for '+id);
+    task.port=port;
+    port.original=task;
+    task.search+=' '+port.search;
+  }
+  const lists={...groups,universe,'efe_rl-extra':additions,'efe-default':defaults.efe,
+    splits:interleave(Object.values(defaults))};
+  const all=Object.keys(data.library).map(key=>lists[key]);
+  lists['']=interleave(all);
+  for (const [key,info] of Object.entries(data.library)) {
+    if (lists[key].length!==info.rows.reduce((n,row)=>n+row.at(-1),0)) throw Error('Incorrect size for '+key);
+  }
+  if (lists[''].filter(t=>t.control).length!==controls.size) throw Error('Incomplete task mapping');
+  return lists;
 }
 
-export function tasks(data,index,media) {
-  const groups=data.collections;
+export function tasks(data,index,media,folders) {
+  const groups={...data.collections,universe:data.universe};
   const library=makeLibrary(media);
   const previous=readBuild(library);
   const recipe=previous.blocks?.track==='rl' && previous.blocks.data==='episodes'?
     previous.blocks:defaults('rl');
   const controls=new Map(library.filter(t=>t.kind==='env').map((t,order)=>[t.id,{...t,order}]));
-  const entries=catalog(data,index,controls);
-  if (entries.filter(t=>t.control).length!==controls.size) throw new Error('Incomplete task mapping');
+  const lists=catalog(data,index,controls,folders);
   const source=find('#task-source'), env=find('#task-environment'), search=find('#task-search');
+  const current=()=>lists[source.value];
   const list=find('#task-list'), summary=find('#source-summary');
   const back=find('#page-back'), next=find('#page-next');
   const addVisible=find('#add-visible');
   const tray=find('#selection'), build=find('#build-selection');
   let page=0, selected=[], results=[];
 
-  for (const [key,info] of Object.entries(groups)) {
-    source.add(new Option(info.name+' ('+count(index[key].rows.length)+')',key));
+  const names=Object.fromEntries(Object.entries(data.library).map(([key,info])=>[key,info.name]));
+  const splitNames={splits:'All default tasks','efe-default':'EFE',efe_rl:groups.efe_rl.name};
+  for (const [label,items] of [['Task library',names],['Default splits',splitNames]]) {
+    const section=add(source,'optgroup');
+    section.label=label;
+    for (const [key,name] of Object.entries(items)) {
+      section.append(new Option(name+' ('+count(lists[key].length)+')',key));
+    }
   }
 
   function environments(value) {
     env.replaceChildren(new Option('All environments',''));
     const names=new Map();
-    for (const t of entries) {
-      if (!source.value || t.key===source.value) names.set(t.environment,(names.get(t.environment)||0)+1);
+    for (const t of current()) {
+      names.set(t.environment,(names.get(t.environment)||0)+1);
     }
     for (const [name,n] of [...names].sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))) {
       env.add(new Option(name+' ('+n+')',name));
@@ -200,11 +262,19 @@ export function tasks(data,index,media) {
       button.dataset.id=t.control.id;
       button.onclick=()=>toggle(t.control);
     }
-    link(actions,'Task definition',t.url,'doc-link task-link');
+    let group=t.key;
+    if (group==='efe_rl' && !t.original) group='efe_rl-extra';
+    if (group==='efe' && source.value==='efe-default') group='efe-default';
+    link(actions,t.key==='universe'?'Task archive':'Task definition',t.url,'doc-link task-link');
     const related=t.hasPeers && env.value!==t.environment?t.environment:'';
-    link(actions,'Related tasks',taskUrl(t.key,related),'doc-link related-tasks');
-    link(actions,'Collection details','#'+t.key,'doc-link collection-link');
-    link(actions,'Run configs','#configs?source='+t.key,'doc-link row-configs');
+    link(actions,'Related tasks',taskUrl(group,related),'doc-link related-tasks');
+    link(actions,'Collection details','#'+group,'doc-link collection-link');
+    if (t.key!=='universe') link(actions,'Run configs','#configs?source='+t.key,'doc-link row-configs');
+    if (t.port) {
+      link(actions,'EFE-RL task',t.port.url);
+      link(actions,'EFE-RL configs','#configs?source=efe_rl');
+    }
+    if (t.original) link(actions,'Original task',taskUrl(t.original.key)+'&q='+encodeURIComponent(t.original.id));
     if (t.variants) {
       const a=link(actions,'PEAR perturbations','builder.html?tasks=perturb','doc-link variation');
       a.title=t.variants.map(title).join(', ');
@@ -233,7 +303,7 @@ export function tasks(data,index,media) {
 
   function render(update=true) {
     const key=source.value, q=search.value.trim();
-    results=entries.filter(t=>(!key||t.key===key) && (!env.value||t.environment===env.value) &&
+    results=current().filter(t=>(!env.value||t.environment===env.value) &&
       (!q||matches(t.search,q)));
     const total=results.length;
     page=Math.max(0,Math.min(page,Math.ceil(total/pageSize)-1));
@@ -247,12 +317,13 @@ export function tasks(data,index,media) {
     back.disabled=page===0;
     next.disabled=stop===total;
     summary.replaceChildren();
-    if (key || q || env.value) {
-      link(summary,'Clear filters','#tasks');
-      if (key) {
-        link(summary,groups[key].name+' details','#'+key);
-        link(summary,'Run configs','#configs?source='+key);
-      }
+    if (key || q || env.value) link(summary,'Clear filters','#tasks');
+    if (key) {
+      const id=key==='efe-default'?'efe':key==='efe_rl-extra'?'efe_rl':key;
+      link(summary,(names[key]||splitNames[key])+' details','#'+key);
+      if (data.collections[id]) link(summary,'Run configs','#configs?source='+id);
+      if (key==='efe_rl-extra') link(summary,'All '+count(lists.efe_rl.length)+' EFE-RL tasks',taskUrl('efe_rl'));
+      if (key==='universe') link(summary,'EFE-RL tasks',taskUrl('efe_rl',data.universe.name));
     }
     list.querySelectorAll('video').forEach(video=>video.pause());
     list.replaceChildren();
@@ -277,7 +348,9 @@ export function tasks(data,index,media) {
   source.onchange=()=>{environments('');update();};
   env.onchange=search.oninput=update;
   return params=>{
-    option(source,params.get('source'));
+    let key=params.get('source');
+    if (key==='efe-full') key='efe';
+    option(source,key);
     environments(params.get('env'));
     search.value=params.get('q')||'';
     if (params.get('selected')) {
@@ -288,14 +361,14 @@ export function tasks(data,index,media) {
   };
 }
 const names = {
-  efe:'Robot policies',liberosim:'LIBERO Sim',qa:'Reasoning & SFT',real_fr3_cube:'Franka FR3',
+  fastrua:'Fast-RUA',efe:'Robot policies',liberosim:'LIBERO Sim',efe_rl:'EFE-RL evaluator',qa:'Reasoning',real_fr3_cube:'Franka FR3',
   aspire:'ASPIRE',autoresearch:'AutoResearch',circle_pack:'Circle Pack',enpire:'ENPIRE',neso:'Neso',
   pear:'PEAR',real2sim2real:'Real2Sim2Real',
 };
 
 export function configs(data) {
   const input=find('#config-search'), type=find('#config-type'), list=find('#config-list');
-  const root='https://github.com/williamzhangNU/robo_rsi/blob/'+data.revision+'/';
+  const root='https://github.com/williamzhangNU/robo_rsi/blob/'+data.configRevision+'/';
   const summary=find('#config-source');
   let source='';
   function render(update=true) {
@@ -304,13 +377,20 @@ export function configs(data) {
     list.replaceChildren();
     summary.replaceChildren();
     if (source || q || type.value) link(summary,'Clear filters','#configs');
+    const setup=install('','',false,data.configRevision);
+    const commands=add(summary,'code',setup.clone+'\n'+setup.install);
+    commands.id='config-setup';
+    commands.hidden=true;
+    const copy=add(summary,'button','Copy setup','link-btn');
+    copy.insertAdjacentHTML('afterbegin',icon('copy'));
+    copy.dataset.copy=commands.id;
     link(summary,'Source files',root+'docs/catalog.md');
     link(summary,'Training guide','guide.html#reference');
     let total=0;
     for (const [dir,files] of Object.entries(data.configs)) {
       const key=dir.split('/').at(-1);
       const groupKey=key.replace(/_baselines$/,'');
-      const collection=key.endsWith('_baselines') && data.collections[groupKey];
+      const collection=(key.endsWith('_baselines') || key==='efe_rl') && data.collections[groupKey];
       const category=collection?'collections':dir.split('/')[0];
       if ((source && (!collection || groupKey!==source)) || (type.value && category!==type.value)) continue;
       const name=names[key] || collection.name;
@@ -326,7 +406,15 @@ export function configs(data) {
         const row=add(rows,'div',null,'run-row');
         link(row,configName(key,file),root+path,'run-file');
         const buttons=add(row,'div',null,'run-actions');
-        for (const [action,flags] of [['check',' --explain'],['run','']]) {
+        const preview=key==='efe_rl';
+        const pipeline=key==='fastrua';
+        const profile=pipeline?' --profile recipes/fastrua/profile.example.yaml':'';
+        const extra=preview?` 'artifact.start={"artifact_type":"agent","agent_harness":{"class_name":"codex"}}'`:'';
+        const actions=[['check',profile+' --explain'+extra]];
+        if (pipeline) link(buttons,'Guide',root+dir+'/README.md','link-btn');
+        else if (!preview) actions.push(['run',key==='efe_rl_baselines'?
+          ' "loop.evaluator.root=${EFE_RL_HOME:?Set EFE_RL_HOME}/tasks" "profile.endpoints.policy=${MODEL_URL:?Set MODEL_URL}"':'']);
+        for (const [action,flags] of actions) {
           const code=add(buttons,'code','python main.py '+path+flags);
           code.id=action+'-'+total;
           code.hidden=true;

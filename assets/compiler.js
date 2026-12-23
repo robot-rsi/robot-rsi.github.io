@@ -1,11 +1,12 @@
-import {presetConfig} from './presets.js?v=45';
-import {runs} from './catalog.js?v=33';
-import {checkpoint, isRL, isEval} from './recipes.js?v=42';
+import {preparation} from './training-data.js?v=55';
+import {presetConfig,harnessRuntime} from './presets.js?v=55';
+import {runs} from './catalog.js?v=55';
+import {checkpoint, isRL, isEval} from './recipes.js?v=55';
 
 const clone = data=>JSON.parse(JSON.stringify(data));
 const inputNames = {episodes:'Episode folder', labels:'Label folder', sim:'Practice simulator',
   target:'Evaluation target', dev:'Development simulator', tasks:'Training and validation table',
-  test_tasks:'Test table', splits:'Split folder', demos:'Demonstrations'};
+  test_tasks:'Test table', splits:'Split folder'};
 const custom = {episodes:'runs/my-task/episodes',labels:'runs/my-task/labels',sim:'runs/my-task/sim',
   target:'runs/my-task/target',tasks:'runs/my-task/tasks',test_tasks:'runs/my-task/test'};
 const signals = /^[a-zA-Z_][a-zA-Z0-9_]*(?:\s*,\s*[a-zA-Z_][a-zA-Z0-9_]*)*$/;
@@ -25,7 +26,7 @@ export function controls(state) {
     for (const field of state.preset.fields) add(...field);
     return fields;
   }
-  if (['episodes','skills','regrasp','boxes','harbor','demos'].includes(task.kind)) {
+  if (['episodes','skills','regrasp','boxes','harbor'].includes(task.kind)) {
     if (task.kind==='harbor') {
       const src = task.id==='my-harbor' ? base : runs[task.base];
       add('root','Harbor tasks',src.file.replace(/[^/]+$/, 'tasks'));
@@ -33,7 +34,7 @@ export function controls(state) {
       if (state.goal==='harness') add('harness','Starting harness',base.artifact.start.harness);
     } else {
       for (const [key,entry] of Object.entries(base.inputs)) {
-        if (!entry.path || (task.kind==='demos' && key!=='demos')) continue;
+        if (!entry.path) continue;
         add(key,inputNames[key],task.source==='own' ? custom[key] : entry.path);
       }
       if (task.kind==='episodes' && base.inputs.target) {
@@ -45,7 +46,6 @@ export function controls(state) {
       }
     }
   }
-  if (state.method==='titan') add('weights','Local weights',checkpoint(state.model));
   return fields;
 }
 
@@ -84,9 +84,7 @@ function configure(state,base,i,values) {
     if (i===1) doc.improver.batch_size=4*state.tasks.length;
   } else if (t.kind==='env' && m!=='perturb') simulation(doc,state);
   if (isRL(m)) doc.improver.algorithm=m;
-  if (m==='titan') doc.improver={file:'ruainfra:improver/presets/torchtitan_sft.yaml',
-    preset:'muse_glimmer1_5_30b_sft',demos_input:'demos',gpus:8};
-  if (m==='meta') doc.improver.file='ruainfra:improver/presets/meta_harness.yaml';
+  if (m==='meta') doc.improver.prompt='ruainfra:improver/coding_agent/prompts/meta-harness.md';
   if (doc.artifact?.start?.artifact_type==='model') doc.artifact.start.base=values.weights || checkpoint(state.model);
   if (values.root) {
     for (const ev of [doc.evaluator,doc.test_evaluator].filter(Boolean)) {
@@ -94,7 +92,10 @@ function configure(state,base,i,values) {
       if (state.goal==='harness') ev.trust_task_verifier=false;
     }
   }
-  if (values.harness) doc.artifact.start.harness=values.harness;
+  if (values.harness) {
+    doc.artifact.start.harness=values.harness;
+    if (state.blocks?.base) doc.artifact.start.runtime.class_name=harnessRuntime[state.blocks.base];
+  }
   for (const [key,item] of Object.entries(doc.inputs || {})) {
     if (item.path && values[key]) item.path=values[key];
   }
@@ -121,17 +122,15 @@ function configure(state,base,i,values) {
       }
     }
   }
-  // A file: sibling replaces the entire top-level section under v2.
-  const changed={file:doc.file};
-  for (const key of ['inputs','artifact','evaluator','test_evaluator','improver','loop']) {
-    if (JSON.stringify(doc[key]) !== JSON.stringify(base[key])) changed[key]=doc[key];
-  }
-  return changed;
+  // Source metadata belongs to the guide. The run document is fully expanded.
+  for (const k of ['file','backend','server','results']) delete doc[k];
+  return doc;
 }
 
 // Emit only mappings, sequences and JSON-quoted strings. User values cannot
 // become YAML syntax, file links or extra lines of the Bash here-document.
 function yaml(value,indent='') {
+  if (value && typeof value.__yaml_integer==='string' && /^-?\d+$/.test(value.__yaml_integer)) return value.__yaml_integer;
   const inline=JSON.stringify(value);
   if (typeof value!=='object' || value===null || !Object.keys(value).length ||
       (Array.isArray(value) && !value.some(v=>typeof v==='object') && inline.length<100)) return inline;
@@ -152,10 +151,12 @@ export function compile(state) {
     const name=state.runs.length===1?'recipe.yaml':i===0?'harness.yaml':'model.yaml';
     return {name,yaml:yaml(doc).trim(),file:base.file,results:base.results};
   });
-  const action = name=>(state.preset?.cli||'ruainfra')+' run --config '+name;
+  const profile=state.preset?.project==='recipes/fastrua'?' --profile recipes/fastrua/profile.example.yaml':'';
+  const action = name=>(state.preset?.cli||'ruainfra')+' run --config '+name+profile;
   const launch = name=>state.blocks?.data==='embodiverse'?
     'bash benchmarks/embodiverse/verify.sh serve-all -- '+action(name)+' run.salt=ev-$(date +%s)':action(name);
-  const command = ['(', '  set -e', ...files.flatMap(f=>[
+  const prepare=preparation(state.blocks);
+  const command = ['(', '  set -e', ...(prepare?[prepare]:[]), ...files.flatMap(f=>[
     '  recipe=$(mktemp ./roborsi-XXXXXX.yaml)',
     '  cat > "$recipe" <<\'ROBORSI\'',f.yaml,'ROBORSI','  '+launch('"$recipe"')]),')'].join('\n');
   return {files,command,run:files.map(f=>launch(f.name)).join(' &&\n'),

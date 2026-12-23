@@ -1,0 +1,245 @@
+/* The overview and expanded view share the same loop, labels and connectors. */
+.arch-actions, .arch-switch { display:flex; align-items:center; }
+.arch-actions { gap:clamp(14px,2vw,28px); flex-wrap:wrap; }
+.arch-switch {
+  padding:4px;
+  border:1px solid var(--line);
+  background:var(--bg-2);
+  border-radius:13px;
+}
+.arch-switch label {
+  font:600 15px/1.25 var(--body);
+  color:var(--ink-2);
+  padding:9px 16px;
+  cursor:pointer;
+  border-radius:9px;
+}
+.arch-switch label:hover { color:var(--std-ink); }
+.arch-switch input:checked + label {
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 1px 4px #101b3020;
+}
+.arch-switch input:focus-visible + label { outline:2px solid var(--std-ink); outline-offset:2px; }
+#framework:has(#arch-full:checked) .arch-brief,
+#framework:has(#arch-overview:checked) :is(.arch-detail,.arch-loop dl,.architecture dd,.arch-backends) { display:none; }
+.architecture {
+  container-type:inline-size;
+  margin:0;
+  padding:clamp(12px,2vw,28px);
+  border:1px solid var(--line-2);
+  border-radius:22px;
+  text-align:center;
+  background:var(--surface);
+  color:var(--ink);
+  box-shadow:0 4px 12px #17213c06;
+}
+.architecture :where(ol, dl, h3, p, dd) { margin:0; padding:0; }
+.architecture h3 {
+  font:730 clamp(22px,2.6cqi,30px)/1.1 var(--display);
+  letter-spacing:-.03em;
+  color:var(--heading);
+}
+.architecture :is(dl, p, .arch-signals, .arch-backends, .arch-bridge) {
+  font:500 clamp(14px,1.42cqi,16px)/1.35 var(--body);
+  letter-spacing:-.015em;
+}
+.architecture dt {
+  width:100%;
+  font:660 clamp(16px,1.7cqi,20px)/1.22 var(--display);
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.architecture dd, .arch-loop p { color:var(--ink-2); }
+.arch-loop p { margin-top:7px; font-size:clamp(15px,1.65cqi,19px); text-wrap:balance; }
+.arch-loop, .arch-signals, .arch-bridge {
+  --gap:5.6cqi;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--gap);
+  list-style:none;
+}
+.arch-loop li, .arch-improver, .arch-index {
+  --tone:var(--std);
+  --heading:var(--std-ink);
+  border:1.5px solid color-mix(in srgb, var(--tone) 51%, var(--surface));
+  border-radius:clamp(12px,1.45cqi,18px);
+  background:color-mix(in srgb,var(--tone) 9%,var(--surface));
+  padding:clamp(14px,1.55cqi,18px);
+}
+.arch-loop li { position:relative; padding-block:clamp(18px,2.3cqi,28px); }
+.arch-improver { --tone:var(--priv); --heading:var(--priv-ink); }
+.arch-index { --tone:var(--ink-3); --heading:var(--ink); }
+.arch-loop li + li::before, .arch-loop li + li::after,
+.arch-signals > span::before, .arch-signals > span::after,
+.arch-bridge > span::before, .arch-bridge > span::after {
+  content:"";
+  position:absolute;
+  background:currentColor;
+}
+.arch-loop li + li::before, .arch-loop li + li::after {
+  color:var(--std-ink);
+  top:50%;
+  right:calc(100% + 8px);
+  transform:translateY(-50%);
+}
+.arch-loop li + li::before { height:2.5px; width:calc(var(--gap) - 14px); }
+.arch-loop li + li::after {
+  width:10px;
+  height:14px;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.arch-signals, .arch-bridge { color:var(--priv-ink); }
+.arch-signals > span, .arch-bridge > span {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:clamp(62px,6.35cqi,74px);
+  text-wrap:balance;
+}
+.arch-signals .arch-data, .arch-bridge > span:first-child { color:var(--std-ink); }
+.arch-signals b, .arch-bridge b { z-index:1; background:var(--surface); padding:3px 0; font-weight:600; }
+.arch-signals > span::before, .arch-bridge > span::before {
+  inset:4px auto 5px 50%;
+  width:2.5px;
+  transform:translateX(-50%);
+}
+.arch-signals > span::after, .arch-bridge > span::after {
+  height:9px;
+  width:13px;
+  left:50%;
+  bottom:3px;
+  transform:translateX(-50%);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.arch-signals .arch-return::after, .arch-bridge > span:first-child::after {
+  transform:translateX(-50%) rotate(180deg);
+  top:3px;
+}
+.arch-bridge { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+.architecture dl {
+  display:grid;
+  gap:clamp(8px,1.1cqi,14px);
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:clamp(12px,1.45cqi,18px);
+}
+.arch-loop dl { grid-template-columns:1fr; grid-template-rows:auto 1fr; flex:1; }
+.arch-loop li { display:flex; flex-direction:column; justify-content:center; }
+.architecture dl > div {
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:center;
+  row-gap:4px;
+  background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--tone) 32%,var(--surface));
+  border-radius:10px;
+  padding:clamp(10px,1.28cqi,15px) 5px;
+}
+.architecture dd {
+  padding:0 .85cqi;
+  margin-top:1px;
+}
+.architecture dd + dd { border-left:1px solid var(--line-2); }
+.architecture dd:nth-of-type(3), .arch-improver dd:last-child, .arch-index dd:last-child {
+  width:100%;
+  border-left:0;
+}
+.arch-loop dd:nth-of-type(n+3) { width:auto; }
+.arch-backends {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  row-gap:6px;
+  color:var(--ink-2);
+  margin-top:1.4cqi;
+}
+.arch-backends span { padding-inline:2.3cqi; }
+.arch-backends span + span { border-left:1px solid var(--line-2); }
+.arch-backends span:first-child { color:var(--ink); font-weight:650; }
+@container (max-width:900px) {
+  .arch-loop li, .arch-improver, .arch-index { padding:12px 9px; }
+  .arch-backends span { padding-inline:1.2cqi; }
+  .arch-loop dd { padding-inline:5px; }
+  #framework:has(#arch-full:checked) .arch-signals > span { min-height:76px; }
+  .arch-loop dd:nth-of-type(n+3) { width:50%; padding-inline:2px; }
+  .arch-loop dd:nth-of-type(3) { text-align:right; padding-right:5px; }
+  .arch-loop dd:nth-of-type(4) { text-align:left; padding-left:5px; }
+}
+@container (max-width:720px) {
+  .arch-improver dl, .arch-index dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .arch-loop li { padding:13px 5px; }
+  .arch-backends span:first-child { width:100%; }
+  .arch-backends span:nth-child(2) { border:0; }
+  .arch-backends { margin-top:14px; }
+  .arch-loop dd { padding-inline:3px; }
+}
+@container (max-width:625px) {
+  .arch-runtime { position:relative; }
+  .arch-loop { grid-template-columns:1fr; margin-inline:26px; gap:28px; }
+  .arch-loop li { padding:12px 9px; }
+  .arch-loop p { margin-top:4px; }
+  .arch-loop li + li::before, .arch-loop li + li::after {
+    top:-8px;
+    right:50%;
+    transform:translate(50%,-50%) rotate(90deg);
+  }
+  .arch-loop li + li::before { top:-15px; width:19px; }
+  .arch-loop dd { padding-inline:6px; }
+  .arch-signals { display:block; }
+  #framework:has(#arch-full:checked) .arch-signals > span { min-height:62px; }
+  .arch-signals > .arch-return, .arch-signals > .arch-data {
+    position:absolute;
+    inset:32px auto 0 7px;
+    width:0;
+    writing-mode:vertical-rl;
+    place-content:center;
+  }
+  .arch-signals > .arch-data { inset:42% 7px 0 auto; }
+  .arch-signals .arch-return b, .arch-data b { padding:7px 0; }
+  .arch-signals .arch-return b { transform:rotate(180deg); }
+  .arch-signals .arch-return::before, .arch-signals .arch-data::before {
+    inset:0 auto 5px -1px;
+    width:16px;
+    border:solid currentColor;
+    border-width:2px 0 0 2px;
+    background:none;
+    border-radius:10px 0 0;
+    transform:none;
+  }
+  .arch-signals .arch-data::before {
+    inset:0 -1px 5px auto;
+    border-width:2px 2px 0 0;
+    border-radius:0 10px 0 0;
+  }
+  .arch-signals .arch-return::after {
+    inset:1px auto auto 15px;
+    transform:translate(-50%,-50%) rotate(-90deg);
+  }
+  .arch-bridge > span { min-height:76px; }
+  .arch-bridge b { max-width:90%; }
+  .arch-backends span { padding-inline:6px; }
+}
+@container (max-width:385px) {
+  .architecture dt { font-size:15px; }
+  .architecture dd, .arch-backends { font-size:13px; }
+  .arch-improver dd, .arch-index dd { padding-inline:3px; }
+  .arch-backends span { padding-inline:4px; }
+  .arch-backends span:last-child, .arch-index dd { width:100%; border-left:none; }
+  .architecture dl > div { padding-inline:2px; }
+  .arch-improver, .arch-index { padding-inline:7px; }
+}
+@media(max-width:880px) {
+  #framework .sec-head { gap:16px; }
+  .arch-actions { width:100%; justify-content:space-between; }
+}
+@media(max-width:460px) {
+  .arch-switch label { padding:9px; font-size:14px; }
+  .arch-actions { gap:12px; }
+  .arch-actions .doc-link { font-size:14px; }
+}
+@media(max-width:370px) {
+  .arch-switch label { padding-inline:6px; }
+  .arch-actions { gap:6px; }
+  .arch-actions .doc-link { gap:4px; }
+}

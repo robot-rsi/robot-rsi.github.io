@@ -1,5 +1,5 @@
 {
-  "revision": "507e4e95b0a926abf35f3d178a3b7d9d2f618fd6",
+  "revision": "945c0b5099143b92ed7018e4e6d16968e0b22d33",
   "date": "2026-12-21",
   "efePin": "d069b7e1cf76d192839271a59db821c2f1eaf501",
   "efeMain": "d468b209b7fce65e05e0c1665705ee5472aec618",
@@ -9,8 +9,22 @@
       "unit": "suites",
       "url": "https://github.com/mll-lab-nu/embodied-first-exam/tree/d468b209b7fce65e05e0c1665705ee5472aec618/tasks",
       "rows": [
-        ["LIBERO-MAX", 57, 57, 0, 0, 57],
-        ["RoboCasa", 27, 27, 0, 0, 27]
+        [
+          "LIBERO-MAX",
+          57,
+          57,
+          0,
+          0,
+          57
+        ],
+        [
+          "RoboCasa",
+          27,
+          27,
+          0,
+          0,
+          27
+        ]
       ],
       "splits": [
         56,
@@ -19,42 +33,222 @@
       ],
       "directories": 84,
       "catalog": [
-        ["ABC Sim", 29, 0, 29],
-        ["AM-Bench", 9, 0, 9],
-        ["AutoBio", 9, 0, 9],
-        ["BEHAVIOR-1K", 100, 0, 100],
-        ["BiGym 2.0", 13, 0, 13],
-        ["DexHand", 30, 0, 30],
-        ["DexJoCo", 11, 0, 11],
-        ["DexToolBench", 21, 0, 21],
-        ["Embodied Olympics - Fun", 79, 0, 79],
-        ["Embodied Olympics - Match", 14, 0, 14],
-        ["Embodied Safety Exam", 72, 0, 72],
-        ["EmbodiedSWE", 24, 0, 24],
-        ["HumanCLAW", 55, 0, 55],
-        ["HumanoidBench", 10, 0, 10],
-        ["iSpatialGym", 12, 0, 12],
-        ["KinDER", 5, 0, 5],
-        ["LabUtopia", 9, 0, 9],
-        ["LIBERO-MAX", 64, 57, 64],
-        ["ManiGuard", 30, 0, 30],
-        ["MetaWorld+", 50, 0, 50],
-        ["MolmoSpaces", 8, 0, 8],
-        ["MuJoCo Playground", 13, 0, 13],
-        ["MyoSuite", 22, 0, 22],
-        ["Panda Dynamic Scenes", 25, 0, 25],
-        ["RoboARC", 106, 0, 106],
-        ["RoboCasa", 29, 27, 29],
-        ["RoboCasa-GR1", 24, 0, 24],
-        ["RoboCasa365", 50, 0, 50],
-        ["RoboDojo", 54, 0, 54],
-        ["roboEngineer", 30, 0, 30],
-        ["RoboLab", 53, 0, 53],
-        ["RoboPaint", 43, 0, 43],
-        ["RoboTwin 2.0", 47, 0, 47],
-        ["RoboWits", 15, 0, 15],
-        ["VLABench", 36, 0, 36],
-        ["YAMLab", 10, 0, 10]
+        [
+          "ABC Sim",
+          29,
+          0,
+          29
+        ],
+        [
+          "AM-Bench",
+          9,
+          0,
+          9
+        ],
+        [
+          "AutoBio",
+          9,
+          0,
+          9
+        ],
+        [
+          "BEHAVIOR-1K",
+          100,
+          0,
+          100
+        ],
+        [
+          "BiGym 2.0",
+          13,
+          0,
+          13
+        ],
+        [
+          "DexHand",
+          30,
+          0,
+          30
+        ],
+        [
+          "DexJoCo",
+          11,
+          0,
+          11
+        ],
+        [
+          "DexToolBench",
+          21,
+          0,
+          21
+        ],
+        [
+          "Embodied Olympics - Fun",
+          79,
+          0,
+          79
+        ],
+        [
+          "Embodied Olympics - Match",
+          14,
+          0,
+          14
+        ],
+        [
+          "Embodied Safety Exam",
+          72,
+          0,
+          72
+        ],
+        [
+          "EmbodiedSWE",
+          24,
+          0,
+          24
+        ],
+        [
+          "HumanCLAW",
+          55,
+          0,
+          55
+        ],
+        [
+          "HumanoidBench",
+          10,
+          0,
+          10
+        ],
+        [
+          "iSpatialGym",
+          12,
+          0,
+          12
+        ],
+        [
+          "KinDER",
+          5,
+          0,
+          5
+        ],
+        [
+          "LabUtopia",
+          9,
+          0,
+          9
+        ],
+        [
+          "LIBERO-MAX",
+          64,
+          57,
+          64
+        ],
+        [
+          "ManiGuard",
+          30,
+          0,
+          30
+        ],
+        [
+          "MetaWorld+",
+          50,
+          0,
+          50
+        ],
+        [
+          "MolmoSpaces",
+          8,
+          0,
+          8
+        ],
+        [
+          "MuJoCo Playground",
+          13,
+          0,
+          13
+        ],
+        [
+          "MyoSuite",
+          22,
+          0,
+          22
+        ],
+        [
+          "Panda Dynamic Scenes",
+          25,
+          0,
+          25
+        ],
+        [
+          "RoboARC",
+          106,
+          0,
+          106
+        ],
+        [
+          "RoboCasa",
+          29,
+          27,
+          29
+        ],
+        [
+          "RoboCasa-GR1",
+          24,
+          0,
+          24
+        ],
+        [
+          "RoboCasa365",
+          50,
+          0,
+          50
+        ],
+        [
+          "RoboDojo",
+          54,
+          0,
+          54
+        ],
+        [
+          "roboEngineer",
+          30,
+          0,
+          30
+        ],
+        [
+          "RoboLab",
+          53,
+          0,
+          53
+        ],
+        [
+          "RoboPaint",
+          43,
+          0,
+          43
+        ],
+        [
+          "RoboTwin 2.0",
+          47,
+          0,
+          47
+        ],
+        [
+          "RoboWits",
+          15,
+          0,
+          15
+        ],
+        [
+          "VLABench",
+          36,
+          0,
+          36
+        ],
+        [
+          "YAMLab",
+          10,
+          0,
+          10
+        ]
       ],
       "catalogDirs": 2404,
       "parsed": 2404
@@ -64,44 +258,196 @@
       "unit": "scenes",
       "url": "https://github.com/xlang-ai/RoboWild/tree/46ecbc348ae44e5399480493577f460fafdc24a8",
       "rows": [
-        ["scene01", 9, 12],
-        ["scene02", 12, 18],
-        ["scene03", 11, 11],
-        ["scene04", 10, 16],
-        ["scene05", 13, 13],
-        ["scene06", 7, 13],
-        ["scene07", 4, 4],
-        ["scene08", 6, 6],
-        ["scene09", 11, 17],
-        ["scene10", 7, 10],
-        ["scene11", 4, 4],
-        ["scene12", 6, 9],
-        ["scene13", 3, 6],
-        ["scene14", 4, 4],
-        ["scene15", 3, 3],
-        ["scene16", 3, 6],
-        ["scene17", 2, 2],
-        ["scene18", 6, 9],
-        ["scene19", 6, 6],
-        ["scene20", 7, 7],
-        ["scene21", 9, 12],
-        ["scene22", 11, 17],
-        ["scene23", 9, 15],
-        ["scene24", 3, 3],
-        ["scene25", 4, 7],
-        ["scene26", 9, 15],
-        ["scene27", 7, 13],
-        ["scene28", 7, 7],
-        ["scene29", 6, 12],
-        ["scene30", 9, 15],
-        ["scene31", 6, 9],
-        ["scene32", 3, 6],
-        ["scene33", 3, 6],
-        ["scene34", 7, 7],
-        ["scene35", 4, 7],
-        ["scene36", 3, 6],
-        ["scene37", 2, 5],
-        ["scene38", 3, 3]
+        [
+          "scene01",
+          9,
+          12
+        ],
+        [
+          "scene02",
+          12,
+          18
+        ],
+        [
+          "scene03",
+          11,
+          11
+        ],
+        [
+          "scene04",
+          10,
+          16
+        ],
+        [
+          "scene05",
+          13,
+          13
+        ],
+        [
+          "scene06",
+          7,
+          13
+        ],
+        [
+          "scene07",
+          4,
+          4
+        ],
+        [
+          "scene08",
+          6,
+          6
+        ],
+        [
+          "scene09",
+          11,
+          17
+        ],
+        [
+          "scene10",
+          7,
+          10
+        ],
+        [
+          "scene11",
+          4,
+          4
+        ],
+        [
+          "scene12",
+          6,
+          9
+        ],
+        [
+          "scene13",
+          3,
+          6
+        ],
+        [
+          "scene14",
+          4,
+          4
+        ],
+        [
+          "scene15",
+          3,
+          3
+        ],
+        [
+          "scene16",
+          3,
+          6
+        ],
+        [
+          "scene17",
+          2,
+          2
+        ],
+        [
+          "scene18",
+          6,
+          9
+        ],
+        [
+          "scene19",
+          6,
+          6
+        ],
+        [
+          "scene20",
+          7,
+          7
+        ],
+        [
+          "scene21",
+          9,
+          12
+        ],
+        [
+          "scene22",
+          11,
+          17
+        ],
+        [
+          "scene23",
+          9,
+          15
+        ],
+        [
+          "scene24",
+          3,
+          3
+        ],
+        [
+          "scene25",
+          4,
+          7
+        ],
+        [
+          "scene26",
+          9,
+          15
+        ],
+        [
+          "scene27",
+          7,
+          13
+        ],
+        [
+          "scene28",
+          7,
+          7
+        ],
+        [
+          "scene29",
+          6,
+          12
+        ],
+        [
+          "scene30",
+          9,
+          15
+        ],
+        [
+          "scene31",
+          6,
+          9
+        ],
+        [
+          "scene32",
+          3,
+          6
+        ],
+        [
+          "scene33",
+          3,
+          6
+        ],
+        [
+          "scene34",
+          7,
+          7
+        ],
+        [
+          "scene35",
+          4,
+          7
+        ],
+        [
+          "scene36",
+          3,
+          6
+        ],
+        [
+          "scene37",
+          2,
+          5
+        ],
+        [
+          "scene38",
+          3,
+          3
+        ]
       ],
       "splits": [
         232,
@@ -111,113 +457,626 @@
       "directories": 341,
       "shared": 34,
       "catalog": [
-        ["scene01", 9, 12, 12],
-        ["scene02", 12, 18, 18],
-        ["scene03", 11, 11, 11],
-        ["scene04", 10, 16, 16],
-        ["scene05", 13, 13, 13],
-        ["scene06", 7, 13, 13],
-        ["scene07", 4, 4, 4],
-        ["scene08", 6, 6, 6],
-        ["scene09", 11, 17, 17],
-        ["scene10", 7, 10, 10],
-        ["scene11", 4, 4, 4],
-        ["scene12", 6, 9, 9],
-        ["scene13", 3, 6, 6],
-        ["scene14", 4, 4, 4],
-        ["scene15", 3, 3, 3],
-        ["scene16", 3, 6, 6],
-        ["scene17", 2, 2, 2],
-        ["scene18", 6, 9, 9],
-        ["scene19", 6, 6, 6],
-        ["scene20", 7, 7, 7],
-        ["scene21", 9, 12, 12],
-        ["scene22", 11, 17, 17],
-        ["scene23", 9, 15, 15],
-        ["scene24", 3, 3, 3],
-        ["scene25", 4, 7, 7],
-        ["scene26", 9, 15, 15],
-        ["scene27", 7, 13, 13],
-        ["scene28", 7, 7, 7],
-        ["scene29", 6, 12, 12],
-        ["scene30", 9, 15, 15],
-        ["scene31", 6, 9, 9],
-        ["scene32", 3, 6, 6],
-        ["scene33", 3, 6, 6],
-        ["scene34", 7, 7, 7],
-        ["scene35", 4, 7, 7],
-        ["scene36", 3, 6, 6],
-        ["scene37", 2, 5, 5],
-        ["scene38", 3, 3, 3]
+        [
+          "scene01",
+          9,
+          12,
+          12
+        ],
+        [
+          "scene02",
+          12,
+          18,
+          18
+        ],
+        [
+          "scene03",
+          11,
+          11,
+          11
+        ],
+        [
+          "scene04",
+          10,
+          16,
+          16
+        ],
+        [
+          "scene05",
+          13,
+          13,
+          13
+        ],
+        [
+          "scene06",
+          7,
+          13,
+          13
+        ],
+        [
+          "scene07",
+          4,
+          4,
+          4
+        ],
+        [
+          "scene08",
+          6,
+          6,
+          6
+        ],
+        [
+          "scene09",
+          11,
+          17,
+          17
+        ],
+        [
+          "scene10",
+          7,
+          10,
+          10
+        ],
+        [
+          "scene11",
+          4,
+          4,
+          4
+        ],
+        [
+          "scene12",
+          6,
+          9,
+          9
+        ],
+        [
+          "scene13",
+          3,
+          6,
+          6
+        ],
+        [
+          "scene14",
+          4,
+          4,
+          4
+        ],
+        [
+          "scene15",
+          3,
+          3,
+          3
+        ],
+        [
+          "scene16",
+          3,
+          6,
+          6
+        ],
+        [
+          "scene17",
+          2,
+          2,
+          2
+        ],
+        [
+          "scene18",
+          6,
+          9,
+          9
+        ],
+        [
+          "scene19",
+          6,
+          6,
+          6
+        ],
+        [
+          "scene20",
+          7,
+          7,
+          7
+        ],
+        [
+          "scene21",
+          9,
+          12,
+          12
+        ],
+        [
+          "scene22",
+          11,
+          17,
+          17
+        ],
+        [
+          "scene23",
+          9,
+          15,
+          15
+        ],
+        [
+          "scene24",
+          3,
+          3,
+          3
+        ],
+        [
+          "scene25",
+          4,
+          7,
+          7
+        ],
+        [
+          "scene26",
+          9,
+          15,
+          15
+        ],
+        [
+          "scene27",
+          7,
+          13,
+          13
+        ],
+        [
+          "scene28",
+          7,
+          7,
+          7
+        ],
+        [
+          "scene29",
+          6,
+          12,
+          12
+        ],
+        [
+          "scene30",
+          9,
+          15,
+          15
+        ],
+        [
+          "scene31",
+          6,
+          9,
+          9
+        ],
+        [
+          "scene32",
+          3,
+          6,
+          6
+        ],
+        [
+          "scene33",
+          3,
+          6,
+          6
+        ],
+        [
+          "scene34",
+          7,
+          7,
+          7
+        ],
+        [
+          "scene35",
+          4,
+          7,
+          7
+        ],
+        [
+          "scene36",
+          3,
+          6,
+          6
+        ],
+        [
+          "scene37",
+          2,
+          5,
+          5
+        ],
+        [
+          "scene38",
+          3,
+          3,
+          3
+        ]
       ],
       "catalogDirs": 341,
       "parsed": 341
+    },
+    "efe_rl": {
+      "name": "EFE-RL",
+      "unit": "suites",
+      "url": "https://github.com/mll-lab-nu/embodied-first-exam-rl/tree/210eb15f2285a1d153020a84675bfc42bffeaf58/tasks",
+      "rows": [
+        [
+          "ABC-Sim",
+          29,
+          29
+        ],
+        [
+          "MetaWorld+",
+          50,
+          50
+        ],
+        [
+          "MolmoSpaces",
+          88,
+          88
+        ],
+        [
+          "RoboCasa365",
+          100,
+          100
+        ],
+        [
+          "RoboDojo",
+          17,
+          17
+        ],
+        [
+          "RoboUniverse-10K",
+          19,
+          19
+        ]
+      ],
+      "splits": [
+        229,
+        59,
+        15
+      ],
+      "directories": 303,
+      "catalog": [
+        [
+          "ABC-Sim",
+          29,
+          29,
+          29
+        ],
+        [
+          "MetaWorld+",
+          50,
+          50,
+          50
+        ],
+        [
+          "MolmoSpaces",
+          88,
+          88,
+          88
+        ],
+        [
+          "RoboCasa365",
+          100,
+          100,
+          100
+        ],
+        [
+          "RoboDojo",
+          17,
+          17,
+          17
+        ],
+        [
+          "RoboUniverse-10K",
+          19,
+          19,
+          19
+        ]
+      ],
+      "catalogDirs": 303,
+      "parsed": 303
     },
     "embodiedbench": {
       "name": "EmbodiedBench · Navigation",
       "unit": "scenes",
       "url": "https://github.com/EmbodiedBench/EmbodiedBench/tree/9be4e980e9cd6bcb38373cd4aab7c32724bdd401/embodiedbench/envs/eb_navigation/datasets",
       "rows": [
-        ["FloorPlan11", 1, 5],
-        ["FloorPlan12", 1, 5],
-        ["FloorPlan13", 1, 5],
-        ["FloorPlan14", 1, 5],
-        ["FloorPlan15", 1, 5],
-        ["FloorPlan16", 1, 5],
-        ["FloorPlan17", 1, 5],
-        ["FloorPlan18", 1, 5],
-        ["FloorPlan19", 1, 5],
-        ["FloorPlan20", 1, 5],
-        ["FloorPlan21", 1, 5],
-        ["FloorPlan211", 1, 5],
-        ["FloorPlan212", 1, 5],
-        ["FloorPlan213", 1, 5],
-        ["FloorPlan214", 1, 5],
-        ["FloorPlan215", 1, 5],
-        ["FloorPlan216", 1, 5],
-        ["FloorPlan217", 1, 5],
-        ["FloorPlan218", 1, 5],
-        ["FloorPlan219", 1, 5],
-        ["FloorPlan22", 1, 5],
-        ["FloorPlan220", 1, 5],
-        ["FloorPlan221", 1, 5],
-        ["FloorPlan222", 1, 5],
-        ["FloorPlan223", 1, 5],
-        ["FloorPlan224", 1, 5],
-        ["FloorPlan225", 1, 5],
-        ["FloorPlan226", 1, 5],
-        ["FloorPlan227", 1, 5],
-        ["FloorPlan228", 1, 5],
-        ["FloorPlan229", 1, 5],
-        ["FloorPlan23", 1, 5],
-        ["FloorPlan230", 1, 5],
-        ["FloorPlan24", 1, 5],
-        ["FloorPlan25", 1, 5],
-        ["FloorPlan26", 1, 5],
-        ["FloorPlan27", 1, 5],
-        ["FloorPlan28", 1, 5],
-        ["FloorPlan29", 1, 5],
-        ["FloorPlan30", 1, 5],
-        ["FloorPlan311", 1, 5],
-        ["FloorPlan312", 1, 5],
-        ["FloorPlan313", 1, 5],
-        ["FloorPlan314", 1, 5],
-        ["FloorPlan315", 1, 5],
-        ["FloorPlan316", 1, 5],
-        ["FloorPlan317", 1, 5],
-        ["FloorPlan318", 1, 5],
-        ["FloorPlan319", 1, 5],
-        ["FloorPlan320", 1, 5],
-        ["FloorPlan321", 1, 5],
-        ["FloorPlan322", 1, 5],
-        ["FloorPlan323", 1, 5],
-        ["FloorPlan324", 1, 5],
-        ["FloorPlan325", 1, 5],
-        ["FloorPlan326", 1, 5],
-        ["FloorPlan327", 1, 5],
-        ["FloorPlan328", 1, 5],
-        ["FloorPlan329", 1, 5],
-        ["FloorPlan330", 1, 5]
+        [
+          "FloorPlan11",
+          1,
+          5
+        ],
+        [
+          "FloorPlan12",
+          1,
+          5
+        ],
+        [
+          "FloorPlan13",
+          1,
+          5
+        ],
+        [
+          "FloorPlan14",
+          1,
+          5
+        ],
+        [
+          "FloorPlan15",
+          1,
+          5
+        ],
+        [
+          "FloorPlan16",
+          1,
+          5
+        ],
+        [
+          "FloorPlan17",
+          1,
+          5
+        ],
+        [
+          "FloorPlan18",
+          1,
+          5
+        ],
+        [
+          "FloorPlan19",
+          1,
+          5
+        ],
+        [
+          "FloorPlan20",
+          1,
+          5
+        ],
+        [
+          "FloorPlan21",
+          1,
+          5
+        ],
+        [
+          "FloorPlan211",
+          1,
+          5
+        ],
+        [
+          "FloorPlan212",
+          1,
+          5
+        ],
+        [
+          "FloorPlan213",
+          1,
+          5
+        ],
+        [
+          "FloorPlan214",
+          1,
+          5
+        ],
+        [
+          "FloorPlan215",
+          1,
+          5
+        ],
+        [
+          "FloorPlan216",
+          1,
+          5
+        ],
+        [
+          "FloorPlan217",
+          1,
+          5
+        ],
+        [
+          "FloorPlan218",
+          1,
+          5
+        ],
+        [
+          "FloorPlan219",
+          1,
+          5
+        ],
+        [
+          "FloorPlan22",
+          1,
+          5
+        ],
+        [
+          "FloorPlan220",
+          1,
+          5
+        ],
+        [
+          "FloorPlan221",
+          1,
+          5
+        ],
+        [
+          "FloorPlan222",
+          1,
+          5
+        ],
+        [
+          "FloorPlan223",
+          1,
+          5
+        ],
+        [
+          "FloorPlan224",
+          1,
+          5
+        ],
+        [
+          "FloorPlan225",
+          1,
+          5
+        ],
+        [
+          "FloorPlan226",
+          1,
+          5
+        ],
+        [
+          "FloorPlan227",
+          1,
+          5
+        ],
+        [
+          "FloorPlan228",
+          1,
+          5
+        ],
+        [
+          "FloorPlan229",
+          1,
+          5
+        ],
+        [
+          "FloorPlan23",
+          1,
+          5
+        ],
+        [
+          "FloorPlan230",
+          1,
+          5
+        ],
+        [
+          "FloorPlan24",
+          1,
+          5
+        ],
+        [
+          "FloorPlan25",
+          1,
+          5
+        ],
+        [
+          "FloorPlan26",
+          1,
+          5
+        ],
+        [
+          "FloorPlan27",
+          1,
+          5
+        ],
+        [
+          "FloorPlan28",
+          1,
+          5
+        ],
+        [
+          "FloorPlan29",
+          1,
+          5
+        ],
+        [
+          "FloorPlan30",
+          1,
+          5
+        ],
+        [
+          "FloorPlan311",
+          1,
+          5
+        ],
+        [
+          "FloorPlan312",
+          1,
+          5
+        ],
+        [
+          "FloorPlan313",
+          1,
+          5
+        ],
+        [
+          "FloorPlan314",
+          1,
+          5
+        ],
+        [
+          "FloorPlan315",
+          1,
+          5
+        ],
+        [
+          "FloorPlan316",
+          1,
+          5
+        ],
+        [
+          "FloorPlan317",
+          1,
+          5
+        ],
+        [
+          "FloorPlan318",
+          1,
+          5
+        ],
+        [
+          "FloorPlan319",
+          1,
+          5
+        ],
+        [
+          "FloorPlan320",
+          1,
+          5
+        ],
+        [
+          "FloorPlan321",
+          1,
+          5
+        ],
+        [
+          "FloorPlan322",
+          1,
+          5
+        ],
+        [
+          "FloorPlan323",
+          1,
+          5
+        ],
+        [
+          "FloorPlan324",
+          1,
+          5
+        ],
+        [
+          "FloorPlan325",
+          1,
+          5
+        ],
+        [
+          "FloorPlan326",
+          1,
+          5
+        ],
+        [
+          "FloorPlan327",
+          1,
+          5
+        ],
+        [
+          "FloorPlan328",
+          1,
+          5
+        ],
+        [
+          "FloorPlan329",
+          1,
+          5
+        ],
+        [
+          "FloorPlan330",
+          1,
+          5
+        ]
       ],
       "splits": [
         210,
@@ -226,66 +1085,366 @@
       ],
       "directories": 300,
       "catalog": [
-        ["FloorPlan11", 1, 5, 5],
-        ["FloorPlan12", 1, 5, 5],
-        ["FloorPlan13", 1, 5, 5],
-        ["FloorPlan14", 1, 5, 5],
-        ["FloorPlan15", 1, 5, 5],
-        ["FloorPlan16", 1, 5, 5],
-        ["FloorPlan17", 1, 5, 5],
-        ["FloorPlan18", 1, 5, 5],
-        ["FloorPlan19", 1, 5, 5],
-        ["FloorPlan20", 1, 5, 5],
-        ["FloorPlan21", 1, 5, 5],
-        ["FloorPlan211", 1, 5, 5],
-        ["FloorPlan212", 1, 5, 5],
-        ["FloorPlan213", 1, 5, 5],
-        ["FloorPlan214", 1, 5, 5],
-        ["FloorPlan215", 1, 5, 5],
-        ["FloorPlan216", 1, 5, 5],
-        ["FloorPlan217", 1, 5, 5],
-        ["FloorPlan218", 1, 5, 5],
-        ["FloorPlan219", 1, 5, 5],
-        ["FloorPlan22", 1, 5, 5],
-        ["FloorPlan220", 1, 5, 5],
-        ["FloorPlan221", 1, 5, 5],
-        ["FloorPlan222", 1, 5, 5],
-        ["FloorPlan223", 1, 5, 5],
-        ["FloorPlan224", 1, 5, 5],
-        ["FloorPlan225", 1, 5, 5],
-        ["FloorPlan226", 1, 5, 5],
-        ["FloorPlan227", 1, 5, 5],
-        ["FloorPlan228", 1, 5, 5],
-        ["FloorPlan229", 1, 5, 5],
-        ["FloorPlan23", 1, 5, 5],
-        ["FloorPlan230", 1, 5, 5],
-        ["FloorPlan24", 1, 5, 5],
-        ["FloorPlan25", 1, 5, 5],
-        ["FloorPlan26", 1, 5, 5],
-        ["FloorPlan27", 1, 5, 5],
-        ["FloorPlan28", 1, 5, 5],
-        ["FloorPlan29", 1, 5, 5],
-        ["FloorPlan30", 1, 5, 5],
-        ["FloorPlan311", 1, 5, 5],
-        ["FloorPlan312", 1, 5, 5],
-        ["FloorPlan313", 1, 5, 5],
-        ["FloorPlan314", 1, 5, 5],
-        ["FloorPlan315", 1, 5, 5],
-        ["FloorPlan316", 1, 5, 5],
-        ["FloorPlan317", 1, 5, 5],
-        ["FloorPlan318", 1, 5, 5],
-        ["FloorPlan319", 1, 5, 5],
-        ["FloorPlan320", 1, 5, 5],
-        ["FloorPlan321", 1, 5, 5],
-        ["FloorPlan322", 1, 5, 5],
-        ["FloorPlan323", 1, 5, 5],
-        ["FloorPlan324", 1, 5, 5],
-        ["FloorPlan325", 1, 5, 5],
-        ["FloorPlan326", 1, 5, 5],
-        ["FloorPlan327", 1, 5, 5],
-        ["FloorPlan328", 1, 5, 5],
-        ["FloorPlan329", 1, 5, 5],
-        ["FloorPlan330", 1, 5, 5]
+        [
+          "FloorPlan11",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan12",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan13",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan14",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan15",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan16",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan17",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan18",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan19",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan20",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan21",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan211",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan212",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan213",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan214",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan215",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan216",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan217",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan218",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan219",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan22",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan220",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan221",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan222",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan223",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan224",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan225",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan226",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan227",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan228",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan229",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan23",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan230",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan24",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan25",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan26",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan27",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan28",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan29",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan30",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan311",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan312",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan313",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan314",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan315",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan316",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan317",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan318",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan319",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan320",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan321",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan322",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan323",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan324",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan325",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan326",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan327",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan328",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan329",
+          1,
+          5,
+          5
+        ],
+        [
+          "FloorPlan330",
+          1,
+          5,
+          5
+        ]
       ],
       "catalogDirs": 300,
       "parsed": 300
@@ -295,104 +1454,496 @@
       "unit": "embodiments",
       "url": "https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse/blob/7335b1d7e0f60b86d30bc82e9d1be7c7fb18795f/manifest.json",
       "rows": [
-        ["E001 · Franka Panda", 1, 1],
-        ["E002 · Franka Panda Cobot Pump", 1, 1],
-        ["E004 · UR5e Shadow Hand", 1, 1],
-        ["E005 · X Arm7 Aero Hand", 1, 1],
-        ["E006 · KUKA Iiwa7 LEAP Hand", 1, 1],
-        ["E007 · Franka Panda Allegro V5", 1, 1],
-        ["E008 · Sphinx Hand", 1, 1],
-        ["E010 · X Arm7 HASHI", 1, 1],
-        ["E012 · Franka Panda Spi Robs", 1, 1],
-        ["E013 · Rainbow RBY1 A", 1, 1],
-        ["E014 · ARXA Cone", 1, 1],
-        ["E015 · Dual Arm Mobile Manipulator", 1, 1],
-        ["E016 · Hello Robot Stretch4", 1, 1],
-        ["E017 · Unitree B1 Z1", 1, 1],
-        ["E018 · Spot Arm", 1, 1],
-        ["E019 · Microduck", 1, 1],
-        ["E020 · Phantom X Hexapod", 1, 1],
-        ["E021 · Unitree G1 Dex3", 1, 1],
-        ["E022 · Unitree H2 Inspire", 1, 1],
-        ["E024 · Drill Pipe Handling System", 1, 1],
-        ["E025 · ABBIRB6700", 1, 1],
-        ["E026 · Juki AMS221 F", 1, 1],
-        ["E029 · Haas DT1", 1, 1],
-        ["E030 · Schmidt Servo Press616", 1, 1],
-        ["E031 · Counterbalance Forklift", 1, 1],
-        ["E032 · Kr AZ64431", 1, 1],
-        ["E033 · Vanderlande Bagload", 1, 1],
-        ["E034 · Towbarless Aircraft Tractor", 1, 1],
-        ["E035 · Toyota RRE160 H", 1, 1],
-        ["E036 · Toyota Turret Forklift", 1, 1],
-        ["E037 · Combilift C4000 E", 1, 1],
-        ["E038 · Manitou Telehandler", 1, 1],
-        ["E039 · Automated Parking System", 1, 1],
-        ["E040 · Mecalux SCX", 1, 1],
-        ["E041 · Branching Conveyor System", 1, 1],
-        ["E043 · Ship To Shore Crane", 1, 1],
-        ["E044 · Overhead Bridge Crane", 1, 1],
-        ["E045 · Harbor Slewing Crane", 1, 1],
-        ["E046 · Gantry Crane", 1, 1],
-        ["E047 · Tower Crane", 1, 1],
-        ["E048 · Truck Mounted Crane", 1, 1],
-        ["E049 · VMTCET200", 1, 1],
-        ["E050 · Wheeled Demolition Robot", 1, 1],
-        ["E051 · Wheeled Breaker Carrier", 1, 1],
-        ["E053 · Single Drum Road Roller", 1, 1],
-        ["E054 · Dump Truck", 1, 1],
-        ["E058 · Vogele Super1800 Dash5 X", 1, 1],
-        ["E059 · Falcon100", 1, 1],
-        ["E060 · Built Robotics RPD35", 1, 1],
-        ["E061 · Built Robotics RPS25", 1, 1],
-        ["E062 · FBR Hadrian X", 1, 1],
-        ["E063 · Hilti Jaibot", 1, 1],
-        ["E064 · AES Maximo", 1, 1],
-        ["E065 · Okibo EG6", 1, 1],
-        ["E066 · Smartlift SL608 HLE", 1, 1],
-        ["E067 · Sandvik DS412i", 1, 1],
-        ["E069 · Westinghouse Pegasys", 1, 1],
-        ["E074 · Heil Sentien ASL", 1, 1],
-        ["E075 · Winch Snow Groomer", 1, 1],
-        ["E076 · X Human Lingkong K3", 1, 1],
-        ["E078 · Forestry Forwarder", 1, 1],
-        ["E079 · Ponsse Scorpion King H7", 1, 1],
-        ["E080 · Woody1 Tree Climbing Pruner", 1, 1],
-        ["E083 · Ripe Robotics Eve Mk5", 1, 1],
-        ["E084 · DFKI Shivaa", 1, 1],
-        ["E086 · Mammotion Yuka Sweeper", 1, 1],
-        ["E087 · DVRK Dual PSM", 1, 1],
-        ["E089 · Aescape Massage System", 1, 1],
-        ["E090 · Toyota HSRB", 1, 1],
-        ["E091 · ADA Wheelchair", 1, 1],
-        ["E093 · Nordic Dino WB Electric", 1, 1],
-        ["E094 · Saros Z70 Inspired", 1, 1],
-        ["E096 · Karcher CW3", 1, 1],
-        ["E097 · Magirus M32 L", 1, 1],
-        ["E098 · Rosenbauer Panther6x6 Stinger54", 1, 1],
-        ["E099 · Shark Colossus", 1, 1],
-        ["E102 · Teodor EVO", 1, 1],
-        ["E103 · Canadarm2 Dextre", 1, 1],
-        ["E106 · Astrobee Three Finger", 1, 1],
-        ["E107 · Lunar Excavator", 1, 1],
-        ["E112 · NASAARMADAS", 1, 1],
-        ["E113 · Apollo Lunar Module", 1, 1],
-        ["E120 · Seaeye Falcon HLK43000", 1, 1],
-        ["E121 · Clearbot Class3", 1, 1],
-        ["E123 · Erickson S64 E Air Crane", 1, 1],
-        ["E124 · M600 Spi Robs", 1, 1],
-        ["E125 · M600 Sling", 1, 1],
-        ["E127 · UMI On Air", 1, 1],
-        ["E128 · FA Hexa Viper X300 Vacuum", 1, 1],
-        ["E129 · M4 Morphobot", 1, 1],
-        ["E131 · CMUHEBI Snake", 1, 1],
-        ["E132 · Olympus Jumping Robot", 1, 1],
-        ["E133 · Tesla Roadster Thruster Concept", 1, 1],
-        ["E134 · Doc Ock", 1, 1],
-        ["E135 · Array Bot", 1, 1],
-        ["E136 · Handroid", 1, 1],
-        ["E137 · Detachable Crawling Hand", 1, 1],
-        ["E138 · Modular Foldable Surface", 1, 1]
+        [
+          "E001 · Franka Panda",
+          1,
+          1
+        ],
+        [
+          "E002 · Franka Panda Cobot Pump",
+          1,
+          1
+        ],
+        [
+          "E004 · UR5e Shadow Hand",
+          1,
+          1
+        ],
+        [
+          "E005 · X Arm7 Aero Hand",
+          1,
+          1
+        ],
+        [
+          "E006 · KUKA Iiwa7 LEAP Hand",
+          1,
+          1
+        ],
+        [
+          "E007 · Franka Panda Allegro V5",
+          1,
+          1
+        ],
+        [
+          "E008 · Sphinx Hand",
+          1,
+          1
+        ],
+        [
+          "E010 · X Arm7 HASHI",
+          1,
+          1
+        ],
+        [
+          "E012 · Franka Panda Spi Robs",
+          1,
+          1
+        ],
+        [
+          "E013 · Rainbow RBY1 A",
+          1,
+          1
+        ],
+        [
+          "E014 · ARXA Cone",
+          1,
+          1
+        ],
+        [
+          "E015 · Dual Arm Mobile Manipulator",
+          1,
+          1
+        ],
+        [
+          "E016 · Hello Robot Stretch4",
+          1,
+          1
+        ],
+        [
+          "E017 · Unitree B1 Z1",
+          1,
+          1
+        ],
+        [
+          "E018 · Spot Arm",
+          1,
+          1
+        ],
+        [
+          "E019 · Microduck",
+          1,
+          1
+        ],
+        [
+          "E020 · Phantom X Hexapod",
+          1,
+          1
+        ],
+        [
+          "E021 · Unitree G1 Dex3",
+          1,
+          1
+        ],
+        [
+          "E022 · Unitree H2 Inspire",
+          1,
+          1
+        ],
+        [
+          "E024 · Drill Pipe Handling System",
+          1,
+          1
+        ],
+        [
+          "E025 · ABBIRB6700",
+          1,
+          1
+        ],
+        [
+          "E026 · Juki AMS221 F",
+          1,
+          1
+        ],
+        [
+          "E029 · Haas DT1",
+          1,
+          1
+        ],
+        [
+          "E030 · Schmidt Servo Press616",
+          1,
+          1
+        ],
+        [
+          "E031 · Counterbalance Forklift",
+          1,
+          1
+        ],
+        [
+          "E032 · Kr AZ64431",
+          1,
+          1
+        ],
+        [
+          "E033 · Vanderlande Bagload",
+          1,
+          1
+        ],
+        [
+          "E034 · Towbarless Aircraft Tractor",
+          1,
+          1
+        ],
+        [
+          "E035 · Toyota RRE160 H",
+          1,
+          1
+        ],
+        [
+          "E036 · Toyota Turret Forklift",
+          1,
+          1
+        ],
+        [
+          "E037 · Combilift C4000 E",
+          1,
+          1
+        ],
+        [
+          "E038 · Manitou Telehandler",
+          1,
+          1
+        ],
+        [
+          "E039 · Automated Parking System",
+          1,
+          1
+        ],
+        [
+          "E040 · Mecalux SCX",
+          1,
+          1
+        ],
+        [
+          "E041 · Branching Conveyor System",
+          1,
+          1
+        ],
+        [
+          "E043 · Ship To Shore Crane",
+          1,
+          1
+        ],
+        [
+          "E044 · Overhead Bridge Crane",
+          1,
+          1
+        ],
+        [
+          "E045 · Harbor Slewing Crane",
+          1,
+          1
+        ],
+        [
+          "E046 · Gantry Crane",
+          1,
+          1
+        ],
+        [
+          "E047 · Tower Crane",
+          1,
+          1
+        ],
+        [
+          "E048 · Truck Mounted Crane",
+          1,
+          1
+        ],
+        [
+          "E049 · VMTCET200",
+          1,
+          1
+        ],
+        [
+          "E050 · Wheeled Demolition Robot",
+          1,
+          1
+        ],
+        [
+          "E051 · Wheeled Breaker Carrier",
+          1,
+          1
+        ],
+        [
+          "E053 · Single Drum Road Roller",
+          1,
+          1
+        ],
+        [
+          "E054 · Dump Truck",
+          1,
+          1
+        ],
+        [
+          "E058 · Vogele Super1800 Dash5 X",
+          1,
+          1
+        ],
+        [
+          "E059 · Falcon100",
+          1,
+          1
+        ],
+        [
+          "E060 · Built Robotics RPD35",
+          1,
+          1
+        ],
+        [
+          "E061 · Built Robotics RPS25",
+          1,
+          1
+        ],
+        [
+          "E062 · FBR Hadrian X",
+          1,
+          1
+        ],
+        [
+          "E063 · Hilti Jaibot",
+          1,
+          1
+        ],
+        [
+          "E064 · AES Maximo",
+          1,
+          1
+        ],
+        [
+          "E065 · Okibo EG6",
+          1,
+          1
+        ],
+        [
+          "E066 · Smartlift SL608 HLE",
+          1,
+          1
+        ],
+        [
+          "E067 · Sandvik DS412i",
+          1,
+          1
+        ],
+        [
+          "E069 · Westinghouse Pegasys",
+          1,
+          1
+        ],
+        [
+          "E074 · Heil Sentien ASL",
+          1,
+          1
+        ],
+        [
+          "E075 · Winch Snow Groomer",
+          1,
+          1
+        ],
+        [
+          "E076 · X Human Lingkong K3",
+          1,
+          1
+        ],
+        [
+          "E078 · Forestry Forwarder",
+          1,
+          1
+        ],
+        [
+          "E079 · Ponsse Scorpion King H7",
+          1,
+          1
+        ],
+        [
+          "E080 · Woody1 Tree Climbing Pruner",
+          1,
+          1
+        ],
+        [
+          "E083 · Ripe Robotics Eve Mk5",
+          1,
+          1
+        ],
+        [
+          "E084 · DFKI Shivaa",
+          1,
+          1
+        ],
+        [
+          "E086 · Mammotion Yuka Sweeper",
+          1,
+          1
+        ],
+        [
+          "E087 · DVRK Dual PSM",
+          1,
+          1
+        ],
+        [
+          "E089 · Aescape Massage System",
+          1,
+          1
+        ],
+        [
+          "E090 · Toyota HSRB",
+          1,
+          1
+        ],
+        [
+          "E091 · ADA Wheelchair",
+          1,
+          1
+        ],
+        [
+          "E093 · Nordic Dino WB Electric",
+          1,
+          1
+        ],
+        [
+          "E094 · Saros Z70 Inspired",
+          1,
+          1
+        ],
+        [
+          "E096 · Karcher CW3",
+          1,
+          1
+        ],
+        [
+          "E097 · Magirus M32 L",
+          1,
+          1
+        ],
+        [
+          "E098 · Rosenbauer Panther6x6 Stinger54",
+          1,
+          1
+        ],
+        [
+          "E099 · Shark Colossus",
+          1,
+          1
+        ],
+        [
+          "E102 · Teodor EVO",
+          1,
+          1
+        ],
+        [
+          "E103 · Canadarm2 Dextre",
+          1,
+          1
+        ],
+        [
+          "E106 · Astrobee Three Finger",
+          1,
+          1
+        ],
+        [
+          "E107 · Lunar Excavator",
+          1,
+          1
+        ],
+        [
+          "E112 · NASAARMADAS",
+          1,
+          1
+        ],
+        [
+          "E113 · Apollo Lunar Module",
+          1,
+          1
+        ],
+        [
+          "E120 · Seaeye Falcon HLK43000",
+          1,
+          1
+        ],
+        [
+          "E121 · Clearbot Class3",
+          1,
+          1
+        ],
+        [
+          "E123 · Erickson S64 E Air Crane",
+          1,
+          1
+        ],
+        [
+          "E124 · M600 Spi Robs",
+          1,
+          1
+        ],
+        [
+          "E125 · M600 Sling",
+          1,
+          1
+        ],
+        [
+          "E127 · UMI On Air",
+          1,
+          1
+        ],
+        [
+          "E128 · FA Hexa Viper X300 Vacuum",
+          1,
+          1
+        ],
+        [
+          "E129 · M4 Morphobot",
+          1,
+          1
+        ],
+        [
+          "E131 · CMUHEBI Snake",
+          1,
+          1
+        ],
+        [
+          "E132 · Olympus Jumping Robot",
+          1,
+          1
+        ],
+        [
+          "E133 · Tesla Roadster Thruster Concept",
+          1,
+          1
+        ],
+        [
+          "E134 · Doc Ock",
+          1,
+          1
+        ],
+        [
+          "E135 · Array Bot",
+          1,
+          1
+        ],
+        [
+          "E136 · Handroid",
+          1,
+          1
+        ],
+        [
+          "E137 · Detachable Crawling Hand",
+          1,
+          1
+        ],
+        [
+          "E138 · Modular Foldable Surface",
+          1,
+          1
+        ]
       ],
       "splits": [
         46,
@@ -401,111 +1952,621 @@
       ],
       "directories": 98,
       "domains": [
-        ["Agriculture", 6, 6],
-        ["Engineering", 39, 39],
-        ["Science", 1, 1],
-        ["Services", 24, 24],
-        ["Transport", 28, 28]
+        [
+          "Agriculture",
+          6,
+          6
+        ],
+        [
+          "Engineering",
+          39,
+          39
+        ],
+        [
+          "Science",
+          1,
+          1
+        ],
+        [
+          "Services",
+          24,
+          24
+        ],
+        [
+          "Transport",
+          28,
+          28
+        ]
       ],
       "catalog": [
-        ["E001 · Franka Panda", 1, 1, 1],
-        ["E002 · Franka Panda Cobot Pump", 1, 1, 1],
-        ["E004 · UR5e Shadow Hand", 1, 1, 1],
-        ["E005 · X Arm7 Aero Hand", 1, 1, 1],
-        ["E006 · KUKA Iiwa7 LEAP Hand", 1, 1, 1],
-        ["E007 · Franka Panda Allegro V5", 1, 1, 1],
-        ["E008 · Sphinx Hand", 1, 1, 1],
-        ["E010 · X Arm7 HASHI", 1, 1, 1],
-        ["E012 · Franka Panda Spi Robs", 1, 1, 1],
-        ["E013 · Rainbow RBY1 A", 1, 1, 1],
-        ["E014 · ARXA Cone", 1, 1, 1],
-        ["E015 · Dual Arm Mobile Manipulator", 1, 1, 1],
-        ["E016 · Hello Robot Stretch4", 1, 1, 1],
-        ["E017 · Unitree B1 Z1", 1, 1, 1],
-        ["E018 · Spot Arm", 1, 1, 1],
-        ["E019 · Microduck", 1, 1, 1],
-        ["E020 · Phantom X Hexapod", 1, 1, 1],
-        ["E021 · Unitree G1 Dex3", 1, 1, 1],
-        ["E022 · Unitree H2 Inspire", 1, 1, 1],
-        ["E024 · Drill Pipe Handling System", 1, 1, 1],
-        ["E025 · ABBIRB6700", 1, 1, 1],
-        ["E026 · Juki AMS221 F", 1, 1, 1],
-        ["E029 · Haas DT1", 1, 1, 1],
-        ["E030 · Schmidt Servo Press616", 1, 1, 1],
-        ["E031 · Counterbalance Forklift", 1, 1, 1],
-        ["E032 · Kr AZ64431", 1, 1, 1],
-        ["E033 · Vanderlande Bagload", 1, 1, 1],
-        ["E034 · Towbarless Aircraft Tractor", 1, 1, 1],
-        ["E035 · Toyota RRE160 H", 1, 1, 1],
-        ["E036 · Toyota Turret Forklift", 1, 1, 1],
-        ["E037 · Combilift C4000 E", 1, 1, 1],
-        ["E038 · Manitou Telehandler", 1, 1, 1],
-        ["E039 · Automated Parking System", 1, 1, 1],
-        ["E040 · Mecalux SCX", 1, 1, 1],
-        ["E041 · Branching Conveyor System", 1, 1, 1],
-        ["E043 · Ship To Shore Crane", 1, 1, 1],
-        ["E044 · Overhead Bridge Crane", 1, 1, 1],
-        ["E045 · Harbor Slewing Crane", 1, 1, 1],
-        ["E046 · Gantry Crane", 1, 1, 1],
-        ["E047 · Tower Crane", 1, 1, 1],
-        ["E048 · Truck Mounted Crane", 1, 1, 1],
-        ["E049 · VMTCET200", 1, 1, 1],
-        ["E050 · Wheeled Demolition Robot", 1, 1, 1],
-        ["E051 · Wheeled Breaker Carrier", 1, 1, 1],
-        ["E053 · Single Drum Road Roller", 1, 1, 1],
-        ["E054 · Dump Truck", 1, 1, 1],
-        ["E058 · Vogele Super1800 Dash5 X", 1, 1, 1],
-        ["E059 · Falcon100", 1, 1, 1],
-        ["E060 · Built Robotics RPD35", 1, 1, 1],
-        ["E061 · Built Robotics RPS25", 1, 1, 1],
-        ["E062 · FBR Hadrian X", 1, 1, 1],
-        ["E063 · Hilti Jaibot", 1, 1, 1],
-        ["E064 · AES Maximo", 1, 1, 1],
-        ["E065 · Okibo EG6", 1, 1, 1],
-        ["E066 · Smartlift SL608 HLE", 1, 1, 1],
-        ["E067 · Sandvik DS412i", 1, 1, 1],
-        ["E069 · Westinghouse Pegasys", 1, 1, 1],
-        ["E074 · Heil Sentien ASL", 1, 1, 1],
-        ["E075 · Winch Snow Groomer", 1, 1, 1],
-        ["E076 · X Human Lingkong K3", 1, 1, 1],
-        ["E078 · Forestry Forwarder", 1, 1, 1],
-        ["E079 · Ponsse Scorpion King H7", 1, 1, 1],
-        ["E080 · Woody1 Tree Climbing Pruner", 1, 1, 1],
-        ["E083 · Ripe Robotics Eve Mk5", 1, 1, 1],
-        ["E084 · DFKI Shivaa", 1, 1, 1],
-        ["E086 · Mammotion Yuka Sweeper", 1, 1, 1],
-        ["E087 · DVRK Dual PSM", 1, 1, 1],
-        ["E089 · Aescape Massage System", 1, 1, 1],
-        ["E090 · Toyota HSRB", 1, 1, 1],
-        ["E091 · ADA Wheelchair", 1, 1, 1],
-        ["E093 · Nordic Dino WB Electric", 1, 1, 1],
-        ["E094 · Saros Z70 Inspired", 1, 1, 1],
-        ["E096 · Karcher CW3", 1, 1, 1],
-        ["E097 · Magirus M32 L", 1, 1, 1],
-        ["E098 · Rosenbauer Panther6x6 Stinger54", 1, 1, 1],
-        ["E099 · Shark Colossus", 1, 1, 1],
-        ["E102 · Teodor EVO", 1, 1, 1],
-        ["E103 · Canadarm2 Dextre", 1, 1, 1],
-        ["E106 · Astrobee Three Finger", 1, 1, 1],
-        ["E107 · Lunar Excavator", 1, 1, 1],
-        ["E112 · NASAARMADAS", 1, 1, 1],
-        ["E113 · Apollo Lunar Module", 1, 1, 1],
-        ["E120 · Seaeye Falcon HLK43000", 1, 1, 1],
-        ["E121 · Clearbot Class3", 1, 1, 1],
-        ["E123 · Erickson S64 E Air Crane", 1, 1, 1],
-        ["E124 · M600 Spi Robs", 1, 1, 1],
-        ["E125 · M600 Sling", 1, 1, 1],
-        ["E127 · UMI On Air", 1, 1, 1],
-        ["E128 · FA Hexa Viper X300 Vacuum", 1, 1, 1],
-        ["E129 · M4 Morphobot", 1, 1, 1],
-        ["E131 · CMUHEBI Snake", 1, 1, 1],
-        ["E132 · Olympus Jumping Robot", 1, 1, 1],
-        ["E133 · Tesla Roadster Thruster Concept", 1, 1, 1],
-        ["E134 · Doc Ock", 1, 1, 1],
-        ["E135 · Array Bot", 1, 1, 1],
-        ["E136 · Handroid", 1, 1, 1],
-        ["E137 · Detachable Crawling Hand", 1, 1, 1],
-        ["E138 · Modular Foldable Surface", 1, 1, 1]
+        [
+          "E001 · Franka Panda",
+          1,
+          1,
+          1
+        ],
+        [
+          "E002 · Franka Panda Cobot Pump",
+          1,
+          1,
+          1
+        ],
+        [
+          "E004 · UR5e Shadow Hand",
+          1,
+          1,
+          1
+        ],
+        [
+          "E005 · X Arm7 Aero Hand",
+          1,
+          1,
+          1
+        ],
+        [
+          "E006 · KUKA Iiwa7 LEAP Hand",
+          1,
+          1,
+          1
+        ],
+        [
+          "E007 · Franka Panda Allegro V5",
+          1,
+          1,
+          1
+        ],
+        [
+          "E008 · Sphinx Hand",
+          1,
+          1,
+          1
+        ],
+        [
+          "E010 · X Arm7 HASHI",
+          1,
+          1,
+          1
+        ],
+        [
+          "E012 · Franka Panda Spi Robs",
+          1,
+          1,
+          1
+        ],
+        [
+          "E013 · Rainbow RBY1 A",
+          1,
+          1,
+          1
+        ],
+        [
+          "E014 · ARXA Cone",
+          1,
+          1,
+          1
+        ],
+        [
+          "E015 · Dual Arm Mobile Manipulator",
+          1,
+          1,
+          1
+        ],
+        [
+          "E016 · Hello Robot Stretch4",
+          1,
+          1,
+          1
+        ],
+        [
+          "E017 · Unitree B1 Z1",
+          1,
+          1,
+          1
+        ],
+        [
+          "E018 · Spot Arm",
+          1,
+          1,
+          1
+        ],
+        [
+          "E019 · Microduck",
+          1,
+          1,
+          1
+        ],
+        [
+          "E020 · Phantom X Hexapod",
+          1,
+          1,
+          1
+        ],
+        [
+          "E021 · Unitree G1 Dex3",
+          1,
+          1,
+          1
+        ],
+        [
+          "E022 · Unitree H2 Inspire",
+          1,
+          1,
+          1
+        ],
+        [
+          "E024 · Drill Pipe Handling System",
+          1,
+          1,
+          1
+        ],
+        [
+          "E025 · ABBIRB6700",
+          1,
+          1,
+          1
+        ],
+        [
+          "E026 · Juki AMS221 F",
+          1,
+          1,
+          1
+        ],
+        [
+          "E029 · Haas DT1",
+          1,
+          1,
+          1
+        ],
+        [
+          "E030 · Schmidt Servo Press616",
+          1,
+          1,
+          1
+        ],
+        [
+          "E031 · Counterbalance Forklift",
+          1,
+          1,
+          1
+        ],
+        [
+          "E032 · Kr AZ64431",
+          1,
+          1,
+          1
+        ],
+        [
+          "E033 · Vanderlande Bagload",
+          1,
+          1,
+          1
+        ],
+        [
+          "E034 · Towbarless Aircraft Tractor",
+          1,
+          1,
+          1
+        ],
+        [
+          "E035 · Toyota RRE160 H",
+          1,
+          1,
+          1
+        ],
+        [
+          "E036 · Toyota Turret Forklift",
+          1,
+          1,
+          1
+        ],
+        [
+          "E037 · Combilift C4000 E",
+          1,
+          1,
+          1
+        ],
+        [
+          "E038 · Manitou Telehandler",
+          1,
+          1,
+          1
+        ],
+        [
+          "E039 · Automated Parking System",
+          1,
+          1,
+          1
+        ],
+        [
+          "E040 · Mecalux SCX",
+          1,
+          1,
+          1
+        ],
+        [
+          "E041 · Branching Conveyor System",
+          1,
+          1,
+          1
+        ],
+        [
+          "E043 · Ship To Shore Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E044 · Overhead Bridge Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E045 · Harbor Slewing Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E046 · Gantry Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E047 · Tower Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E048 · Truck Mounted Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E049 · VMTCET200",
+          1,
+          1,
+          1
+        ],
+        [
+          "E050 · Wheeled Demolition Robot",
+          1,
+          1,
+          1
+        ],
+        [
+          "E051 · Wheeled Breaker Carrier",
+          1,
+          1,
+          1
+        ],
+        [
+          "E053 · Single Drum Road Roller",
+          1,
+          1,
+          1
+        ],
+        [
+          "E054 · Dump Truck",
+          1,
+          1,
+          1
+        ],
+        [
+          "E058 · Vogele Super1800 Dash5 X",
+          1,
+          1,
+          1
+        ],
+        [
+          "E059 · Falcon100",
+          1,
+          1,
+          1
+        ],
+        [
+          "E060 · Built Robotics RPD35",
+          1,
+          1,
+          1
+        ],
+        [
+          "E061 · Built Robotics RPS25",
+          1,
+          1,
+          1
+        ],
+        [
+          "E062 · FBR Hadrian X",
+          1,
+          1,
+          1
+        ],
+        [
+          "E063 · Hilti Jaibot",
+          1,
+          1,
+          1
+        ],
+        [
+          "E064 · AES Maximo",
+          1,
+          1,
+          1
+        ],
+        [
+          "E065 · Okibo EG6",
+          1,
+          1,
+          1
+        ],
+        [
+          "E066 · Smartlift SL608 HLE",
+          1,
+          1,
+          1
+        ],
+        [
+          "E067 · Sandvik DS412i",
+          1,
+          1,
+          1
+        ],
+        [
+          "E069 · Westinghouse Pegasys",
+          1,
+          1,
+          1
+        ],
+        [
+          "E074 · Heil Sentien ASL",
+          1,
+          1,
+          1
+        ],
+        [
+          "E075 · Winch Snow Groomer",
+          1,
+          1,
+          1
+        ],
+        [
+          "E076 · X Human Lingkong K3",
+          1,
+          1,
+          1
+        ],
+        [
+          "E078 · Forestry Forwarder",
+          1,
+          1,
+          1
+        ],
+        [
+          "E079 · Ponsse Scorpion King H7",
+          1,
+          1,
+          1
+        ],
+        [
+          "E080 · Woody1 Tree Climbing Pruner",
+          1,
+          1,
+          1
+        ],
+        [
+          "E083 · Ripe Robotics Eve Mk5",
+          1,
+          1,
+          1
+        ],
+        [
+          "E084 · DFKI Shivaa",
+          1,
+          1,
+          1
+        ],
+        [
+          "E086 · Mammotion Yuka Sweeper",
+          1,
+          1,
+          1
+        ],
+        [
+          "E087 · DVRK Dual PSM",
+          1,
+          1,
+          1
+        ],
+        [
+          "E089 · Aescape Massage System",
+          1,
+          1,
+          1
+        ],
+        [
+          "E090 · Toyota HSRB",
+          1,
+          1,
+          1
+        ],
+        [
+          "E091 · ADA Wheelchair",
+          1,
+          1,
+          1
+        ],
+        [
+          "E093 · Nordic Dino WB Electric",
+          1,
+          1,
+          1
+        ],
+        [
+          "E094 · Saros Z70 Inspired",
+          1,
+          1,
+          1
+        ],
+        [
+          "E096 · Karcher CW3",
+          1,
+          1,
+          1
+        ],
+        [
+          "E097 · Magirus M32 L",
+          1,
+          1,
+          1
+        ],
+        [
+          "E098 · Rosenbauer Panther6x6 Stinger54",
+          1,
+          1,
+          1
+        ],
+        [
+          "E099 · Shark Colossus",
+          1,
+          1,
+          1
+        ],
+        [
+          "E102 · Teodor EVO",
+          1,
+          1,
+          1
+        ],
+        [
+          "E103 · Canadarm2 Dextre",
+          1,
+          1,
+          1
+        ],
+        [
+          "E106 · Astrobee Three Finger",
+          1,
+          1,
+          1
+        ],
+        [
+          "E107 · Lunar Excavator",
+          1,
+          1,
+          1
+        ],
+        [
+          "E112 · NASAARMADAS",
+          1,
+          1,
+          1
+        ],
+        [
+          "E113 · Apollo Lunar Module",
+          1,
+          1,
+          1
+        ],
+        [
+          "E120 · Seaeye Falcon HLK43000",
+          1,
+          1,
+          1
+        ],
+        [
+          "E121 · Clearbot Class3",
+          1,
+          1,
+          1
+        ],
+        [
+          "E123 · Erickson S64 E Air Crane",
+          1,
+          1,
+          1
+        ],
+        [
+          "E124 · M600 Spi Robs",
+          1,
+          1,
+          1
+        ],
+        [
+          "E125 · M600 Sling",
+          1,
+          1,
+          1
+        ],
+        [
+          "E127 · UMI On Air",
+          1,
+          1,
+          1
+        ],
+        [
+          "E128 · FA Hexa Viper X300 Vacuum",
+          1,
+          1,
+          1
+        ],
+        [
+          "E129 · M4 Morphobot",
+          1,
+          1,
+          1
+        ],
+        [
+          "E131 · CMUHEBI Snake",
+          1,
+          1,
+          1
+        ],
+        [
+          "E132 · Olympus Jumping Robot",
+          1,
+          1,
+          1
+        ],
+        [
+          "E133 · Tesla Roadster Thruster Concept",
+          1,
+          1,
+          1
+        ],
+        [
+          "E134 · Doc Ock",
+          1,
+          1,
+          1
+        ],
+        [
+          "E135 · Array Bot",
+          1,
+          1,
+          1
+        ],
+        [
+          "E136 · Handroid",
+          1,
+          1,
+          1
+        ],
+        [
+          "E137 · Detachable Crawling Hand",
+          1,
+          1,
+          1
+        ],
+        [
+          "E138 · Modular Foldable Surface",
+          1,
+          1,
+          1
+        ]
       ],
       "catalogDirs": 98,
       "parsed": 98
@@ -515,16 +2576,56 @@
       "unit": "platforms",
       "url": "https://github.com/ALE-Robotics/ale-robotics/tree/d9a2c1f69c9612cec4850089099aa5b0080accf1/tasks",
       "rows": [
-        ["arm", 27, 27],
-        ["ground", 8, 8],
-        ["hand", 6, 6],
-        ["humanoid", 5, 5],
-        ["quadruped", 6, 6],
-        ["soft", 4, 4],
-        ["space", 5, 5],
-        ["swarm", 2, 2],
-        ["uav", 6, 6],
-        ["underwater", 4, 4]
+        [
+          "arm",
+          27,
+          27
+        ],
+        [
+          "ground",
+          8,
+          8
+        ],
+        [
+          "hand",
+          6,
+          6
+        ],
+        [
+          "humanoid",
+          5,
+          5
+        ],
+        [
+          "quadruped",
+          6,
+          6
+        ],
+        [
+          "soft",
+          4,
+          4
+        ],
+        [
+          "space",
+          5,
+          5
+        ],
+        [
+          "swarm",
+          2,
+          2
+        ],
+        [
+          "uav",
+          6,
+          6
+        ],
+        [
+          "underwater",
+          4,
+          4
+        ]
       ],
       "splits": [
         51,
@@ -533,16 +2634,66 @@
       ],
       "directories": 73,
       "catalog": [
-        ["arm", 27, 27, 27],
-        ["ground", 8, 8, 8],
-        ["hand", 6, 6, 6],
-        ["humanoid", 5, 5, 5],
-        ["quadruped", 6, 6, 6],
-        ["soft", 4, 4, 4],
-        ["space", 5, 5, 5],
-        ["swarm", 2, 2, 2],
-        ["uav", 6, 6, 6],
-        ["underwater", 4, 4, 4]
+        [
+          "arm",
+          27,
+          27,
+          27
+        ],
+        [
+          "ground",
+          8,
+          8,
+          8
+        ],
+        [
+          "hand",
+          6,
+          6,
+          6
+        ],
+        [
+          "humanoid",
+          5,
+          5,
+          5
+        ],
+        [
+          "quadruped",
+          6,
+          6,
+          6
+        ],
+        [
+          "soft",
+          4,
+          4,
+          4
+        ],
+        [
+          "space",
+          5,
+          5,
+          5
+        ],
+        [
+          "swarm",
+          2,
+          2,
+          2
+        ],
+        [
+          "uav",
+          6,
+          6,
+          6
+        ],
+        [
+          "underwater",
+          4,
+          4,
+          4
+        ]
       ],
       "catalogDirs": 73,
       "parsed": 73
@@ -552,40 +2703,66 @@
       "unit": "suites",
       "url": "https://github.com/terminalworld/OpenRUA/tree/429a0ea029973a9ee91b92a76b669a70ee3ff42d",
       "rows": [
-        ["libero_10", 10, 10],
-        ["libero_goal", 10, 10],
-        ["libero_object", 10, 10],
-        ["libero_spatial", 10, 10]
+        [
+          "libero_10",
+          10,
+          16
+        ],
+        [
+          "libero_goal",
+          10,
+          16
+        ],
+        [
+          "libero_object",
+          10,
+          16
+        ],
+        [
+          "libero_spatial",
+          10,
+          16
+        ]
       ],
       "splits": [
-        24,
+        48,
         8,
         8
       ],
       "directories": 64,
       "catalog": [
-        ["libero_10", 10, 10, 10],
-        ["libero_goal", 10, 10, 10],
-        ["libero_object", 10, 10, 10],
-        ["libero_spatial", 10, 10, 10]
+        [
+          "libero_10",
+          10,
+          16,
+          16
+        ],
+        [
+          "libero_goal",
+          10,
+          16,
+          16
+        ],
+        [
+          "libero_object",
+          10,
+          16,
+          16
+        ],
+        [
+          "libero_spatial",
+          10,
+          16,
+          16
+        ]
       ],
       "catalogDirs": 64,
       "parsed": 64
     }
   },
   "configs": {
-    "benchmarks/efe": [
-      "configs/run/27b.yaml",
-      "configs/run/coevolve-probe.yaml",
-      "configs/run/coevolve.yaml",
-      "configs/run/coevolve_model.yaml",
-      "configs/run/easy.yaml",
-      "configs/run/neso/check/libero_spatial.yaml",
-      "configs/run/pear/check/libero.yaml",
-      "configs/run/pear/check/robodojo.yaml",
-      "configs/run/pear_perturb.yaml",
-      "configs/run/pear_unseen.yaml",
-      "configs/run/suites.yaml"
+    "benchmarks/efe_rl": [
+      "configs/run/sanity.yaml"
     ],
     "benchmarks/liberosim": [
       "configs/run/harness_eval_empty_s2_real2sim.yaml",
@@ -608,24 +2785,12 @@
       "configs/run/sim_build_s2_real2sim.yaml",
       "configs/run/sim_loop.yaml"
     ],
-    "benchmarks/qa": [
-      "configs/run/arith-image.yaml",
-      "configs/run/arith.yaml",
-      "configs/run/chain.yaml",
-      "configs/run/gsm8k-sft.yaml",
-      "configs/run/gsm8k.yaml",
-      "configs/run/ledger.yaml"
-    ],
-    "benchmarks/real_fr3_cube": [
-      "configs/run/camera_fit_codex.yaml",
-      "configs/run/policy_code_codex.yaml",
-      "configs/run/policy_t1_robust_multi_agent_codex.yaml",
-      "configs/run/policy_t1_robust_multi_baseline.yaml",
-      "configs/run/policy_t1_robust_single_agent_codex.yaml",
-      "configs/run/policy_t1_robust_single_baseline.yaml",
-      "configs/run/policy_video.yaml",
-      "configs/run/policy_video_probe.yaml",
-      "configs/run/sim_build_codex.yaml"
+    "recipes/fastrua": [
+      "stage1_collect.yaml",
+      "stage2_sft_skyrl.yaml",
+      "stage2_sft_torchtitan.yaml",
+      "stage3_rl_skyrl.yaml",
+      "stage3_rl_torchtitan.yaml"
     ],
     "recipes/experimental/ale_baselines": [
       "eval.yaml",
@@ -643,7 +2808,10 @@
     ],
     "recipes/experimental/efe_baselines": [
       "eval.yaml",
-      "neso.yaml",
+      "rl.yaml"
+    ],
+    "recipes/experimental/efe_rl_baselines": [
+      "eval.yaml",
       "rl.yaml"
     ],
     "recipes/experimental/embodiedbench_baselines": [
@@ -660,17 +2828,36 @@
       "configs/run/reward.yaml"
     ],
     "recipes/experimental/neso": [
-      "run.yaml"
+      "eval_efe.yaml",
+      "rl.yaml",
+      "sft.yaml"
     ],
     "recipes/experimental/openrua_baselines": [
       "eval.yaml",
       "rl.yaml"
     ],
-    "recipes/experimental/pear": [
-      "run.yaml"
+    "recipes/experimental/qa": [
+      "configs/run/arith-image.yaml",
+      "configs/run/arith.yaml",
+      "configs/run/chain.yaml",
+      "configs/run/ledger.yaml"
     ],
     "recipes/experimental/real2sim2real": [
-      "run.yaml"
+      "camera_fit.yaml",
+      "policy_agent.yaml",
+      "policy_code.yaml",
+      "sim_build.yaml"
+    ],
+    "recipes/experimental/real_fr3_cube": [
+      "configs/run/camera_fit_codex.yaml",
+      "configs/run/policy_code_codex.yaml",
+      "configs/run/policy_t1_robust_multi_agent_codex.yaml",
+      "configs/run/policy_t1_robust_multi_baseline.yaml",
+      "configs/run/policy_t1_robust_single_agent_codex.yaml",
+      "configs/run/policy_t1_robust_single_baseline.yaml",
+      "configs/run/policy_video.yaml",
+      "configs/run/policy_video_probe.yaml",
+      "configs/run/sim_build_codex.yaml"
     ],
     "recipes/experimental/robowild_baselines": [
       "eval.yaml",
@@ -679,140 +2866,2109 @@
   },
   "efeReference": {
     "paper": [
-      ["ABC Sim", 29, 29, 29, 2, 60],
-      ["AM-Bench", 9, 9, 8, 0, 17],
-      ["AutoBio", 9, 9, 9, 0, 18],
-      ["BEHAVIOR-1K", 100, 100, 100, 0, 200],
-      ["BiGym 2.0", 13, 13, 13, 13, 39],
-      ["DexHand", 30, 30, 30, 0, 60],
-      ["DexJoCo", 11, 11, 11, 0, 22],
-      ["DexToolBench", 21, 21, 21, 0, 42],
-      ["Embodied Olympics - Fun", 79, 79, 79, 21, 179],
-      ["Embodied Olympics - Match", 14, 14, 14, 13, 41],
-      ["Embodied Safety Exam", 72, 71, 0, 5, 76],
-      ["EmbodiedSWE", 24, 24, 24, 0, 48],
-      ["HumanoidBench", 10, 10, 10, 10, 30],
-      ["iSpatialGym", 12, 12, 12, 0, 24],
-      ["KinDER", 5, 5, 5, 0, 10],
-      ["LabUtopia", 9, 9, 9, 0, 18],
-      ["LIBERO-MAX", 64, 64, 64, 0, 128],
-      ["ManiGuard", 30, 30, 30, 0, 60],
-      ["MetaWorld+", 50, 50, 50, 0, 100],
-      ["MolmoSpaces", 8, 8, 8, 0, 16],
-      ["MuJoCo Playground", 13, 13, 13, 1, 27],
-      ["MyoSuite", 22, 22, 22, 1, 45],
-      ["Panda Dynamic Scenes", 25, 25, 25, 19, 69],
-      ["RoboARC", 106, 106, 106, 0, 212],
-      ["RoboCasa", 29, 29, 29, 0, 58],
-      ["RoboCasa-GR1", 24, 24, 24, 0, 48],
-      ["RoboCasa365", 50, 50, 50, 1, 101],
-      ["RoboDojo", 54, 54, 54, 0, 108],
-      ["roboEngineer", 30, 30, 0, 0, 30],
-      ["RoboLab", 53, 53, 53, 0, 106],
-      ["RoboPaint", 43, 43, 43, 0, 86],
-      ["RoboTwin 2.0", 47, 47, 47, 0, 94],
-      ["RoboWits", 15, 15, 15, 0, 30],
-      ["VLABench", 36, 36, 36, 0, 72],
-      ["YAMLab", 10, 10, 10, 0, 20]
+      [
+        "ABC Sim",
+        29,
+        29,
+        29,
+        2,
+        60
+      ],
+      [
+        "AM-Bench",
+        9,
+        9,
+        8,
+        0,
+        17
+      ],
+      [
+        "AutoBio",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "BEHAVIOR-1K",
+        100,
+        100,
+        100,
+        0,
+        200
+      ],
+      [
+        "BiGym 2.0",
+        13,
+        13,
+        13,
+        13,
+        39
+      ],
+      [
+        "DexHand",
+        30,
+        30,
+        30,
+        0,
+        60
+      ],
+      [
+        "DexJoCo",
+        11,
+        11,
+        11,
+        0,
+        22
+      ],
+      [
+        "DexToolBench",
+        21,
+        21,
+        21,
+        0,
+        42
+      ],
+      [
+        "Embodied Olympics - Fun",
+        79,
+        79,
+        79,
+        21,
+        179
+      ],
+      [
+        "Embodied Olympics - Match",
+        14,
+        14,
+        14,
+        13,
+        41
+      ],
+      [
+        "Embodied Safety Exam",
+        72,
+        71,
+        0,
+        5,
+        76
+      ],
+      [
+        "EmbodiedSWE",
+        24,
+        24,
+        24,
+        0,
+        48
+      ],
+      [
+        "HumanoidBench",
+        10,
+        10,
+        10,
+        10,
+        30
+      ],
+      [
+        "iSpatialGym",
+        12,
+        12,
+        12,
+        0,
+        24
+      ],
+      [
+        "KinDER",
+        5,
+        5,
+        5,
+        0,
+        10
+      ],
+      [
+        "LabUtopia",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "LIBERO-MAX",
+        64,
+        64,
+        64,
+        0,
+        128
+      ],
+      [
+        "ManiGuard",
+        30,
+        30,
+        30,
+        0,
+        60
+      ],
+      [
+        "MetaWorld+",
+        50,
+        50,
+        50,
+        0,
+        100
+      ],
+      [
+        "MolmoSpaces",
+        8,
+        8,
+        8,
+        0,
+        16
+      ],
+      [
+        "MuJoCo Playground",
+        13,
+        13,
+        13,
+        1,
+        27
+      ],
+      [
+        "MyoSuite",
+        22,
+        22,
+        22,
+        1,
+        45
+      ],
+      [
+        "Panda Dynamic Scenes",
+        25,
+        25,
+        25,
+        19,
+        69
+      ],
+      [
+        "RoboARC",
+        106,
+        106,
+        106,
+        0,
+        212
+      ],
+      [
+        "RoboCasa",
+        29,
+        29,
+        29,
+        0,
+        58
+      ],
+      [
+        "RoboCasa-GR1",
+        24,
+        24,
+        24,
+        0,
+        48
+      ],
+      [
+        "RoboCasa365",
+        50,
+        50,
+        50,
+        1,
+        101
+      ],
+      [
+        "RoboDojo",
+        54,
+        54,
+        54,
+        0,
+        108
+      ],
+      [
+        "roboEngineer",
+        30,
+        30,
+        0,
+        0,
+        30
+      ],
+      [
+        "RoboLab",
+        53,
+        53,
+        53,
+        0,
+        106
+      ],
+      [
+        "RoboPaint",
+        43,
+        43,
+        43,
+        0,
+        86
+      ],
+      [
+        "RoboTwin 2.0",
+        47,
+        47,
+        47,
+        0,
+        94
+      ],
+      [
+        "RoboWits",
+        15,
+        15,
+        15,
+        0,
+        30
+      ],
+      [
+        "VLABench",
+        36,
+        36,
+        36,
+        0,
+        72
+      ],
+      [
+        "YAMLab",
+        10,
+        10,
+        10,
+        0,
+        20
+      ]
     ],
     "core": [
-      ["AM-Bench", 2, 2, 2, 0, 4],
-      ["BEHAVIOR-1K", 71, 71, 71, 0, 142],
-      ["BiGym 2.0", 10, 10, 10, 10, 30],
-      ["DexHand", 23, 23, 23, 0, 46],
-      ["DexJoCo", 2, 2, 2, 0, 4],
-      ["DexToolBench", 20, 20, 20, 0, 40],
-      ["Embodied Olympics - Fun", 56, 56, 56, 11, 123],
-      ["Embodied Olympics - Match", 13, 13, 13, 12, 38],
-      ["Embodied Safety Exam", 50, 50, 0, 4, 54],
-      ["EmbodiedSWE", 12, 12, 12, 0, 24],
-      ["HumanoidBench", 8, 8, 8, 8, 24],
-      ["iSpatialGym", 8, 8, 8, 0, 16],
-      ["KinDER", 4, 4, 4, 0, 8],
-      ["LIBERO-MAX", 2, 2, 2, 0, 4],
-      ["ManiGuard", 7, 7, 7, 0, 14],
-      ["MetaWorld+", 2, 2, 2, 0, 4],
-      ["MolmoSpaces", 2, 2, 2, 0, 4],
-      ["MuJoCo Playground", 7, 7, 7, 1, 15],
-      ["MyoSuite", 13, 13, 13, 0, 26],
-      ["Panda Dynamic Scenes", 10, 10, 10, 8, 28],
-      ["RoboARC", 58, 58, 58, 0, 116],
-      ["RoboCasa", 2, 2, 2, 0, 4],
-      ["RoboCasa-GR1", 1, 1, 1, 0, 2],
-      ["RoboCasa365", 5, 5, 5, 0, 10],
-      ["RoboDojo", 37, 37, 37, 0, 74],
-      ["roboEngineer", 15, 15, 0, 0, 15],
-      ["RoboLab", 6, 6, 6, 0, 12],
-      ["RoboPaint", 22, 22, 22, 0, 44],
-      ["RoboTwin 2.0", 3, 3, 3, 0, 6],
-      ["RoboWits", 6, 6, 6, 0, 12],
-      ["VLABench", 2, 2, 2, 0, 4],
-      ["YAMLab", 2, 2, 2, 0, 4]
+      [
+        "AM-Bench",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "BEHAVIOR-1K",
+        71,
+        71,
+        71,
+        0,
+        142
+      ],
+      [
+        "BiGym 2.0",
+        10,
+        10,
+        10,
+        10,
+        30
+      ],
+      [
+        "DexHand",
+        23,
+        23,
+        23,
+        0,
+        46
+      ],
+      [
+        "DexJoCo",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "DexToolBench",
+        20,
+        20,
+        20,
+        0,
+        40
+      ],
+      [
+        "Embodied Olympics - Fun",
+        56,
+        56,
+        56,
+        11,
+        123
+      ],
+      [
+        "Embodied Olympics - Match",
+        13,
+        13,
+        13,
+        12,
+        38
+      ],
+      [
+        "Embodied Safety Exam",
+        50,
+        50,
+        0,
+        4,
+        54
+      ],
+      [
+        "EmbodiedSWE",
+        12,
+        12,
+        12,
+        0,
+        24
+      ],
+      [
+        "HumanoidBench",
+        8,
+        8,
+        8,
+        8,
+        24
+      ],
+      [
+        "iSpatialGym",
+        8,
+        8,
+        8,
+        0,
+        16
+      ],
+      [
+        "KinDER",
+        4,
+        4,
+        4,
+        0,
+        8
+      ],
+      [
+        "LIBERO-MAX",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "ManiGuard",
+        7,
+        7,
+        7,
+        0,
+        14
+      ],
+      [
+        "MetaWorld+",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "MolmoSpaces",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "MuJoCo Playground",
+        7,
+        7,
+        7,
+        1,
+        15
+      ],
+      [
+        "MyoSuite",
+        13,
+        13,
+        13,
+        0,
+        26
+      ],
+      [
+        "Panda Dynamic Scenes",
+        10,
+        10,
+        10,
+        8,
+        28
+      ],
+      [
+        "RoboARC",
+        58,
+        58,
+        58,
+        0,
+        116
+      ],
+      [
+        "RoboCasa",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "RoboCasa-GR1",
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        "RoboCasa365",
+        5,
+        5,
+        5,
+        0,
+        10
+      ],
+      [
+        "RoboDojo",
+        37,
+        37,
+        37,
+        0,
+        74
+      ],
+      [
+        "roboEngineer",
+        15,
+        15,
+        0,
+        0,
+        15
+      ],
+      [
+        "RoboLab",
+        6,
+        6,
+        6,
+        0,
+        12
+      ],
+      [
+        "RoboPaint",
+        22,
+        22,
+        22,
+        0,
+        44
+      ],
+      [
+        "RoboTwin 2.0",
+        3,
+        3,
+        3,
+        0,
+        6
+      ],
+      [
+        "RoboWits",
+        6,
+        6,
+        6,
+        0,
+        12
+      ],
+      [
+        "VLABench",
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        "YAMLab",
+        2,
+        2,
+        2,
+        0,
+        4
+      ]
     ],
     "github": [
-      ["ABC Sim", 29, 29, 29, 2, 60],
-      ["AM-Bench", 9, 9, 8, 0, 17],
-      ["AutoBio", 9, 9, 9, 0, 18],
-      ["BEHAVIOR-1K", 100, 100, 100, 0, 200],
-      ["BiGym 2.0", 13, 13, 13, 13, 39],
-      ["DexHand", 30, 30, 30, 0, 60],
-      ["DexJoCo", 11, 11, 11, 0, 22],
-      ["DexToolBench", 21, 21, 21, 0, 42],
-      ["Embodied Olympics - Fun", 79, 79, 79, 21, 179],
-      ["Embodied Olympics - Match", 14, 14, 14, 13, 41],
-      ["Embodied Safety Exam", 72, 71, 0, 5, 76],
-      ["EmbodiedSWE", 24, 24, 24, 0, 48],
-      ["HumanCLAW", 55, 55, 55, 0, 110],
-      ["HumanoidBench", 10, 10, 10, 10, 30],
-      ["iSpatialGym", 12, 12, 12, 0, 24],
-      ["KinDER", 5, 5, 5, 0, 10],
-      ["LabUtopia", 9, 9, 9, 0, 18],
-      ["LIBERO-MAX", 64, 64, 64, 0, 128],
-      ["ManiGuard", 30, 30, 30, 0, 60],
-      ["MetaWorld+", 50, 50, 50, 0, 100],
-      ["MolmoSpaces", 8, 8, 8, 0, 16],
-      ["MuJoCo Playground", 13, 13, 13, 1, 27],
-      ["MyoSuite", 22, 22, 22, 1, 45],
-      ["Panda Dynamic Scenes", 25, 25, 25, 19, 69],
-      ["RoboARC", 106, 106, 106, 0, 212],
-      ["RoboCasa", 29, 29, 29, 0, 58],
-      ["RoboCasa-GR1", 24, 24, 24, 0, 48],
-      ["RoboCasa365", 50, 50, 50, 1, 101],
-      ["RoboDojo", 54, 54, 54, 0, 108],
-      ["roboEngineer", 30, 30, 0, 0, 30],
-      ["RoboLab", 53, 53, 53, 0, 106],
-      ["RoboPaint", 43, 43, 43, 0, 86],
-      ["RoboTwin 2.0", 47, 47, 47, 0, 94],
-      ["RoboWits", 15, 15, 15, 0, 30],
-      ["VLABench", 36, 36, 36, 0, 72],
-      ["YAMLab", 10, 10, 10, 0, 20]
+      [
+        "ABC Sim",
+        29,
+        29,
+        29,
+        2,
+        60
+      ],
+      [
+        "AM-Bench",
+        9,
+        9,
+        8,
+        0,
+        17
+      ],
+      [
+        "AutoBio",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "BEHAVIOR-1K",
+        100,
+        100,
+        100,
+        0,
+        200
+      ],
+      [
+        "BiGym 2.0",
+        13,
+        13,
+        13,
+        13,
+        39
+      ],
+      [
+        "DexHand",
+        30,
+        30,
+        30,
+        0,
+        60
+      ],
+      [
+        "DexJoCo",
+        11,
+        11,
+        11,
+        0,
+        22
+      ],
+      [
+        "DexToolBench",
+        21,
+        21,
+        21,
+        0,
+        42
+      ],
+      [
+        "Embodied Olympics - Fun",
+        79,
+        79,
+        79,
+        21,
+        179
+      ],
+      [
+        "Embodied Olympics - Match",
+        14,
+        14,
+        14,
+        13,
+        41
+      ],
+      [
+        "Embodied Safety Exam",
+        72,
+        71,
+        0,
+        5,
+        76
+      ],
+      [
+        "EmbodiedSWE",
+        24,
+        24,
+        24,
+        0,
+        48
+      ],
+      [
+        "HumanCLAW",
+        55,
+        55,
+        55,
+        0,
+        110
+      ],
+      [
+        "HumanoidBench",
+        10,
+        10,
+        10,
+        10,
+        30
+      ],
+      [
+        "iSpatialGym",
+        12,
+        12,
+        12,
+        0,
+        24
+      ],
+      [
+        "KinDER",
+        5,
+        5,
+        5,
+        0,
+        10
+      ],
+      [
+        "LabUtopia",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "LIBERO-MAX",
+        64,
+        64,
+        64,
+        0,
+        128
+      ],
+      [
+        "ManiGuard",
+        30,
+        30,
+        30,
+        0,
+        60
+      ],
+      [
+        "MetaWorld+",
+        50,
+        50,
+        50,
+        0,
+        100
+      ],
+      [
+        "MolmoSpaces",
+        8,
+        8,
+        8,
+        0,
+        16
+      ],
+      [
+        "MuJoCo Playground",
+        13,
+        13,
+        13,
+        1,
+        27
+      ],
+      [
+        "MyoSuite",
+        22,
+        22,
+        22,
+        1,
+        45
+      ],
+      [
+        "Panda Dynamic Scenes",
+        25,
+        25,
+        25,
+        19,
+        69
+      ],
+      [
+        "RoboARC",
+        106,
+        106,
+        106,
+        0,
+        212
+      ],
+      [
+        "RoboCasa",
+        29,
+        29,
+        29,
+        0,
+        58
+      ],
+      [
+        "RoboCasa-GR1",
+        24,
+        24,
+        24,
+        0,
+        48
+      ],
+      [
+        "RoboCasa365",
+        50,
+        50,
+        50,
+        1,
+        101
+      ],
+      [
+        "RoboDojo",
+        54,
+        54,
+        54,
+        0,
+        108
+      ],
+      [
+        "roboEngineer",
+        30,
+        30,
+        0,
+        0,
+        30
+      ],
+      [
+        "RoboLab",
+        53,
+        53,
+        53,
+        0,
+        106
+      ],
+      [
+        "RoboPaint",
+        43,
+        43,
+        43,
+        0,
+        86
+      ],
+      [
+        "RoboTwin 2.0",
+        47,
+        47,
+        47,
+        0,
+        94
+      ],
+      [
+        "RoboWits",
+        15,
+        15,
+        15,
+        0,
+        30
+      ],
+      [
+        "VLABench",
+        36,
+        36,
+        36,
+        0,
+        72
+      ],
+      [
+        "YAMLab",
+        10,
+        10,
+        10,
+        0,
+        20
+      ]
     ],
     "simulators": [
-      ["ambench", 9, 9, 8, 0, 17],
-      ["autobio", 9, 9, 9, 0, 18],
-      ["behavior", 100, 100, 100, 0, 200],
-      ["bigym2", 13, 13, 13, 13, 39],
-      ["dexjoco", 11, 11, 11, 0, 22],
-      ["embodiedswe", 24, 24, 24, 0, 48],
-      ["humanclaw", 55, 55, 55, 0, 110],
-      ["humanoidbench", 10, 10, 10, 10, 30],
-      ["ispatialgym", 12, 12, 12, 0, 24],
-      ["kinder", 5, 5, 5, 0, 10],
-      ["labutopia", 9, 9, 9, 0, 18],
-      ["maniguard", 30, 30, 30, 0, 60],
-      ["maniskill", 68, 68, 68, 19, 155],
-      ["molmospaces", 8, 8, 8, 0, 16],
-      ["mujoco", 346, 345, 244, 42, 631],
-      ["myosuite", 22, 22, 22, 1, 45],
-      ["roboarc", 98, 98, 98, 0, 196],
-      ["robodojo", 54, 54, 54, 0, 108],
-      ["robolab", 53, 53, 53, 0, 106],
-      ["robosuite", 167, 167, 167, 1, 335],
-      ["robotwin", 47, 47, 47, 0, 94],
-      ["robowits", 15, 15, 15, 0, 30],
-      ["vlabench", 36, 36, 36, 0, 72],
-      ["yamlab", 10, 10, 10, 0, 20]
+      [
+        "ambench",
+        9,
+        9,
+        8,
+        0,
+        17
+      ],
+      [
+        "autobio",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "behavior",
+        100,
+        100,
+        100,
+        0,
+        200
+      ],
+      [
+        "bigym2",
+        13,
+        13,
+        13,
+        13,
+        39
+      ],
+      [
+        "dexjoco",
+        11,
+        11,
+        11,
+        0,
+        22
+      ],
+      [
+        "embodiedswe",
+        24,
+        24,
+        24,
+        0,
+        48
+      ],
+      [
+        "humanclaw",
+        55,
+        55,
+        55,
+        0,
+        110
+      ],
+      [
+        "humanoidbench",
+        10,
+        10,
+        10,
+        10,
+        30
+      ],
+      [
+        "ispatialgym",
+        12,
+        12,
+        12,
+        0,
+        24
+      ],
+      [
+        "kinder",
+        5,
+        5,
+        5,
+        0,
+        10
+      ],
+      [
+        "labutopia",
+        9,
+        9,
+        9,
+        0,
+        18
+      ],
+      [
+        "maniguard",
+        30,
+        30,
+        30,
+        0,
+        60
+      ],
+      [
+        "maniskill",
+        68,
+        68,
+        68,
+        19,
+        155
+      ],
+      [
+        "molmospaces",
+        8,
+        8,
+        8,
+        0,
+        16
+      ],
+      [
+        "mujoco",
+        346,
+        345,
+        244,
+        42,
+        631
+      ],
+      [
+        "myosuite",
+        22,
+        22,
+        22,
+        1,
+        45
+      ],
+      [
+        "roboarc",
+        98,
+        98,
+        98,
+        0,
+        196
+      ],
+      [
+        "robodojo",
+        54,
+        54,
+        54,
+        0,
+        108
+      ],
+      [
+        "robolab",
+        53,
+        53,
+        53,
+        0,
+        106
+      ],
+      [
+        "robosuite",
+        167,
+        167,
+        167,
+        1,
+        335
+      ],
+      [
+        "robotwin",
+        47,
+        47,
+        47,
+        0,
+        94
+      ],
+      [
+        "robowits",
+        15,
+        15,
+        15,
+        0,
+        30
+      ],
+      [
+        "vlabench",
+        36,
+        36,
+        36,
+        0,
+        72
+      ],
+      [
+        "yamlab",
+        10,
+        10,
+        10,
+        0,
+        20
+      ]
     ]
+  },
+  "universe": {
+    "name": "RoboUniverse-10K",
+    "url": "https://huggingface.co/datasets/Einsia/RoboUniverse-10K",
+    "base": "https://huggingface.co/datasets/Einsia/RoboUniverse-10K/blob/0775b4832b70997eb9b138072566cff5d13b254a/tasks/",
+    "heldout": 500,
+    "robots": {
+      "franka": "Franka",
+      "agilex": "AgileX"
+    },
+    "rows": [
+      [
+        "Franka",
+        19,
+        4132
+      ],
+      [
+        "AgileX",
+        0,
+        6675
+      ]
+    ]
+  },
+  "library": {
+    "universe": {
+      "name": "RoboUniverse-10K",
+      "unit": "robots",
+      "rows": [
+        [
+          "AgileX",
+          6675
+        ],
+        [
+          "Franka",
+          4132
+        ]
+      ]
+    },
+    "efe": {
+      "name": "Embodied First Exam",
+      "unit": "suites",
+      "rows": [
+        [
+          "ABC Sim",
+          29
+        ],
+        [
+          "AM-Bench",
+          9
+        ],
+        [
+          "AutoBio",
+          9
+        ],
+        [
+          "BEHAVIOR-1K",
+          100
+        ],
+        [
+          "BiGym 2.0",
+          13
+        ],
+        [
+          "DexHand",
+          30
+        ],
+        [
+          "DexJoCo",
+          11
+        ],
+        [
+          "DexToolBench",
+          21
+        ],
+        [
+          "Embodied Olympics - Fun",
+          79
+        ],
+        [
+          "Embodied Olympics - Match",
+          14
+        ],
+        [
+          "Embodied Safety Exam",
+          72
+        ],
+        [
+          "EmbodiedSWE",
+          24
+        ],
+        [
+          "HumanCLAW",
+          55
+        ],
+        [
+          "HumanoidBench",
+          10
+        ],
+        [
+          "iSpatialGym",
+          12
+        ],
+        [
+          "KinDER",
+          5
+        ],
+        [
+          "LabUtopia",
+          9
+        ],
+        [
+          "LIBERO-MAX",
+          64
+        ],
+        [
+          "ManiGuard",
+          30
+        ],
+        [
+          "MetaWorld+",
+          50
+        ],
+        [
+          "MolmoSpaces",
+          8
+        ],
+        [
+          "MuJoCo Playground",
+          13
+        ],
+        [
+          "MyoSuite",
+          22
+        ],
+        [
+          "Panda Dynamic Scenes",
+          25
+        ],
+        [
+          "RoboARC",
+          106
+        ],
+        [
+          "RoboCasa",
+          29
+        ],
+        [
+          "RoboCasa-GR1",
+          24
+        ],
+        [
+          "RoboCasa365",
+          50
+        ],
+        [
+          "RoboDojo",
+          54
+        ],
+        [
+          "roboEngineer",
+          30
+        ],
+        [
+          "RoboLab",
+          53
+        ],
+        [
+          "RoboPaint",
+          43
+        ],
+        [
+          "RoboTwin 2.0",
+          47
+        ],
+        [
+          "RoboWits",
+          15
+        ],
+        [
+          "VLABench",
+          36
+        ],
+        [
+          "YAMLab",
+          10
+        ]
+      ]
+    },
+    "robowild": {
+      "name": "RoboWild",
+      "unit": "scenes",
+      "rows": [
+        [
+          "scene01",
+          12
+        ],
+        [
+          "scene02",
+          18
+        ],
+        [
+          "scene03",
+          11
+        ],
+        [
+          "scene04",
+          16
+        ],
+        [
+          "scene05",
+          13
+        ],
+        [
+          "scene06",
+          13
+        ],
+        [
+          "scene07",
+          4
+        ],
+        [
+          "scene08",
+          6
+        ],
+        [
+          "scene09",
+          17
+        ],
+        [
+          "scene10",
+          10
+        ],
+        [
+          "scene11",
+          4
+        ],
+        [
+          "scene12",
+          9
+        ],
+        [
+          "scene13",
+          6
+        ],
+        [
+          "scene14",
+          4
+        ],
+        [
+          "scene15",
+          3
+        ],
+        [
+          "scene16",
+          6
+        ],
+        [
+          "scene17",
+          2
+        ],
+        [
+          "scene18",
+          9
+        ],
+        [
+          "scene19",
+          6
+        ],
+        [
+          "scene20",
+          7
+        ],
+        [
+          "scene21",
+          12
+        ],
+        [
+          "scene22",
+          17
+        ],
+        [
+          "scene23",
+          15
+        ],
+        [
+          "scene24",
+          3
+        ],
+        [
+          "scene25",
+          7
+        ],
+        [
+          "scene26",
+          15
+        ],
+        [
+          "scene27",
+          13
+        ],
+        [
+          "scene28",
+          7
+        ],
+        [
+          "scene29",
+          12
+        ],
+        [
+          "scene30",
+          15
+        ],
+        [
+          "scene31",
+          9
+        ],
+        [
+          "scene32",
+          6
+        ],
+        [
+          "scene33",
+          6
+        ],
+        [
+          "scene34",
+          7
+        ],
+        [
+          "scene35",
+          7
+        ],
+        [
+          "scene36",
+          6
+        ],
+        [
+          "scene37",
+          5
+        ],
+        [
+          "scene38",
+          3
+        ]
+      ]
+    },
+    "embodiedbench": {
+      "name": "EmbodiedBench · Navigation",
+      "unit": "scenes",
+      "rows": [
+        [
+          "FloorPlan11",
+          5
+        ],
+        [
+          "FloorPlan12",
+          5
+        ],
+        [
+          "FloorPlan13",
+          5
+        ],
+        [
+          "FloorPlan14",
+          5
+        ],
+        [
+          "FloorPlan15",
+          5
+        ],
+        [
+          "FloorPlan16",
+          5
+        ],
+        [
+          "FloorPlan17",
+          5
+        ],
+        [
+          "FloorPlan18",
+          5
+        ],
+        [
+          "FloorPlan19",
+          5
+        ],
+        [
+          "FloorPlan20",
+          5
+        ],
+        [
+          "FloorPlan21",
+          5
+        ],
+        [
+          "FloorPlan211",
+          5
+        ],
+        [
+          "FloorPlan212",
+          5
+        ],
+        [
+          "FloorPlan213",
+          5
+        ],
+        [
+          "FloorPlan214",
+          5
+        ],
+        [
+          "FloorPlan215",
+          5
+        ],
+        [
+          "FloorPlan216",
+          5
+        ],
+        [
+          "FloorPlan217",
+          5
+        ],
+        [
+          "FloorPlan218",
+          5
+        ],
+        [
+          "FloorPlan219",
+          5
+        ],
+        [
+          "FloorPlan22",
+          5
+        ],
+        [
+          "FloorPlan220",
+          5
+        ],
+        [
+          "FloorPlan221",
+          5
+        ],
+        [
+          "FloorPlan222",
+          5
+        ],
+        [
+          "FloorPlan223",
+          5
+        ],
+        [
+          "FloorPlan224",
+          5
+        ],
+        [
+          "FloorPlan225",
+          5
+        ],
+        [
+          "FloorPlan226",
+          5
+        ],
+        [
+          "FloorPlan227",
+          5
+        ],
+        [
+          "FloorPlan228",
+          5
+        ],
+        [
+          "FloorPlan229",
+          5
+        ],
+        [
+          "FloorPlan23",
+          5
+        ],
+        [
+          "FloorPlan230",
+          5
+        ],
+        [
+          "FloorPlan24",
+          5
+        ],
+        [
+          "FloorPlan25",
+          5
+        ],
+        [
+          "FloorPlan26",
+          5
+        ],
+        [
+          "FloorPlan27",
+          5
+        ],
+        [
+          "FloorPlan28",
+          5
+        ],
+        [
+          "FloorPlan29",
+          5
+        ],
+        [
+          "FloorPlan30",
+          5
+        ],
+        [
+          "FloorPlan311",
+          5
+        ],
+        [
+          "FloorPlan312",
+          5
+        ],
+        [
+          "FloorPlan313",
+          5
+        ],
+        [
+          "FloorPlan314",
+          5
+        ],
+        [
+          "FloorPlan315",
+          5
+        ],
+        [
+          "FloorPlan316",
+          5
+        ],
+        [
+          "FloorPlan317",
+          5
+        ],
+        [
+          "FloorPlan318",
+          5
+        ],
+        [
+          "FloorPlan319",
+          5
+        ],
+        [
+          "FloorPlan320",
+          5
+        ],
+        [
+          "FloorPlan321",
+          5
+        ],
+        [
+          "FloorPlan322",
+          5
+        ],
+        [
+          "FloorPlan323",
+          5
+        ],
+        [
+          "FloorPlan324",
+          5
+        ],
+        [
+          "FloorPlan325",
+          5
+        ],
+        [
+          "FloorPlan326",
+          5
+        ],
+        [
+          "FloorPlan327",
+          5
+        ],
+        [
+          "FloorPlan328",
+          5
+        ],
+        [
+          "FloorPlan329",
+          5
+        ],
+        [
+          "FloorPlan330",
+          5
+        ]
+      ]
+    },
+    "efe_rl-extra": {
+      "name": "EFE-RL additions",
+      "unit": "suites",
+      "rows": [
+        [
+          "MetaWorld+",
+          2
+        ],
+        [
+          "MolmoSpaces",
+          88
+        ],
+        [
+          "RoboCasa365",
+          51
+        ],
+        [
+          "RoboDojo",
+          8
+        ]
+      ]
+    },
+    "embodiverse": {
+      "name": "EmbodiVerse L1",
+      "unit": "embodiments",
+      "rows": [
+        [
+          "E001 · Franka Panda",
+          1
+        ],
+        [
+          "E002 · Franka Panda Cobot Pump",
+          1
+        ],
+        [
+          "E004 · UR5e Shadow Hand",
+          1
+        ],
+        [
+          "E005 · X Arm7 Aero Hand",
+          1
+        ],
+        [
+          "E006 · KUKA Iiwa7 LEAP Hand",
+          1
+        ],
+        [
+          "E007 · Franka Panda Allegro V5",
+          1
+        ],
+        [
+          "E008 · Sphinx Hand",
+          1
+        ],
+        [
+          "E010 · X Arm7 HASHI",
+          1
+        ],
+        [
+          "E012 · Franka Panda Spi Robs",
+          1
+        ],
+        [
+          "E013 · Rainbow RBY1 A",
+          1
+        ],
+        [
+          "E014 · ARXA Cone",
+          1
+        ],
+        [
+          "E015 · Dual Arm Mobile Manipulator",
+          1
+        ],
+        [
+          "E016 · Hello Robot Stretch4",
+          1
+        ],
+        [
+          "E017 · Unitree B1 Z1",
+          1
+        ],
+        [
+          "E018 · Spot Arm",
+          1
+        ],
+        [
+          "E019 · Microduck",
+          1
+        ],
+        [
+          "E020 · Phantom X Hexapod",
+          1
+        ],
+        [
+          "E021 · Unitree G1 Dex3",
+          1
+        ],
+        [
+          "E022 · Unitree H2 Inspire",
+          1
+        ],
+        [
+          "E024 · Drill Pipe Handling System",
+          1
+        ],
+        [
+          "E025 · ABBIRB6700",
+          1
+        ],
+        [
+          "E026 · Juki AMS221 F",
+          1
+        ],
+        [
+          "E029 · Haas DT1",
+          1
+        ],
+        [
+          "E030 · Schmidt Servo Press616",
+          1
+        ],
+        [
+          "E031 · Counterbalance Forklift",
+          1
+        ],
+        [
+          "E032 · Kr AZ64431",
+          1
+        ],
+        [
+          "E033 · Vanderlande Bagload",
+          1
+        ],
+        [
+          "E034 · Towbarless Aircraft Tractor",
+          1
+        ],
+        [
+          "E035 · Toyota RRE160 H",
+          1
+        ],
+        [
+          "E036 · Toyota Turret Forklift",
+          1
+        ],
+        [
+          "E037 · Combilift C4000 E",
+          1
+        ],
+        [
+          "E038 · Manitou Telehandler",
+          1
+        ],
+        [
+          "E039 · Automated Parking System",
+          1
+        ],
+        [
+          "E040 · Mecalux SCX",
+          1
+        ],
+        [
+          "E041 · Branching Conveyor System",
+          1
+        ],
+        [
+          "E043 · Ship To Shore Crane",
+          1
+        ],
+        [
+          "E044 · Overhead Bridge Crane",
+          1
+        ],
+        [
+          "E045 · Harbor Slewing Crane",
+          1
+        ],
+        [
+          "E046 · Gantry Crane",
+          1
+        ],
+        [
+          "E047 · Tower Crane",
+          1
+        ],
+        [
+          "E048 · Truck Mounted Crane",
+          1
+        ],
+        [
+          "E049 · VMTCET200",
+          1
+        ],
+        [
+          "E050 · Wheeled Demolition Robot",
+          1
+        ],
+        [
+          "E051 · Wheeled Breaker Carrier",
+          1
+        ],
+        [
+          "E053 · Single Drum Road Roller",
+          1
+        ],
+        [
+          "E054 · Dump Truck",
+          1
+        ],
+        [
+          "E058 · Vogele Super1800 Dash5 X",
+          1
+        ],
+        [
+          "E059 · Falcon100",
+          1
+        ],
+        [
+          "E060 · Built Robotics RPD35",
+          1
+        ],
+        [
+          "E061 · Built Robotics RPS25",
+          1
+        ],
+        [
+          "E062 · FBR Hadrian X",
+          1
+        ],
+        [
+          "E063 · Hilti Jaibot",
+          1
+        ],
+        [
+          "E064 · AES Maximo",
+          1
+        ],
+        [
+          "E065 · Okibo EG6",
+          1
+        ],
+        [
+          "E066 · Smartlift SL608 HLE",
+          1
+        ],
+        [
+          "E067 · Sandvik DS412i",
+          1
+        ],
+        [
+          "E069 · Westinghouse Pegasys",
+          1
+        ],
+        [
+          "E074 · Heil Sentien ASL",
+          1
+        ],
+        [
+          "E075 · Winch Snow Groomer",
+          1
+        ],
+        [
+          "E076 · X Human Lingkong K3",
+          1
+        ],
+        [
+          "E078 · Forestry Forwarder",
+          1
+        ],
+        [
+          "E079 · Ponsse Scorpion King H7",
+          1
+        ],
+        [
+          "E080 · Woody1 Tree Climbing Pruner",
+          1
+        ],
+        [
+          "E083 · Ripe Robotics Eve Mk5",
+          1
+        ],
+        [
+          "E084 · DFKI Shivaa",
+          1
+        ],
+        [
+          "E086 · Mammotion Yuka Sweeper",
+          1
+        ],
+        [
+          "E087 · DVRK Dual PSM",
+          1
+        ],
+        [
+          "E089 · Aescape Massage System",
+          1
+        ],
+        [
+          "E090 · Toyota HSRB",
+          1
+        ],
+        [
+          "E091 · ADA Wheelchair",
+          1
+        ],
+        [
+          "E093 · Nordic Dino WB Electric",
+          1
+        ],
+        [
+          "E094 · Saros Z70 Inspired",
+          1
+        ],
+        [
+          "E096 · Karcher CW3",
+          1
+        ],
+        [
+          "E097 · Magirus M32 L",
+          1
+        ],
+        [
+          "E098 · Rosenbauer Panther6x6 Stinger54",
+          1
+        ],
+        [
+          "E099 · Shark Colossus",
+          1
+        ],
+        [
+          "E102 · Teodor EVO",
+          1
+        ],
+        [
+          "E103 · Canadarm2 Dextre",
+          1
+        ],
+        [
+          "E106 · Astrobee Three Finger",
+          1
+        ],
+        [
+          "E107 · Lunar Excavator",
+          1
+        ],
+        [
+          "E112 · NASAARMADAS",
+          1
+        ],
+        [
+          "E113 · Apollo Lunar Module",
+          1
+        ],
+        [
+          "E120 · Seaeye Falcon HLK43000",
+          1
+        ],
+        [
+          "E121 · Clearbot Class3",
+          1
+        ],
+        [
+          "E123 · Erickson S64 E Air Crane",
+          1
+        ],
+        [
+          "E124 · M600 Spi Robs",
+          1
+        ],
+        [
+          "E125 · M600 Sling",
+          1
+        ],
+        [
+          "E127 · UMI On Air",
+          1
+        ],
+        [
+          "E128 · FA Hexa Viper X300 Vacuum",
+          1
+        ],
+        [
+          "E129 · M4 Morphobot",
+          1
+        ],
+        [
+          "E131 · CMUHEBI Snake",
+          1
+        ],
+        [
+          "E132 · Olympus Jumping Robot",
+          1
+        ],
+        [
+          "E133 · Tesla Roadster Thruster Concept",
+          1
+        ],
+        [
+          "E134 · Doc Ock",
+          1
+        ],
+        [
+          "E135 · Array Bot",
+          1
+        ],
+        [
+          "E136 · Handroid",
+          1
+        ],
+        [
+          "E137 · Detachable Crawling Hand",
+          1
+        ],
+        [
+          "E138 · Modular Foldable Surface",
+          1
+        ]
+      ]
+    },
+    "ale": {
+      "name": "ALE Robotics",
+      "unit": "platforms",
+      "rows": [
+        [
+          "arm",
+          27
+        ],
+        [
+          "ground",
+          8
+        ],
+        [
+          "hand",
+          6
+        ],
+        [
+          "humanoid",
+          5
+        ],
+        [
+          "quadruped",
+          6
+        ],
+        [
+          "soft",
+          4
+        ],
+        [
+          "space",
+          5
+        ],
+        [
+          "swarm",
+          2
+        ],
+        [
+          "uav",
+          6
+        ],
+        [
+          "underwater",
+          4
+        ]
+      ]
+    },
+    "openrua": {
+      "name": "OpenRUA · LIBERO",
+      "unit": "suites",
+      "rows": [
+        [
+          "libero_10",
+          16
+        ],
+        [
+          "libero_goal",
+          16
+        ],
+        [
+          "libero_object",
+          16
+        ],
+        [
+          "libero_spatial",
+          16
+        ]
+      ]
+    }
   },
   "native": {
     "vla": 57,
@@ -830,5 +4986,6 @@
       "kitchen_drawer": 14,
       "spatial_tabletop": 3
     }
-  }
+  },
+  "configRevision": "98e190a908db0a14286e0820e62c2c2071e59f6c"
 }

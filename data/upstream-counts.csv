@@ -1,0 +1,39 @@
+catalog,environment,included,upstream
+Embodied First Exam,ABC Sim,0,29
+Embodied First Exam,AM-Bench,0,9
+Embodied First Exam,AutoBio,0,9
+Embodied First Exam,BEHAVIOR-1K,0,100
+Embodied First Exam,BiGym 2.0,0,13
+Embodied First Exam,DexHand,0,30
+Embodied First Exam,DexJoCo,0,11
+Embodied First Exam,DexToolBench,0,21
+Embodied First Exam,Embodied Olympics - Fun,0,79
+Embodied First Exam,Embodied Olympics - Match,0,14
+Embodied First Exam,Embodied Safety Exam,0,72
+Embodied First Exam,EmbodiedSWE,0,24
+Embodied First Exam,HumanCLAW,0,55
+Embodied First Exam,HumanoidBench,0,10
+Embodied First Exam,iSpatialGym,0,12
+Embodied First Exam,KinDER,0,5
+Embodied First Exam,LabUtopia,0,9
+Embodied First Exam,LIBERO-MAX,57,64
+Embodied First Exam,ManiGuard,0,30
+Embodied First Exam,MetaWorld+,0,50
+Embodied First Exam,MolmoSpaces,0,8
+Embodied First Exam,MuJoCo Playground,0,13
+Embodied First Exam,MyoSuite,0,22
+Embodied First Exam,Panda Dynamic Scenes,0,25
+Embodied First Exam,RoboARC,0,106
+Embodied First Exam,RoboCasa,27,29
+Embodied First Exam,RoboCasa-GR1,0,24
+Embodied First Exam,RoboCasa365,0,50
+Embodied First Exam,RoboDojo,0,54
+Embodied First Exam,roboEngineer,0,30
+Embodied First Exam,RoboLab,0,53
+Embodied First Exam,RoboPaint,0,43
+Embodied First Exam,RoboTwin 2.0,0,47
+Embodied First Exam,RoboWits,0,15
+Embodied First Exam,VLABench,0,36
+Embodied First Exam,YAMLab,0,10
+RoboUniverse-10K,Franka,19,4132
+RoboUniverse-10K,AgileX,0,6675

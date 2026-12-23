@@ -1,11 +1,12 @@
-import {logo,dataLogo,modelLogo} from './logos.js?v=45';
-import './shared.js?v=33';
-import { $, $$, icon, loadEnvironments, drawing, methodMark, experienceTitle, preview } from './components.js?v=46';
-import { makeLibrary, methods, goals, isEval, examples, example } from './recipes.js?v=42';
-import { tracks,recipes,labels } from './blocks.js?v=46';
-import { readBuild,recipeQuery } from './state.js?v=46';
-import { compile } from './compiler.js?v=45';
-import { downloadLink, install, inspect, sourceUrl, plan } from './run.js?v=45';
+import {projects,projectFor,recipeExamples} from './examples.js?v=55';
+import {logo,dataLogo,modelLogo} from './logos.js?v=55';
+import './shared.js?v=55';
+import { $, $$, icon, loadEnvironments, drawing, methodMark, experienceTitle, preview } from './components.js?v=55';
+import { makeLibrary, methods, goals, isEval } from './recipes.js?v=55';
+import { tracks,recipes,labels } from './blocks.js?v=55';
+import { readBuild,recipeQuery } from './state.js?v=55';
+import { compile } from './compiler.js?v=55';
+import { downloadLink, install, inspect, sourceUrl, plan } from './run.js?v=55';
 
 const library=makeLibrary(await loadEnvironments());
 const state=readBuild(library);
@@ -117,11 +118,11 @@ function recipeRun() {
   const p=plan(state);
   const pane=block(rail,'div','guide-tile');
   const b=state.blocks;
-  block(pane,'h2','',b?tracks[b.track].name:goals[state.goal]);
+  block(pane,'h2','',projects[projectFor(state)] || (b?tracks[b.track].name:goals[state.goal]));
   const recipe=block(pane,'div','mini-stack');
   const experience=b?.data==='episodes'?(state.tasks.length>1?state.tasks.length+' EFE tasks':
     state.tasks[0].suite+' · '+state.tasks[0].name):experienceTitle(state);
-  const model=b?[...new Set(tracks[b.track].fields.map(k=>labels[b[k]]))].join(' · '):state.model;
+  const model=b?[...new Set(tracks[b.track].fields.map(k=>k==='model'?state.model:labels[b[k]]))].join(' · '):state.model;
   const method=b?recipes[b.recipe].name:methods[state.method].name;
   const stack=[[experience,dataLogo(b?.data)||preview(state.tasks[0])],
     [method,methodMark(b?.recipe||state.method)],[model,modelLogo(b?.model)||logo(b?.base)||icon('chip')]];
@@ -140,7 +141,7 @@ function recipeRun() {
     block(el,'span','',r);
   }
   for (const f of result.files) link(needs,f.file.split('/').pop()+' ↗',sourceUrl(f.file,p.revision));
-  if (state.method==='titan' || b?.backend==='titan') link(needs,'TorchTitan setup ↗',
+  if (b?.backend==='titan') link(needs,'TorchTitan setup ↗',
     sourceUrl(p.revision?'ruainfra/improver/trainer/torchtitan/README.md':'ruainfra/improver/torchtitan/README.md',p.revision));
   if (p.needs.includes('SkyRL')) link(needs,'SkyRL setup ↗',sourceUrl(p.quickstart?'ruainfra/trainer/skyrl/README.md':p.revision?'ruainfra/improver/trainer/skyrl/README.md':'ruainfra/improver/skyrl/README.md',p.revision));
   if (!p.project && state.tasks[0].kind==='harbor') {
@@ -220,8 +221,12 @@ function reference() {
     ['loop · gate','Set maximum rounds, the acceptance rule and optional publication to HEAD.']
   ]) block(extra(config,name),'p','',desc);
   const recipes=step('Recipe examples');
-  const cards=block(recipes,'div','example-links');
-  for(const key of Object.keys(examples)) link(cards,examples[key][0]+' →','builder.html?'+recipeQuery(example(library,key)));
+  const samples=recipeExamples(library);
+  for (const [id,title] of [...Object.entries(projects),[undefined,'More examples']]) {
+    const cards=block(extra(recipes,title),'div','example-links');
+    for (const sample of samples.filter(row=>row.project===id))
+      link(cards,sample.name+' →','builder.html?'+recipeQuery(sample.state));
+  }
   const tasks=step('Tasks and data');
   const links=block(tasks,'div','example-links');
   link(links,'Explore tasks →','coverage.html#tasks');

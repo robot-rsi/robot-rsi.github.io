@@ -1,0 +1,98 @@
+<div class="sec-head">
+  <div class="sec-title"><h2>The RoboRSI framework</h2></div>
+  <div class="arch-actions">
+    <div class="arch-switch" role="radiogroup" aria-label="Diagram detail">
+      <input class="sr" type="radio" name="diagram" id="arch-overview" aria-controls="architecture" checked>
+      <label for="arch-overview">Overview</label>
+      <input class="sr" type="radio" name="diagram" id="arch-full" aria-controls="architecture">
+      <label for="arch-full">Full diagram</label>
+    </div>
+    <a class="doc-link" href="framework.html#workflow" id="view-framework">Workflows <svg class="line" aria-hidden="true"><use href="#out"/></svg></a>
+  </div>
+</div>
+<figure id="architecture" class="architecture" aria-label="RoboRSI training architecture">
+  <div class="arch-runtime">
+    <ol class="arch-loop" role="list">
+      <li>
+        <h3>Agent</h3>
+        <p class="arch-brief">Model + harness</p>
+        <dl>
+          <div><dt>Model</dt><dd>Qwen</dd><dd>Muse</dd></div>
+          <div><dt>Harness</dt><dd>Codex</dd><dd>Claude Code</dd><dd>Terminus 2</dd><dd>Chat</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Experience</h3>
+        <p class="arch-brief">Rollouts &amp; demos</p>
+        <dl>
+          <div><dt>Rollouts</dt><dd>Observations</dd><dd>Actions</dd></div>
+          <div><dt>Offline</dt><dd>Demonstrations</dd></div>
+        </dl>
+      </li>
+      <li>
+        <h3>Evaluator</h3>
+        <p class="arch-brief">Simulator or world model</p>
+        <dl>
+          <div><dt>Simulator</dt><dd>EFE</dd><dd>LIBERO</dd></div>
+          <div><dt>World model</dt><dd>PAN 2 (6D-PI)</dd></div>
+        </dl>
+      </li>
+    </ol>
+    <div class="arch-signals">
+      <span class="arch-return"><b><span class="arch-detail">Model, harness &amp; policy updates</span><span class="arch-brief">Updates</span></b></span>
+      <span class="arch-data"><b>Trajectories</b></span>
+      <span class="arch-reward"><b>Reward<span class="arch-detail"> &amp; feedback</span></b></span>
+    </div>
+  </div>
+  <div class="arch-improver">
+    <h3>Improver</h3>
+    <dl>
+      <div>
+        <dt>Model RSI (SFT)</dt>
+        <dd>Full SFT</dd><dd>LoRA</dd><dd>SFT + VQA</dd>
+      </div>
+      <div>
+        <dt>Model RSI (RL)</dt>
+        <dd>GRPO</dd><dd>RLOO</dd><dd>CISPO</dd>
+      </div>
+      <div>
+        <dt>Harness RSI</dt>
+        <dd>GEPA</dd><dd>ASPIRE</dd><dd>MetaHarness</dd>
+      </div>
+      <div>
+        <dt>Artifact RSI</dt>
+        <dd>ENPIRE</dd><dd>Real2Sim2Real</dd>
+      </div>
+    </dl>
+    <div class="arch-backends" title="Full SFT supports SkyRL and TorchTitan. GRPO also supports the SkyRL Tinker API.">
+      <span>Model training backends</span>
+      <span>SkyRL</span><span>TorchTitan</span><span>SkyRL with Tinker API</span>
+    </div>
+  </div>
+  <div class="arch-bridge" aria-hidden="true">
+    <span><b>Experience data</b></span>
+    <span><b>Simulator<span class="arch-detail"> &amp; data</span> updates</b></span>
+  </div>
+  <div class="arch-index">
+    <h3>Open RUA Index</h3>
+    <dl>
+      <div>
+        <dt>Environments</dt>
+        <dd>EFE</dd><dd>LIBERO</dd><dd>RoboWild</dd>
+      </div>
+      <div>
+        <dt>Datasets</dt>
+        <dd>ShareRUA</dd><dd>RoboUniverse-10K</dd>
+      </div>
+      <div>
+        <dt>Real robots</dt>
+        <dd>Franka FR3</dd><dd>RGB-D</dd>
+      </div>
+      <div>
+        <dt>Models</dt>
+        <dd>StarVLA</dd><dd>OpenVLA</dd><dd>GR00T</dd>
+      </div>
+    </dl>
+  </div>
+  <figcaption class="sr">A model and harness produce rollout trajectories. The evaluator assigns scores, rewards and feedback. The improver uses trajectories and feedback to update the agent’s model, harness or policy for the next rollout. The Open RUA Index connects environments, datasets and models through a unified environment API. The improver can also update simulators and data. Each training recipe uses a compatible backend.</figcaption>
+</figure>

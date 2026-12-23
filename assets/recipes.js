@@ -1,4 +1,4 @@
-import {runs} from './catalog.js?v=33';
+import {runs} from './catalog.js?v=55';
 
 // Tasks describe their data. Methods match that data independently of the example picker.
 export const goals = {
@@ -6,8 +6,8 @@ export const goals = {
   harness: 'Improve harness', sim: 'Build a simulator', eval: 'Evaluate', code: 'Optimize code',
 };
 export const sources = {
-  sim:'Simulators', agent:'Agent tasks', sft:'Demos', real:'Real world',
-  tables:'Task tables', qa:'Reasoning', programs:'Programs', own:'My data',
+  sim:'Simulators', agent:'Agent tasks', real:'Real world',
+  tables:'Task tables', qa:'Reasoning', programs:'Programs',
 };
 const rl = ['env','harbor','qa'];
 const method = (goal, name, kinds, description, art='loop') => ({goal,name,kinds,description,art});
@@ -16,25 +16,23 @@ export const methods = {
   rloo: method('model','RLOO',rl,'Compare each attempt with the others.','others'),
   cispo: method('model','CISPO',rl,'Clip importance weights for each update.','clip'),
   coevolve: method('model','GEPA + GRPO',['env'],'Improve instructions first, then train the model.'),
-  sft: method('model','SkyRL SFT',['demos'],'Learn from example answers.','episodes'),
-  titan: method('model','TorchTitan SFT',['demos'],'Train Muse Glimmer 1.5 on eight GPUs.','network'),
-  enpire: method('policy','ENPIRE',['episodes'],'Learn a reward from labeled episodes, then improve act.py.','episodes'),
-  camera: method('policy','ENPIRE · Vision',['episodes'],'Learn the reward from camera frames.','verify'),
+  enpire: method('policy','Reward → policy',['episodes'],'Learn a reward from labeled episodes, then improve act.py.','episodes'),
+  camera: method('policy','Visual reward → policy',['episodes'],'Learn the reward from camera frames.','verify'),
   policy: method('policy','Code as policy',['regrasp'],'Improve act.py using the FR3 regrasp score.'),
-  reward: method('reward','ENPIRE',['episodes'],'Fit reward.py to success and failure labels.','verify'),
-  aspire: method('harness','ASPIRE',['skills'],'Grow a skill library and test it on held-out tasks.','store'),
-  validation: method('harness','ASPIRE · Validation',['skills'],'Use training and validation tasks only.','verify'),
+  reward: method('reward','Reward learning',['episodes'],'Fit reward.py to success and failure labels.','verify'),
+  aspire: method('harness','Skill learning',['skills'],'Grow a skill library and test it on held-out tasks.','store'),
+  validation: method('harness','Skill validation',['skills'],'Use training and validation tasks only.','verify'),
   gepa: method('harness','GEPA',['harbor'],'Rewrite instructions from past attempts.','groups'),
   meta: method('harness','Meta-Harness',['harbor'],'Revise instructions and tools using the full history.','network'),
   robust: method('harness','Agent as policy',['boxes'],'Improve the Codex harness for randomized scenes.'),
-  build: method('sim','Real2Sim2Real',['scene'],'Fit a MuJoCo scene to FR3 video and depth.'),
+  build: method('sim','Scene fitting',['scene'],'Fit a MuJoCo scene to FR3 video and depth.'),
   fit: method('sim','Camera fitting',['orbit'],'Fit the camera path to orbit frames.'),
   offline: method('sim','Video only',['kitchen'],'Reconstruct the kitchen from video.','episodes'),
   sidecar: method('sim','Video + interaction',['kitchen'],'Probe the target simulator during reconstruction.'),
-  pear: method('eval','PEAR',['env','pear'],'Score a PEAR checkpoint on the selected episodes.','verify'),
-  perturb: method('eval','PEAR · Perturbations',['env'],'Compare camera, light, objects and noise with the original.','groups'),
-  neso: method('eval','Neso',['neso','harbor'],'Score the Neso agent with robot tools.','verify'),
-  autoresearch: method('code','AutoResearch',['text'],'Search for a better training script on TinyStories.'),
+  pear: method('eval','Policy evaluation',['env','pear'],'Score a PEAR checkpoint on the selected episodes.','verify'),
+  perturb: method('eval','Scene perturbations',['env'],'Compare camera, light, objects and noise with the original.','groups'),
+  neso: method('eval','Robot tools',['neso','harbor'],'Score the Neso agent with robot tools.','verify'),
+  autoresearch: method('code','Code search',['text'],'Search for a better training script on TinyStories.'),
   circle: method('code','AlphaEvolve',['circles'],'Evolve a program that maximizes the sum of radii.','groups'),
 };
 
@@ -47,8 +45,7 @@ export function makeLibrary(envs) {
     task('efe','EFE manipulation','agent','harbor','sim','efe/rl'),
     task('openrua','ROS 2 control','agent','harbor','control','openrua/rl'),
     task('nav','Indoor navigation','agent','harbor','agent','embodiedbench/rl'),
-    task('gsm','GSM8K solutions','sft','demos','math','qa/gsm8k-sft'),
-    ...[['arith','Arithmetic'],['arith-image','Read expressions'],['chain','Follow a chain'],['ledger','Balance a ledger'],['gsm8k','GSM8K']].map(
+    ...[['arith','Arithmetic'],['arith-image','Read expressions'],['chain','Follow a chain'],['ledger','Balance a ledger']].map(
       ([id,name])=>task(id,name,'qa','qa',id==='arith-image'?'docs':'math','qa/'+id)),
     task('skills','Lift skill library','tables','skills','docs'),
     task('single','Place in one box','real','boxes','box','real_fr3_cube/policy_t1_robust_single_agent_codex'),
@@ -61,9 +58,6 @@ export function makeLibrary(envs) {
     task('spatial','LIBERO-Spatial','sim','neso','boxes','efe/libero_spatial'),
     task('script','Train on TinyStories','programs','text','docs','autoresearch/autoresearch'),
     task('circles','Pack 26 circles','programs','circles','packing','circle_pack/alphaevolve'),
-    task('my-episodes','My MuJoCo task','own','episodes','sft'),
-    task('my-harbor','Custom Harbor tasks','own','harbor','control','own_agent_rl/run'),
-    task('my-tables','Custom ASPIRE tables','own','skills','docs'),
   ];
 }
 
@@ -74,9 +68,8 @@ export const examples = {
   enpire: ['ENPIRE','enpire',['lift']],
   aspire: ['ASPIRE','aspire',['skills']],
   pear: ['PEAR','pear',['libero']],
-  neso: ['Neso','neso',['spatial']],
+  neso: ['NESO','neso',['spatial']],
   real2sim2real: ['Real2Sim2Real','build',['table']],
-  torchtitan: ['TorchTitan','titan',['gsm']],
   coevolve: ['GEPA + GRPO','coevolve',['mw/drawer-close-v3']],
   autoresearch: ['AutoResearch','autoresearch',['script']],
   circle_pack: ['Circle Pack','circle',['circles']],
@@ -116,8 +109,6 @@ export const checkpoints = {
 export const checkpoint = model => checkpoints[model] || 'Qwen/'+model;
 function modelsFor(task,key) {
   if (isRL(key)) return [...new Set([baseName(task.base).split('/').pop(),'Qwen3.5-4B','Qwen3.5-9B'])];
-  if (key==='sft') return ['Qwen3-0.6B','Qwen3.5-4B'];
-  if (key==='titan') return ['Muse Glimmer 1.5'];
   if (key==='coevolve') return ['Qwen3.5-9B'];
   if (key==='neso') return ['Neso-4B','Qwen3.5-4B'];
   if (key==='perturb' || task.id==='libero') return ['PEAR · LIBERO','PEAR · 27B'];
@@ -160,7 +151,6 @@ export function compose(goal,tasks,prev={}) {
   const params = sameInputs ? {...prev.params} : {};
   if (goal!=='policy' && t.kind==='episodes') for (const key of ['obs','separate','task_def','starts','target','sim']) delete params[key];
   if (goal!=='harness') delete params.harness;
-  if (method!=='titan') delete params.weights;
   if (method==='validation') delete params.test_tasks;
   return {goal,tasks,method,model,choices,models,runs:base,counts,params};
 }

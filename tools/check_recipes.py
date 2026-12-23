@@ -41,7 +41,7 @@ for case in cases:
     for file in case["files"]:
         checks.append((case["label"], file))
         config = yaml.safe_load(file["yaml"])
-        assert (source / config["file"]).is_file()
+        assert (source / file["file"]).is_file()
         assert file["yaml"] in case["command"]
         if "task_def" in config.get("inputs", {}):
             policy = config["test_evaluator"]["rollout"]["loops"][-1]
@@ -49,7 +49,7 @@ for case in cases:
             assert policy["evaluator"]["dataset"]["answer"] == "task"
             assert policy["test_evaluator"]["dataset"]["answer"] == "success"
             assert not {"task_def", "starts"}.intersection(policy["read_inputs"])
-        base = yaml.safe_load((source / config["file"]).read_text())
+        base = yaml.safe_load((source / file["file"]).read_text())
         for entry in base.get("inputs", {}).values():
             if not isinstance(entry, dict) or not entry.get("episodes"):
                 continue
